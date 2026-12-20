@@ -1,4 +1,4 @@
-﻿# Tests sur le runner auto-heberge Linux (VPS), sans workload MAUI.
+﻿# Tests sur un runner Linux heberge par GitHub, sans workload MAUI.
 # Le build de l'app MAUI Windows se lance a la demande sur un runner Windows heberge par GitHub.
 name: Build
 
@@ -16,9 +16,21 @@ concurrency:
 
 jobs:
   tests:
-    runs-on: [self-hosted, linux]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache NuGet
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('src/Directory.Packages.props', 'src/**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
 
       - name: Tests
         run: dotnet test src/Querify.Tests/Querify.Tests.csproj -c Release
