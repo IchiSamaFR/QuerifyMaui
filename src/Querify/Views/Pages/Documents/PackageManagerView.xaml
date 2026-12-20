@@ -6,7 +6,7 @@
     <!-- BindingContext : PackageManagerVM (singleton), pose par le code-behind -->
     <Grid x:Name="Body"
           x:DataType="vm:PackageManagerVM"
-          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
+          RowDefinitions="Auto,Auto,Auto,Auto,*,*"
           Style="{StaticResource GridSpacingStyle}">
 
         <!-- ============ En-tete ============ -->
@@ -31,12 +31,12 @@
                                  ToolTipProperties.Text="Actualiser la liste" />
         </Grid>
 
-        <!-- ============ Ajout : URL nuget.org, PackageReference, dotnet add package ou « Id Version » ============ -->
+        <!-- ============ Recherche / ajout : nom, URL nuget.org, PackageReference, dotnet add package ou « Id Version » ============ -->
         <Grid Grid.Row="1"
               ColumnDefinitions="*,Auto,Auto"
               Style="{StaticResource GridSpacingStyle}">
             <Entry Text="{Binding Reference, Mode=TwoWay}"
-                   Placeholder="URL nuget.org, ligne PackageReference, dotnet add package ou « Id Version »"
+                   Placeholder="Nom du package, URL nuget.org, ligne PackageReference, dotnet add package ou « Id Version »"
                    ReturnCommand="{Binding InstallCommand}"
                    IsEnabled="{Binding IsInstalling, Converter={StaticResource BooleanInvertConverter}}" />
             <fl:CommandBarButton Grid.Column="1"
@@ -70,48 +70,115 @@
                Style="{StaticResource LabelErrorStyle}"
                LineBreakMode="WordWrap" />
 
-        <!-- ============ Packages du cache ============ -->
-        <Label Grid.Row="4"
-               Text="Packages disponibles"
-               Style="{StaticResource LabelFourthHeaderStyle}" />
+        <!-- ============ Packages du cache (filtres par la saisie) ============ -->
+        <VerticalStackLayout Grid.Row="4"
+                             Spacing="4">
+            <VerticalStackLayout.Triggers>
+                <DataTrigger TargetType="VerticalStackLayout"
+                             Binding="{Binding IsSearchActive}"
+                             Value="False">
+                    <Setter Property="Grid.RowSpan"
+                            Value="2" />
+                </DataTrigger>
+            </VerticalStackLayout.Triggers>
+            <Label Text="Packages installés"
+                   Style="{StaticResource LabelFourthHeaderStyle}" />
 
-        <CollectionView Grid.Row="5"
-                        ItemsSource="{Binding Packages}"
-                        SelectionMode="None">
-            <CollectionView.EmptyView>
-                <Label Text="Aucun package pour l'instant : collez une URL nuget.org ou une référence ci-dessus."
-                       Style="{StaticResource LabelTertiaryStyle}"
-                       HorizontalTextAlignment="Center"
-                       Margin="0,16,0,0" />
-            </CollectionView.EmptyView>
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="m:NuGetCachedPackage">
-                    <Grid ColumnDefinitions="*,Auto"
-                          Padding="0,4">
-                        <VerticalStackLayout Spacing="0"
-                                             VerticalOptions="Center">
-                            <Label Text="{Binding Id}"
-                                   FontAttributes="Bold" />
-                            <Label Style="{StaticResource LabelTertiaryStyle}">
-                                <Label.FormattedText>
-                                    <FormattedString>
-                                        <Span Text="{Binding Version}" />
-                                        <Span Text=" · " />
-                                        <Span Text="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" />
-                                    </FormattedString>
-                                </Label.FormattedText>
-                            </Label>
-                        </VerticalStackLayout>
-                        <fl:CommandBarButton Grid.Column="1"
-                                             Command="{Binding ViewModel.DeleteCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
-                                             CommandParameter="{Binding .}"
-                                             Icon="{x:Static mi:FluentFilledIcons.Delete20Filled}"
-                                             TextColor="{StaticResource Danger}"
-                                             VerticalOptions="Center"
-                                             ToolTipProperties.Text="Supprimer du cache" />
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+            <CollectionView ItemsSource="{Binding Packages}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Aucun package installé correspondant : collez une URL nuget.org ou une référence ci-dessus."
+                           Style="{StaticResource LabelTertiaryStyle}"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,16,0,0" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:NuGetCachedPackage">
+                        <Grid ColumnDefinitions="*,Auto"
+                              Padding="0,4">
+                            <VerticalStackLayout Spacing="0"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Id}"
+                                       FontAttributes="Bold" />
+                                <Label Style="{StaticResource LabelTertiaryStyle}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Version}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <fl:CommandBarButton Grid.Column="1"
+                                                 Command="{Binding ViewModel.DeleteCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
+                                                 CommandParameter="{Binding .}"
+                                                 Icon="{x:Static mi:FluentFilledIcons.Delete20Filled}"
+                                                 TextColor="{StaticResource Danger}"
+                                                 VerticalOptions="Center"
+                                                 ToolTipProperties.Text="Supprimer du cache" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- ============ Resultats nuget.org (affiches des deux caracteres saisis) ============ -->
+        <Grid Grid.Row="5"
+              IsVisible="{Binding IsSearchActive}"
+              RowSpacing="4"
+              RowDefinitions="Auto,*">
+            <HorizontalStackLayout Grid.Row="0">
+                <Label Text="Disponibles sur nuget.org"
+                       Style="{StaticResource LabelFourthHeaderStyle}"
+                       VerticalOptions="Center" />
+                <ActivityIndicator IsRunning="{Binding IsSearching}"
+                                   IsVisible="{Binding IsSearching}"
+                                   Color="{DynamicResource Primary}"
+                                   WidthRequest="16"
+                                   HeightRequest="16" />
+            </HorizontalStackLayout>
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding SearchResults}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Aucun autre package trouvé sur nuget.org."
+                           Style="{StaticResource LabelTertiaryStyle}"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,16,0,0" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:NuGetSearchResult">
+                        <Grid ColumnDefinitions="*,Auto"
+                              Padding="0,4,4,4">
+                            <VerticalStackLayout Spacing="0"
+                                                 VerticalOptions="Center">
+                                <Label FontAttributes="Bold">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Id}" />
+                                            <Span Text="  " />
+                                            <Span Text="{Binding Version}"
+                                                  FontAttributes="None" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding Description}"
+                                       Style="{StaticResource LabelTertiaryStyle}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1" />
+                            </VerticalStackLayout>
+                            <fl:CommandBarButton Grid.Column="1"
+                                                 Command="{Binding ViewModel.InstallResultCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
+                                                 CommandParameter="{Binding .}"
+                                                 Icon="{x:Static mi:FluentFilledIcons.ArrowDownload20Filled}"
+                                                 VerticalOptions="Center"
+                                                 ToolTipProperties.Text="Ajouter au cache" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
     </Grid>
 </ContentView>
