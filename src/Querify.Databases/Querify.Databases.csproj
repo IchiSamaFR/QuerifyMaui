@@ -10,6 +10,10 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
 		<PackageReference Include="Newtonsoft.Json" />
+	</ItemGroup>
+
+	<!-- Quill.Code : paquets NuGet ou projets du submodule (IsSubmodule, cf. Directory.Build.props). -->
+	<ItemGroup Condition="'$(IsSubmodule)' != 'true'">
 		<PackageReference Include="QuillCode.Data.Sql" />
 		<PackageReference Include="QuillCode.Data.Sql.MySql" />
 		<PackageReference Include="QuillCode.Data.Sql.Oracle" />
@@ -18,4 +22,14 @@
 		<PackageReference Include="QuillCode.Data.Sql.SqlServer" />
 		<PackageReference Include="QuillCode.Sql.MySql" />
 	</ItemGroup>
+	<ItemGroup Condition="'$(IsSubmodule)' == 'true'">
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Data.Sql\Quill.Data.Sql.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Data.Sql.MySql\Quill.Data.Sql.MySql.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Data.Sql.Oracle\Quill.Data.Sql.Oracle.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Data.Sql.PostgreSql\Quill.Data.Sql.PostgreSql.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Data.Sql.Sqlite\Quill.Data.Sql.Sqlite.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Data.Sql.SqlServer\Quill.Data.Sql.SqlServer.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Code.Sql.MySql\Quill.Code.Sql.MySql.csproj" />
+	</ItemGroup>
+
 </Project>

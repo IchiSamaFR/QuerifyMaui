@@ -9,7 +9,6 @@
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
-		<PackageReference Include="QuillCode" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -17,6 +16,14 @@
 		<ProjectReference Include="..\Querify.Databases\Querify.Databases.csproj" />
 		<!-- Modeles communs des editeurs de code (depot Quill.Code, en attendant le paquet NuGet). -->
 		<!-- Contexte de saisie T-SQL (SqlContext), partage par tous les fournisseurs d'autocompletion. -->
+	</ItemGroup>
+
+	<!-- Quill.Code : paquets NuGet ou projets du submodule (IsSubmodule, cf. Directory.Build.props). -->
+	<ItemGroup Condition="'$(IsSubmodule)' != 'true'">
+		<PackageReference Include="QuillCode" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(IsSubmodule)' == 'true'">
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Code\Quill.Code.csproj" />
 	</ItemGroup>
 
 </Project>

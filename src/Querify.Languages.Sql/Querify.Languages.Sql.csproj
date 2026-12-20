@@ -10,17 +10,25 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="QuillCode.Sql.MySql" />
-	  <PackageReference Include="QuillCode.Sql.Oracle" />
-	  <PackageReference Include="QuillCode.Sql.PostgreSql" />
-	  <PackageReference Include="QuillCode.Sql.Sqlite" />
-	  <PackageReference Include="QuillCode.Sql.SqlServer" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<!-- Execution SQL des moteurs autres que SQL Server (depot Quill.Code, en attendant le paquet NuGet). -->
 	  <ProjectReference Include="..\Querify.Core\Querify.Core.csproj" />
 	  <ProjectReference Include="..\Querify.Languages\Querify.Languages.csproj" />
+	</ItemGroup>
+
+	<!-- Quill.Code : paquets NuGet ou projets du submodule (IsSubmodule, cf. Directory.Build.props). -->
+	<ItemGroup Condition="'$(IsSubmodule)' != 'true'">
+		<PackageReference Include="QuillCode.Sql.MySql" />
+		<PackageReference Include="QuillCode.Sql.Oracle" />
+		<PackageReference Include="QuillCode.Sql.PostgreSql" />
+		<PackageReference Include="QuillCode.Sql.Sqlite" />
+		<PackageReference Include="QuillCode.Sql.SqlServer" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(IsSubmodule)' == 'true'">
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Code.Sql.MySql\Quill.Code.Sql.MySql.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Code.Sql.Oracle\Quill.Code.Sql.Oracle.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Code.Sql.PostgreSql\Quill.Code.Sql.PostgreSql.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Code.Sql.Sqlite\Quill.Code.Sql.Sqlite.csproj" />
+		<ProjectReference Include="$(QuillCodeSrc)Quill.Code.Sql.SqlServer\Quill.Code.Sql.SqlServer.csproj" />
 	</ItemGroup>
 
 </Project>

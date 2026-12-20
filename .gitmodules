@@ -1,0 +1,3 @@
+[submodule "src/submodules/Quill.Code"]
+	path = submodules/Quill.Code
+	url = https://github.com/IchiSamaFR/Quill.code

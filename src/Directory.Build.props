@@ -28,4 +28,16 @@
 		<EnableTrimAnalyzer>true</EnableTrimAnalyzer>
 		<EnableAotAnalyzer>true</EnableAotAnalyzer>
 	</PropertyGroup>
+
+	<!-- Quill.Code : paquets NuGet par defaut, projets du submodule depuis Querify.Submodules.slnx
+	     (ou en forcant IsSubmodule=true : variable d'environnement ou -p:IsSubmodule=true). -->
+	<PropertyGroup>
+		<IsSubmodule Condition="'$(IsSubmodule)' == '' and '$(SolutionName)' == 'Querify.Submodules'">true</IsSubmodule>
+		<IsSubmodule Condition="'$(IsSubmodule)' == ''">false</IsSubmodule>
+		<QuillCodeSrc>$(MSBuildThisFileDirectory)..\submodules\Quill.Code\src\</QuillCodeSrc>
+	</PropertyGroup>
+
+	<Target Name="CheckQuillCodeSubmodule" BeforeTargets="ResolveProjectReferences" Condition="'$(IsSubmodule)' == 'true' and !Exists('$(QuillCodeSrc)Quill.Code\Quill.Code.csproj')">
+		<Error Text="Submodule Quill.Code introuvable ($(QuillCodeSrc)) : git submodule update --init --recursive" />
+	</Target>
 </Project>
