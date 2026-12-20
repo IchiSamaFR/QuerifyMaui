@@ -448,6 +448,7 @@
                                                  ItemsSource="{Binding DisplayedSession.SelectedCard.LabelColumnChoices, FallbackValue={x:Null}}"
                                                  DisplayMemberPath="Value"
                                                  SelectedValuePath="Key"
+                                                 HeightRequest="16"
                                                  SelectedValue="{Binding DisplayedSession.SelectedCard.LabelColumn, Mode=TwoWay, FallbackValue={x:Null}}"
                                                  IsEnabled="{Binding DisplayedSession.SelectedCard.IsChart, FallbackValue=False}" />
                             </Grid>

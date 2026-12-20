@@ -52,8 +52,7 @@
                              DisplayMemberPath="Name"
                              SelectedValuePath="."
                              SelectedValue="{Binding Connection.SelectedConnection, Mode=TwoWay}"
-                             WidthRequest="220"
-                             FontSize="{StaticResource FontSize_Caption}" />
+                             WidthRequest="220" />
 
             <fl:CommandBarSeparator />
 

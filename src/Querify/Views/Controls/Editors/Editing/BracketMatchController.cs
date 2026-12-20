@@ -1,5 +1,4 @@
-﻿using CodeEdit.Maui;
-using Querify.Core.Enums.Editors.Highlighting;
+﻿using Querify.Core.Enums.Editors.Highlighting;
 using Quill.Code.Editing;
 using RichEdit.Maui;
 using NativeCodeEditor = CodeEdit.Maui.CodeEditor;
@@ -16,6 +15,8 @@ public sealed class BracketMatchController : IDisposable
     private readonly Func<SyntaxLanguage> _language;
     private readonly RichTextDecorationLayer _layer;
     private readonly RichTextDecorationStyle _style;
+
+    private static readonly RichTextDecorationStyle NoBackground = new() { BackgroundColor = Colors.Transparent, UnderlineColor = Colors.Transparent };
 
     /// <summary>Decoupe du dernier texte analyse : un simple deplacement du curseur ne relit pas le document.</summary>
     private (RichTextRevision Revision, SyntaxLanguage Language, SourceRegion[] Regions)? _scan;
@@ -64,32 +65,48 @@ public sealed class BracketMatchController : IDisposable
 
         var selection = _editor.SelectionState;
         var snapshot = _editor.Document.CurrentSnapshot;
-        if (!selection.IsEmpty || snapshot.Length == 0)
-        {
-            _layer.Clear();
-            return;
-        }
-
         var text = snapshot.Text;
-        var language = _language();
-        if (_scan is not { } scan || scan.Revision != snapshot.Revision || scan.Language != language)
+
+        (int Open, int Close)? pair = null;
+        if (selection.IsEmpty && snapshot.Length > 0)
         {
-            scan = (snapshot.Revision, language, SourceScanner.Classify(text, EditorSyntax.For(language)));
-            _scan = scan;
+            var language = _language();
+            if (_scan is not { } scan || scan.Revision != snapshot.Revision || scan.Language != language)
+            {
+                scan = (snapshot.Revision, language, SourceScanner.Classify(text, EditorSyntax.For(language)));
+                _scan = scan;
+            }
+
+            // Comme VS : fermant juste avant le curseur, puis ouvrant juste apres.
+            if (BracketMatcher.FindPair(text, selection.Active, scan.Regions) is { } found)
+                pair = (found.Open, found.Close);
         }
 
-        // Comme VS : fermant juste avant le curseur, puis ouvrant juste apres.
-        if (BracketMatcher.FindPair(text, selection.Active, scan.Regions) is { } pair)
+        // Un Clear ne repeint pas un fond etire par l'edition : on le recouvre d'un fond transparent.
+        _layer.TrySet(snapshot.Revision, BuildDecorations(text.Length, pair));
+    }
+
+    private RichTextDecoration[] BuildDecorations(int length, (int Open, int Close)? pair)
+    {
+        if (pair is not { } p)
+            return length == 0 ? [] : [new(new RichTextRange(0, length), NoBackground)];
+
+        List<RichTextDecoration> decorations = new(5);
+        var position = 0;
+
+        foreach (var index in new[] { Math.Min(p.Open, p.Close), Math.Max(p.Open, p.Close) })
         {
-            _layer.TrySet(snapshot.Revision,
-            [
-                new RichTextDecoration(new RichTextRange(pair.Open, 1), _style),
-                new RichTextDecoration(new RichTextRange(pair.Close, 1), _style),
-            ]);
-            return;
+            if (index > position)
+                decorations.Add(new(new RichTextRange(position, index - position), NoBackground));
+
+            decorations.Add(new(new RichTextRange(index, 1), _style));
+            position = index + 1;
         }
 
-        _layer.Clear();
+        if (length > position)
+            decorations.Add(new(new RichTextRange(position, length - position), NoBackground));
+
+        return [.. decorations];
     }
 
     private static Color ResourceColor(string key, Color fallback)
