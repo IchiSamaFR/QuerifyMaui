@@ -85,13 +85,6 @@ public sealed class SignatureHelpController : IDisposable
 
     private void OnKeyDown(object? sender, EditorKeyEventArgs e)
     {
-        if (e.Key == EditorKey.Space && e.Modifiers == (EditorKeyModifiers.Control | EditorKeyModifiers.Shift))
-        {
-            e.Handled = true;
-            ScheduleRefresh();
-            return;
-        }
-
         // L'autocompletion, abonnee avant, a pu traiter la touche (Echap ferme d'abord sa liste).
         if (_current is null || e.Handled || e.Modifiers != EditorKeyModifiers.None)
             return;
@@ -158,6 +151,9 @@ public sealed class SignatureHelpController : IDisposable
     }
 
     // ---------- Session ----------
+
+    /// <summary>Affichage demande (raccourci « Afficher la signature », Ctrl+Maj+Espace par defaut).</summary>
+    public void Trigger() => ScheduleRefresh();
 
     /// <summary>TextChanged et SelectionChanged arrivent ensemble a chaque frappe : un seul calcul.</summary>
     private void ScheduleRefresh()

@@ -1,4 +1,6 @@
 ﻿using CommunityToolkit.Maui;
+using Querify.Core.Enums.Settings;
+using Querify.Services.Settings;
 using System.Windows.Input;
 
 namespace Querify.Views.Controls.Editors.Search;
@@ -78,7 +80,7 @@ public partial class FindReplacePopup : ContentView
     }
 
 #if WINDOWS
-    // Entree, F3, Echap et Ctrl+F / Ctrl+H arrivent au TextBox natif : MAUI n'expose que Completed.
+    // Entree, Echap et les raccourcis de recherche (F3, Ctrl+F, Ctrl+H par defaut) arrivent au TextBox natif : MAUI n'expose que Completed.
     private void AttachKeys(Entry field)
     {
         field.HandlerChanged += (_, _) =>
@@ -92,20 +94,33 @@ public partial class FindReplacePopup : ContentView
     {
         var shift = IsDown(Windows.System.VirtualKey.Shift);
         var control = IsDown(Windows.System.VirtualKey.Control);
+        var alt = IsDown(Windows.System.VirtualKey.Menu);
 
         switch (key)
         {
-            case Windows.System.VirtualKey.Enter:
+            case Windows.System.VirtualKey.Enter when !control && !alt:
                 Execute(shift ? FindPreviousCommand : field == ReplaceInput ? ReplaceCommand : FindNextCommand);
-                return true;
-            case Windows.System.VirtualKey.F3:
-                Execute(shift ? FindPreviousCommand : FindNextCommand);
                 return true;
             case Windows.System.VirtualKey.Escape:
                 Execute(CloseCommand);
                 return true;
-            case Windows.System.VirtualKey.F or Windows.System.VirtualKey.H when control:
-                IsReplaceMode = key == Windows.System.VirtualKey.H;
+        }
+
+        if (ShortcutKeys.FromVirtualKey((int)key, control, shift, alt) is not { } stroke)
+            return false;
+
+        // Controle cree par le XAML : pas d'injection par constructeur possible.
+        var command = Ioc.GetRequiredService<IShortcutService>().Match(ShortcutScope.Editor, stroke, null, out _);
+        switch (command)
+        {
+            case ShortcutCommand.FindNext:
+                Execute(FindNextCommand);
+                return true;
+            case ShortcutCommand.FindPrevious:
+                Execute(FindPreviousCommand);
+                return true;
+            case ShortcutCommand.Find or ShortcutCommand.Replace:
+                IsReplaceMode = command == ShortcutCommand.Replace;
                 FocusSearch();
                 return true;
             default:

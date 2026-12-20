@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Querify.Views.Controls.Settings.ShortcutCaptureField"
+             x:Name="Root">
+    <Grid>
+        <!-- Lecture seule, OneWay : Text est TwoWay par defaut sur un Entry et ecraserait le raccourci affiche -->
+        <Entry x:Name="Input"
+               IsReadOnly="True"
+               Text="{Binding Gesture.DisplayText, Mode=OneWay, Source={x:Reference Root}, x:DataType=c:ShortcutCaptureField, TargetNullValue='Aucun', FallbackValue='Aucun'}"
+               ToolTipProperties.Text="Cliquez, puis appuyez sur la combinaison voulue (Échap pour annuler)">
+            <!-- Pendant la saisie, le texte est masque (jamais remplace : le binding reste intact) -->
+            <Entry.Triggers>
+                <DataTrigger TargetType="Entry"
+                             Binding="{Binding IsCapturing, Source={x:Reference Root}, x:DataType=c:ShortcutCaptureField}"
+                             Value="True">
+                    <Setter Property="TextColor"
+                            Value="Transparent" />
+                </DataTrigger>
+            </Entry.Triggers>
+        </Entry>
+
+        <!-- Saisie en cours : invite, modificateurs tenus (« Ctrl+… ») puis combinaisons (« Ctrl+K, Ctrl+D ») -->
+        <Label Text="{Binding PreviewText, Source={x:Reference Root}, x:DataType=c:ShortcutCaptureField}"
+               IsVisible="{Binding IsCapturing, Source={x:Reference Root}, x:DataType=c:ShortcutCaptureField}"
+               InputTransparent="True"
+               Style="{StaticResource LabelTertiaryStyle}"
+               VerticalOptions="Center"
+               Margin="11,0" />
+    </Grid>
+</ContentView>

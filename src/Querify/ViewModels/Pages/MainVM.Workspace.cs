@@ -85,6 +85,7 @@ public partial class MainVM
             {
                 DashboardSession => WorkspaceTabKind.Dashboard,
                 PackageManagerSession => WorkspaceTabKind.PackageManager,
+                OptionsSession => WorkspaceTabKind.Options,
                 _ => WorkspaceTabKind.CodeEditor,
             },
             FilePath = document.FilePath,
@@ -139,9 +140,11 @@ public partial class MainVM
 
     private async Task<AbstractSession?> RestoreTabAsync(WorkspaceTab tab, CancellationToken token)
     {
-        // Pas de fichier derriere le gestionnaire de packages : l'onglet est simplement rouvert.
+        // Pas de fichier derriere le gestionnaire de packages ni les options : l'onglet est simplement rouvert.
         if (tab.Kind == WorkspaceTabKind.PackageManager)
             return new PackageManagerSession();
+        if (tab.Kind == WorkspaceTabKind.Options)
+            return new OptionsSession();
 
         string fileText;
         string? editorText = tab.EditorText;

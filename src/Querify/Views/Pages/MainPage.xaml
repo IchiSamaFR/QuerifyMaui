@@ -23,6 +23,11 @@
                                       Session="{Binding .}"
                                       Padding="{DynamicResource CardContentPadding}" />
             </v:DocumentViewSelector.PackageManagerView>
+            <v:DocumentViewSelector.OptionsView>
+                <v:OptionsView x:DataType="m:OptionsSession"
+                               Session="{Binding .}"
+                               Padding="{DynamicResource CardContentPadding}" />
+            </v:DocumentViewSelector.OptionsView>
         </v:DocumentViewSelector>
     </v:AbstractPage.Resources>
 
@@ -32,23 +37,22 @@
             <MenuFlyoutSubItem Text="Nouveau">
                 <MenuFlyoutItem Text="Script SQL (T-SQL)"
                                 Command="{Binding NewCommand}"
-                                CommandParameter="{x:Static en:SyntaxLanguage.Sql}" />
+                                CommandParameter="{x:Static en:SyntaxLanguage.Sql}"
+                                c:MenuShortcut.Command="NewSqlScript" />
                 <MenuFlyoutItem Text="Script LINQ (Entity Framework)"
                                 Command="{Binding NewCommand}"
-                                CommandParameter="{x:Static en:SyntaxLanguage.Linq}" />
+                                CommandParameter="{x:Static en:SyntaxLanguage.Linq}"
+                                c:MenuShortcut.Command="NewLinqScript" />
 
                 <MenuFlyoutSeparator />
                 <MenuFlyoutItem Text="Tableau de bord"
-                                Command="{Binding NewDashboardCommand}" />
+                                Command="{Binding NewDashboardCommand}"
+                                c:MenuShortcut.Command="NewDashboard" />
 
             </MenuFlyoutSubItem>
             <MenuFlyoutItem Text="Ouvrir"
-                            Command="{Binding OpenCommand}">
-                <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="Ctrl"
-                                         Key="O" />
-                </MenuFlyoutItem.KeyboardAccelerators>
-            </MenuFlyoutItem>
+                            Command="{Binding OpenCommand}"
+                            c:MenuShortcut.Command="Open" />
             <v:MenuFlyoutSubItemExtended Text="Fichiers récents"
                                          EmptyText="Aucun fichier récent"
                                          ItemsSource="{Binding Preferences.RecentFiles}"
@@ -62,17 +66,15 @@
                                      IsChecked="{Binding Preferences.Editor.InsertTemplateOnNew}" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Enregistrer"
-                            Command="{Binding SaveCommand}">
-                <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="Ctrl"
-                                         Key="S" />
-                </MenuFlyoutItem.KeyboardAccelerators>
-            </MenuFlyoutItem>
+                            Command="{Binding SaveCommand}"
+                            c:MenuShortcut.Command="Save" />
             <MenuFlyoutItem Text="Enregistrer sous"
-                            Command="{Binding SaveAsCommand}" />
+                            Command="{Binding SaveAsCommand}"
+                            c:MenuShortcut.Command="SaveAs" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Fermer"
-                            Command="{Binding CloseActiveCommand}" />
+                            Command="{Binding CloseActiveCommand}"
+                            c:MenuShortcut.Command="CloseTab" />
         </MenuBarItem>
 
         <MenuBarItem Text="Édition">
@@ -92,25 +94,24 @@
                             Command="{Binding MainMenuBar.EditionCommands.SelectAll}" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Mettre en forme le document"
-                            Command="{Binding MainMenuBar.FormatCommand}">
-                <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="Shift,Alt"
-                                         Key="F" />
-                </MenuFlyoutItem.KeyboardAccelerators>
-            </MenuFlyoutItem>
+                            Command="{Binding MainMenuBar.FormatCommand}"
+                            c:MenuShortcut.Command="FormatDocument" />
         </MenuBarItem>
 
         <MenuBarItem Text="Affichage">
             <v:CheckedMenuFlyoutItem Label="Explorateur d'objets"
                                      Command="{Binding MainMenuBar.ToggleObjectExplorerCommand}"
-                                     IsChecked="{Binding Preferences.Panels.IsObjectExplorerOpen}" />
+                                     IsChecked="{Binding Preferences.Panels.IsObjectExplorerOpen}"
+                                     c:MenuShortcut.Command="ToggleObjectExplorer" />
             <MenuFlyoutSeparator />
             <v:CheckedMenuFlyoutItem Label="Numéros de ligne"
                                      Command="{Binding MainMenuBar.ToggleLineNumbersCommand}"
-                                     IsChecked="{Binding Preferences.Editor.IsLineDisplayed}" />
+                                     IsChecked="{Binding Preferences.Editor.IsLineDisplayed}"
+                                     c:MenuShortcut.Command="ToggleLineNumbers" />
             <v:CheckedMenuFlyoutItem Label="Retour à la ligne"
                                      Command="{Binding MainMenuBar.ToggleWordWrapCommand}"
-                                     IsChecked="{Binding Preferences.Editor.IsWordWrapped}" />
+                                     IsChecked="{Binding Preferences.Editor.IsWordWrapped}"
+                                     c:MenuShortcut.Command="ToggleWordWrap" />
             <v:CheckedMenuFlyoutItem Label="Indentation par tabulations"
                                      Command="{Binding MainMenuBar.ToggleTabIndentationCommand}"
                                      IsChecked="{Binding Preferences.Editor.IsTabIndentation}" />
@@ -118,13 +119,11 @@
 
         <MenuBarItem Text="Requête">
             <MenuFlyoutItem Text="Exécuter"
-                            Command="{Binding MainMenuBar.ExecuteCommand}">
-                <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Key="F5" />
-                </MenuFlyoutItem.KeyboardAccelerators>
-            </MenuFlyoutItem>
+                            Command="{Binding MainMenuBar.ExecuteCommand}"
+                            c:MenuShortcut.Command="ExecuteQuery" />
             <MenuFlyoutItem Text="Annuler l'exécution"
-                            Command="{Binding MainMenuBar.CancelCommand}" />
+                            Command="{Binding MainMenuBar.CancelCommand}"
+                            c:MenuShortcut.Command="CancelExecution" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Se déconnecter"
                             Command="{Binding MainMenuBar.Connection.DisconnectCommand}" />
@@ -132,11 +131,18 @@
 
         <MenuBarItem Text="Outils">
             <MenuFlyoutItem Text="Gestionnaire de packages"
-                            Command="{Binding OpenPackageManagerCommand}" />
+                            Command="{Binding OpenPackageManagerCommand}"
+                            c:MenuShortcut.Command="OpenPackageManager" />
+            <MenuFlyoutSeparator />
+            <MenuFlyoutItem Text="Options"
+                            Command="{Binding OpenOptionsCommand}"
+                            c:MenuShortcut.Command="OpenOptions" />
         </MenuBarItem>
     </v:AbstractPage.MenuBarItems>
 
+    <!-- Racine : execute aussi les raccourcis de menu en accord (Ctrl+K, Ctrl+D) -->
     <Grid ColumnDefinitions="340,Auto,*"
+          c:MenuShortcut.HandlesChords="True"
           Style="{StaticResource GridSpacingStyle}"
           Padding="{DynamicResource CardContentPadding}">
         <Grid.Triggers>

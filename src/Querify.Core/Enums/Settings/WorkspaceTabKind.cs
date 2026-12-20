@@ -6,4 +6,5 @@ public enum WorkspaceTabKind
     CodeEditor,
     Dashboard,
     PackageManager,
+    Options,
 }

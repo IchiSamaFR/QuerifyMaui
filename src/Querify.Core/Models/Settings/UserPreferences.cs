@@ -19,6 +19,13 @@ public partial class UserPreferences : ObservableObject
     [ObservableProperty]
     public partial List<FileConnection> FileConnections { get; set; } = [];
 
+    /// <summary>
+    /// Raccourcis modifies par l'utilisateur : nom de <see cref="Enums.Settings.ShortcutCommand"/> → raccourci (« Ctrl+K, Ctrl+C »),
+    /// vide = aucun. Une action absente garde celui d'origine. Remplacee (jamais modifiee) pour notifier les vues.
+    /// </summary>
+    [ObservableProperty]
+    public partial Dictionary<string, string> Shortcuts { get; set; } = [];
+
     /// <summary>Rouvrir au demarrage les onglets laisses ouverts a la fermeture (modifications des onglets sans titre comprises).</summary>
     [ObservableProperty]
     public partial bool RestoreOpenTabs { get; set; } = true;

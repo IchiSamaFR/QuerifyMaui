@@ -30,6 +30,19 @@
 
             <!-- Variante quand DEUX colonnes sont reservees (icone ET coche). -->
             <Thickness x:Key="MenuFlyoutItemDoublePlaceholderThemeThickness">16,0,0,0</Thickness>
+
+            <!--
+              En-tetes de groupe des CollectionView (IsGrouped) : le conteneur WinUI ajoute une marge, un retrait
+              et une hauteur minimale de 44 que le GroupHeaderTemplate MAUI ne peut pas annuler. Remis a zero :
+              l'espacement se regle dans le gabarit.
+            -->
+            <Style TargetType="ListViewHeaderItem">
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            </Style>
         </ResourceDictionary>
     </maui:MauiWinUIApplication.Resources>
 

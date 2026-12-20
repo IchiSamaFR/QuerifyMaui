@@ -1,5 +1,6 @@
 ﻿using CodeEdit.Maui;
 using Querify.Core.Enums.Editors.Highlighting;
+using Querify.Core.Enums.Settings;
 using Querify.Core.Models.Editors.Highlighting;
 using Querify.UI.Extensions;
 using Quill.Code.Editing;
@@ -10,7 +11,8 @@ namespace Querify.Views.Controls.Editors.Editing;
 
 /// <summary>
 /// Raccourcis d'edition facon Visual Studio : indentation a l'Entree, paires de caracteres, retour arriere,
-/// presse-papiers par ligne, operations sur les lignes, commentaires, Debut. Les touches passent par KeyDown ;
+/// presse-papiers par ligne, operations sur les lignes, commentaires, Debut. Les touches fixes passent par KeyDown, les
+/// raccourcis de la page Options par <see cref="Execute"/> (appele par le CodeEditor) ;
 /// les caracteres tapes, qui dependent de la disposition du clavier, sont traites apres coup sur la
 /// modification du document, fusionnes dans son unite d'annulation.
 /// </summary>
@@ -24,9 +26,6 @@ public sealed class EditingController : IDisposable
 
     /// <summary>Texte avant la derniere modification : le texte remplace par une frappe n'est plus dans le document.</summary>
     private string _lastText;
-
-    /// <summary>Ctrl+K recu : la touche suivante complete l'accord (Ctrl+C / Ctrl+U).</summary>
-    private bool _isChordPending;
 
     /// <summary>Derniere ligne copiee ou coupee sans selection : collee, elle s'insere au-dessus de la ligne courante.</summary>
     private string? _lineClipboard;
@@ -80,7 +79,6 @@ public sealed class EditingController : IDisposable
 
     private void OnKeyDown(object? sender, EditorKeyEventArgs e)
     {
-        // Une touche de modification seule ne rompt pas l'accord Ctrl+K.
         if (e.Handled || e.Key == EditorKey.None || _editor.IsReadOnly)
             return;
 
@@ -108,17 +106,6 @@ public sealed class EditingController : IDisposable
         const EditorKeyModifiers None = EditorKeyModifiers.None;
         const EditorKeyModifiers Ctrl = EditorKeyModifiers.Control;
         const EditorKeyModifiers Shift = EditorKeyModifiers.Shift;
-        const EditorKeyModifiers Alt = EditorKeyModifiers.Alt;
-
-        if (_isChordPending)
-        {
-            _isChordPending = false;
-            if (modifiers == Ctrl && key is EditorKey.C or EditorKey.U)
-            {
-                SetLineComments(comment: key == EditorKey.C);
-                return true;
-            }
-        }
 
         var isEmpty = _editor.SelectionState.IsEmpty;
 
@@ -126,25 +113,12 @@ public sealed class EditingController : IDisposable
         {
             case (EditorKey.Enter, None or Shift):
                 return InsertNewLine();
-            case (EditorKey.Enter, Ctrl):
-                return OpenLine(above: true);
-            case (EditorKey.Enter, Ctrl | Shift):
-                return OpenLine(above: false);
             case (EditorKey.Backspace, None):
                 return DeleteBackward();
             case (EditorKey.Tab, None):
                 return InsertTab();
             case (EditorKey.Home, None or Shift):
                 return MoveHome(extend: modifiers == Shift);
-            case (EditorKey.Up or EditorKey.Down, Alt):
-                return MoveLines(up: key == EditorKey.Up);
-            case (EditorKey.K, Ctrl):
-                _isChordPending = true;
-                return true;
-            case (EditorKey.K, Ctrl | Shift):
-                return DeleteLines();
-            case (EditorKey.D, Ctrl):
-                return Duplicate();
             case (EditorKey.C or EditorKey.X, Ctrl) when isEmpty:
                 if (!_isClipboardBusy)
                     CopyLineAsync(cut: key == EditorKey.X).FireAndForget("Impossible de copier la ligne.");
@@ -162,6 +136,30 @@ public sealed class EditingController : IDisposable
     }
 
     // ---------- Commandes ----------
+
+    /// <summary>Raccourci assignable de la page Options ; faux si l'action n'est pas d'edition ou l'editeur est en lecture seule.</summary>
+    public bool Execute(ShortcutCommand command)
+    {
+        if (_editor.IsReadOnly)
+            return false;
+
+        switch (command)
+        {
+            case ShortcutCommand.InsertLineAbove or ShortcutCommand.InsertLineBelow:
+                return OpenLine(above: command == ShortcutCommand.InsertLineAbove);
+            case ShortcutCommand.MoveLinesUp or ShortcutCommand.MoveLinesDown:
+                return MoveLines(up: command == ShortcutCommand.MoveLinesUp);
+            case ShortcutCommand.DeleteLines:
+                return DeleteLines();
+            case ShortcutCommand.DuplicateLine:
+                return Duplicate();
+            case ShortcutCommand.CommentLines or ShortcutCommand.UncommentLines:
+                SetLineComments(comment: command == ShortcutCommand.CommentLines);
+                return true;
+            default:
+                return false;
+        }
+    }
 
     /// <summary>Garde l'indentation ; apres { un niveau de plus ; entre { et } le bloc s'ouvre sur trois lignes.</summary>
     private bool InsertNewLine() => Run(CodeEditing.InsertNewLine, "Nouvelle ligne");

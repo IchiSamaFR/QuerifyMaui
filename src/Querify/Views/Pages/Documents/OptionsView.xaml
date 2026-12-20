@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Querify.Views.Pages.Documents.OptionsView"
+             x:Name="Root">
+    <!-- BindingContext : OptionsVM (singleton), pose par le code-behind -->
+    <Grid x:Name="Body"
+          x:DataType="vm:OptionsVM"
+          RowDefinitions="Auto,Auto,*"
+          Style="{StaticResource GridSpacingStyle}">
+
+        <!-- ============ En-tete ============ -->
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Raccourcis clavier"
+                       Style="{StaticResource LabelThirdHeaderStyle}" />
+                <Label Text="Cliquez sur un raccourci puis appuyez sur la combinaison voulue. Une seconde combinaison pressée aussitôt forme un accord (Ctrl+K, Ctrl+D)."
+                       Style="{StaticResource LabelTertiaryStyle}"
+                       LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+            <fl:CommandBarButton Grid.Column="1"
+                                 Command="{Binding ResetAllCommand}"
+                                 Text="Tout rétablir"
+                                 Icon="{x:Static mi:FluentFilledIcons.ArrowReset20Filled}"
+                                 VerticalOptions="Center" />
+        </Grid>
+
+        <!-- ============ Recherche ============ -->
+        <Entry Grid.Row="1"
+               Text="{Binding Filter, Mode=TwoWay}"
+               Placeholder="Rechercher une action ou un raccourci" />
+
+        <!-- ============ Actions par categorie ============ -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Groups}"
+                        IsGrouped="True"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Aucune action correspondante."
+                       Style="{StaticResource LabelTertiaryStyle}"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,16,0,0" />
+            </CollectionView.EmptyView>
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="m:ShortcutGroup">
+                    <Label Text="{Binding Name}"
+                           Style="{StaticResource LabelThirdHeaderStyle}"
+                           Padding="0,16,0,0" />
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:ShortcutEntry">
+                    <Grid ColumnDefinitions="*,220,Auto,Auto"
+                          ColumnSpacing="4"
+                          Margin="12,0,0,0"
+                          Padding="0,4">
+                        <VerticalStackLayout Spacing="0"
+                                             VerticalOptions="Center">
+                            <Label Text="{Binding Label}" />
+                            <Label Text="{Binding Warning}"
+                                   IsVisible="{Binding HasWarning}"
+                                   Style="{StaticResource LabelErrorStyle}" />
+                        </VerticalStackLayout>
+                        <c:ShortcutCaptureField Grid.Column="1"
+                                                Gesture="{Binding Gesture, Mode=TwoWay}"
+                                                VerticalOptions="Center" />
+                        <fl:CommandBarButton Grid.Column="2"
+                                             Command="{Binding ViewModel.ClearCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
+                                             CommandParameter="{Binding .}"
+                                             Icon="{x:Static mi:FluentFilledIcons.DismissCircle20Filled}"
+                                             VerticalOptions="Center"
+                                             ToolTipProperties.Text="Aucun raccourci" />
+                        <fl:CommandBarButton Grid.Column="3"
+                                             Command="{Binding ViewModel.ResetCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
+                                             CommandParameter="{Binding .}"
+                                             Icon="{x:Static mi:FluentFilledIcons.ArrowUndo20Filled}"
+                                             IsEnabled="{Binding IsCustomized}"
+                                             VerticalOptions="Center"
+                                             ToolTipProperties.Text="Rétablir le raccourci d'origine" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentView>

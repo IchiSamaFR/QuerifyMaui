@@ -1,12 +1,14 @@
 ﻿using CodeEdit.Maui;
 using CommunityToolkit.Maui;
 using RichEdit.Maui;
+using Querify.Core.Enums.Settings;
 using Querify.Core.Models.Editors;
 using Querify.Core.Models.Editors.Highlighting;
 using Querify.Core.Models.Settings;
 using Querify.Databases.Models.Connections;
 using Querify.Languages.Editors;
 using Querify.Services.Editors.Highlighting;
+using Querify.Services.Settings;
 using Querify.UI.Extensions;
 using Querify.Views.Controls.Editors.Analysis;
 using Querify.Views.Controls.Editors.Completion;
@@ -185,6 +187,7 @@ public partial class CodeEditor : ContentView
             StartCompletion();
             StartAnalysis();
             StartEditing();
+            _shortcuts.PendingChordsReset += OnPendingChordsReset;
         };
         Unloaded += (_, _) =>
         {
@@ -192,6 +195,7 @@ public partial class CodeEditor : ContentView
             StopCompletion();
             StopAnalysis();
             StopEditing();
+            _shortcuts.PendingChordsReset -= OnPendingChordsReset;
         };
 
 #if WINDOWS
@@ -611,7 +615,16 @@ public partial class CodeEditor : ContentView
     /// <summary>L'editeur peut relayer deux fois la meme touche : la seconde est ignoree dans le meme passage.</summary>
     private (EditorKey Key, EditorKeyModifiers Modifiers)? _lastHandledKey;
 
-    /// <summary>Raccourcis du controle (zoom, recherche) ; l'edition du texte revient a EditingController.</summary>
+    /// <summary>Premiere combinaison d'un accord (Ctrl+K de Ctrl+K, Ctrl+C) en attente de la seconde.</summary>
+    private ShortcutKeyStroke? _pendingChord;
+
+    // Controle cree par le XAML : pas d'injection par constructeur possible.
+    private readonly IShortcutService _shortcuts = Ioc.GetRequiredService<IShortcutService>();
+
+    /// <summary>
+    /// Raccourcis de l'editeur (page Options) : abonne avant les controleurs, il les declenche lui-meme. Restent fixes
+    /// l'edition du texte (Entree, Tab, Retour arriere...), la navigation de la liste et Echap.
+    /// </summary>
     private void OnNativeKeyDown(object? sender, EditorKeyEventArgs e)
     {
         if (e.Handled)
@@ -623,36 +636,74 @@ public partial class CodeEditor : ContentView
             return;
         }
 
-        switch (e.Key, e.Modifiers)
+        if (e.Key == EditorKey.Escape && e.Modifiers == EditorKeyModifiers.None && _find?.IsOpen == true && !CompletionList.IsVisible)
         {
-            case (EditorKey.Plus or EditorKey.Add, EditorKeyModifiers.Control):
-                Zoom(ZoomStep);
-                break;
-            case (EditorKey.Minus or EditorKey.Subtract, EditorKeyModifiers.Control):
-                Zoom(-ZoomStep);
-                break;
-            case (EditorKey.D0 or EditorKey.NumPad0, EditorKeyModifiers.Control):
-                Zoom(null);
-                break;
-            case (EditorKey.F, EditorKeyModifiers.Control):
-                _find?.Open(replace: false);
-                break;
-            case (EditorKey.H, EditorKeyModifiers.Control):
-                _find?.Open(replace: true);
-                break;
-            case (EditorKey.F3, EditorKeyModifiers.None or EditorKeyModifiers.Shift):
-                _find?.FindFromEditor(forward: e.Modifiers == EditorKeyModifiers.None);
-                break;
-            case (EditorKey.Escape, EditorKeyModifiers.None) when _find?.IsOpen == true && !CompletionList.IsVisible:
-                _find.Close();
-                break;
-            default:
-                return;
+            _find.Close();
+            MarkHandled(e);
+            return;
         }
 
+        // Une touche de modification seule ne rompt pas l'accord.
+        if (ShortcutKeys.From(e.Key, e.Modifiers) is not { } stroke)
+            return;
+
+        var pending = _pendingChord;
+        _pendingChord = null;
+
+        var command = _shortcuts.Match(ShortcutScope.Editor, stroke, pending, out var isChordStart);
+        if (command == ShortcutCommand.None && pending is not null)
+            command = _shortcuts.Match(ShortcutScope.Editor, stroke, null, out isChordStart);
+
+        if (command == ShortcutCommand.None && isChordStart)
+        {
+            _pendingChord = stroke;
+            MarkHandled(e);
+            return;
+        }
+
+        if (command != ShortcutCommand.None && Execute(command))
+            MarkHandled(e);
+    }
+
+    /// <summary>Accord de menu termine par la fenetre (Ctrl+K, Ctrl+D) : le Ctrl+K retenu ici ne doit pas servir a la touche suivante.</summary>
+    private void OnPendingChordsReset(object? sender, EventArgs e) => _pendingChord = null;
+
+    private void MarkHandled(EditorKeyEventArgs e)
+    {
         e.Handled = true;
         _lastHandledKey = (e.Key, e.Modifiers);
         Dispatcher.Dispatch(() => _lastHandledKey = null);
+    }
+
+    /// <summary>Vrai si l'action a ete faite ; sinon la touche suit son cours (ex. edition en lecture seule).</summary>
+    private bool Execute(ShortcutCommand command)
+    {
+        switch (command)
+        {
+            case ShortcutCommand.ZoomIn:
+                Zoom(ZoomStep);
+                return true;
+            case ShortcutCommand.ZoomOut:
+                Zoom(-ZoomStep);
+                return true;
+            case ShortcutCommand.ZoomReset:
+                Zoom(null);
+                return true;
+            case ShortcutCommand.Find or ShortcutCommand.Replace:
+                _find?.Open(replace: command == ShortcutCommand.Replace);
+                return _find is not null;
+            case ShortcutCommand.FindNext or ShortcutCommand.FindPrevious:
+                _find?.FindFromEditor(forward: command == ShortcutCommand.FindNext);
+                return _find is not null;
+            case ShortcutCommand.TriggerCompletion:
+                _completion?.OpenExplicitly();
+                return _completion is not null;
+            case ShortcutCommand.TriggerSignatureHelp:
+                _signatureHelp?.Trigger();
+                return _signatureHelp is not null;
+            default:
+                return _editing?.Execute(command) == true;
+        }
     }
 
     // ---------- Zoom ----------

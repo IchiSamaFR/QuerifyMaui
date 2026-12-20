@@ -86,13 +86,6 @@ public sealed class CompletionController : IDisposable
 
     private void OnKeyDown(object? sender, EditorKeyEventArgs e)
     {
-        if (e.Key == EditorKey.Space && e.Modifiers == EditorKeyModifiers.Control)
-        {
-            e.Handled = true;
-            OpenExplicitly();
-            return;
-        }
-
         if (_session is null || !_popup.IsVisible || e.Modifiers != EditorKeyModifiers.None)
             return;
 
@@ -217,7 +210,8 @@ public sealed class CompletionController : IDisposable
 
     // ---------- Session ----------
 
-    private void OpenExplicitly()
+    /// <summary>Ouverture demandee (raccourci « Afficher l'autocomplétion », Ctrl+Espace par defaut).</summary>
+    public void OpenExplicitly()
     {
         if (_session is not null || !_editor.SelectionState.IsEmpty)
             return;
