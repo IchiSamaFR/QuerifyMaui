@@ -8,13 +8,16 @@ using Quill.Code.Completion;
 namespace Querify.Languages.Linq.Editors;
 
 /// <summary>
-/// Service LINQ de Quill complété des directives <c>//#:package Id@Version</c> : sur une ligne « //#: », les packages du
-/// cache local sont proposés ; partout ailleurs, le service de Quill répond.
+/// Service LINQ de Quill complété des directives <c>//#:package Id@Version</c> : sur une ligne « //#: » ou « #: », les
+/// packages du cache local sont proposés ; partout ailleurs, le service de Quill répond.
 /// </summary>
 public sealed class NuGetDirectiveLanguageService : ICodeLanguageService, IDirectiveCompletion
 {
     // Un commentaire : Roslyn le laisse passer (« #: » seul leve CS9298 hors programme fichier).
     private const string DirectivePrefix = "//#:";
+
+    // Raccourci de saisie : remplace par la directive complete au choix d'un package.
+    private const string ShortPrefix = "#:";
     private const string PackageKeyword = "package";
 
     private readonly ICodeLanguageService _inner;
@@ -40,9 +43,11 @@ public sealed class NuGetDirectiveLanguageService : ICodeLanguageService, IDirec
         while (start < position && code[start] is ' ' or '\t')
             start++;
 
-        return position - start >= DirectivePrefix.Length && string.CompareOrdinal(code, start, DirectivePrefix, 0, DirectivePrefix.Length) == 0
-            ? start + DirectivePrefix.Length
-            : null;
+        if (StartsWith(code, start, position, DirectivePrefix))
+            return start + DirectivePrefix.Length;
+
+        // « #: » seul : la saisie commence au « # », que la suggestion remplace par « //#: ».
+        return StartsWith(code, start, position, ShortPrefix) ? start : null;
     }
 
     public async Task<CompletionList> GetCompletionsAsync(string code, int position, CancellationToken cancellationToken = default)
@@ -62,16 +67,21 @@ public sealed class NuGetDirectiveLanguageService : ICodeLanguageService, IDirec
         }
 
         var data = new DirectiveSpan(start, position - start);
+        var isShort = StartsWith(code, start, position, ShortPrefix);
         var items = packages
-            .Select(p => new CompletionItem
+            .Select(p =>
             {
-                Label = p.Id,
-                Kind = CompletionItemKind.Namespace,
-                Detail = p.Version,
-                InsertText = $"{PackageKeyword} {p.Id}@{p.Version}",
-                // Filtré aussi bien sur « Newt » que sur « package Newt ».
-                FilterText = $"{PackageKeyword} {p.Id}@{p.Version}",
-                Data = data,
+                var directive = $"{PackageKeyword} {p.Id}@{p.Version}";
+                return new CompletionItem
+                {
+                    Label = p.Id,
+                    Kind = CompletionItemKind.Namespace,
+                    Detail = p.Version,
+                    InsertText = isShort ? DirectivePrefix + directive : directive,
+                    // Filtré aussi bien sur « Newt » que sur « package Newt » (précédés de « #: » pour le raccourci).
+                    FilterText = isShort ? $"{ShortPrefix}{p.Id}@{p.Version} {ShortPrefix}{directive}" : directive,
+                    Data = data,
+                };
             })
             .ToList();
 
@@ -94,6 +104,9 @@ public sealed class NuGetDirectiveLanguageService : ICodeLanguageService, IDirec
 
     public Task<HoverInfo?> GetHoverAsync(string code, int position, CancellationToken cancellationToken = default)
         => FindDirectiveStart(code, position) is null ? _inner.GetHoverAsync(code, position, cancellationToken) : Task.FromResult<HoverInfo?>(null);
+
+    private static bool StartsWith(string code, int start, int position, string prefix)
+        => position - start >= prefix.Length && string.CompareOrdinal(code, start, prefix, 0, prefix.Length) == 0;
 
     private sealed record DirectiveSpan(int Start, int Length);
 }

@@ -4,6 +4,7 @@ using Querify.Core.Services.Packages;
 using Querify.Databases.Models.Connections;
 using Querify.Databases.Schemas;
 using Querify.Languages.Editors;
+using Querify.Languages.Linq.Packages;
 using Querify.Languages.Queries;
 using Quill.Code;
 using Quill.Code.CSharp.Linq;
@@ -22,11 +23,13 @@ public sealed class LinqEditorLanguage : IEditorLanguage
 {
     private readonly IDatabaseSchemaCache _schemas;
     private readonly INuGetPackageService _packages;
+    private readonly ScriptPackageResolver _scriptPackages;
 
-    public LinqEditorLanguage(IDatabaseSchemaCache schemas, INuGetPackageService packages)
+    public LinqEditorLanguage(IDatabaseSchemaCache schemas, INuGetPackageService packages, ScriptPackageResolver scriptPackages)
     {
         _schemas = schemas;
         _packages = packages;
+        _scriptPackages = scriptPackages;
     }
 
     public SyntaxLanguage Language => SyntaxLanguage.Linq;
@@ -54,6 +57,7 @@ public sealed class LinqEditorLanguage : IEditorLanguage
         Provider = connection is null ? null : LinqDatabaseProviders.Find(connection),
         Schema = connection is null ? null : cancellationToken => GetSchemaAsync(connection, database, cancellationToken),
         Parameters = parameters,
+        ScriptAssemblies = _scriptPackages.Resolve,
     };
 
     private async Task<SqlDatabaseSchema?> GetSchemaAsync(DatabaseConnectionInfo connection, string? database, CancellationToken cancellationToken)
