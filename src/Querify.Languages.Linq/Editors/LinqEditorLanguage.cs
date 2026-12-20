@@ -1,5 +1,6 @@
 ﻿using Querify.Core.Enums.Editors.Highlighting;
 using Querify.Core.Ioc;
+using Querify.Core.Services.Packages;
 using Querify.Databases.Models.Connections;
 using Querify.Databases.Schemas;
 using Querify.Languages.Editors;
@@ -20,16 +21,18 @@ namespace Querify.Languages.Linq.Editors;
 public sealed class LinqEditorLanguage : IEditorLanguage
 {
     private readonly IDatabaseSchemaCache _schemas;
+    private readonly INuGetPackageService _packages;
 
-    public LinqEditorLanguage(IDatabaseSchemaCache schemas)
+    public LinqEditorLanguage(IDatabaseSchemaCache schemas, INuGetPackageService packages)
     {
         _schemas = schemas;
+        _packages = packages;
     }
 
     public SyntaxLanguage Language => SyntaxLanguage.Linq;
 
     public ICodeLanguageService CreateService(DatabaseConnectionInfo? connection, string? database, IReadOnlyList<QueryParameter> parameters)
-        => new LinqLanguageService(Options(connection, database, parameters));
+        => new NuGetDirectiveLanguageService(new LinqLanguageService(Options(connection, database, parameters)), _packages);
 
     /// <summary>Roslyn et DbContext genere prepares a l'ouverture de l'onglet ; n'echoue jamais.</summary>
     public Task WarmUpAsync(DatabaseConnectionInfo? connection, CancellationToken cancellationToken = default)

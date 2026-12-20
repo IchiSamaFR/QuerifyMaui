@@ -1,6 +1,7 @@
 ﻿using CodeEdit.Maui;
 using Quill.Code;
 using Quill.Code.Completion;
+using Querify.Languages.Editors;
 using RichEdit.Maui;
 using Querify.UI.Extensions;
 using NativeCodeEditor = CodeEdit.Maui.CodeEditor;
@@ -30,6 +31,9 @@ public sealed class CompletionController : IDisposable
 
     private CompletionSession? _session;
     private CompletionTrigger? _pendingTrigger;
+
+    /// <summary>« : » tape : la liste ne s'ouvre que s'il complete une directive « //#: ».</summary>
+    private bool _isPendingDirective;
     private CancellationTokenSource? _pending;
     private bool _isRefreshScheduled;
     private bool _isCommitting;
@@ -148,7 +152,21 @@ public sealed class CompletionController : IDisposable
             return;
         }
 
-        if (IsIdentifierChar(inserted[0]))
+        // Directive « //#: » : points, @ et espaces font partie de la saisie (package Id@Version).
+        if (_session is { IsDirective: true } && inserted[0] != '\n')
+        {
+            ScheduleRefresh();
+            return;
+        }
+
+        if (inserted[0] == ':')
+        {
+            Close();
+            _pendingTrigger = CompletionTrigger.Explicit;
+            _isPendingDirective = true;
+            ScheduleRefresh();
+        }
+        else if (IsIdentifierChar(inserted[0]))
         {
             if (_session is null)
                 _pendingTrigger ??= CompletionTrigger.Typing;
@@ -206,7 +224,8 @@ public sealed class CompletionController : IDisposable
 
         var text = _editor.Document.Text;
         var caret = _editor.SelectionState.Active;
-        StartSessionAsync(CompletionTrigger.Explicit, text, caret, FindWordStart(text, caret), false).FireAndForget("Autocomplétion indisponible.");
+        var (start, isDirective) = FindStart(text, caret);
+        StartSessionAsync(CompletionTrigger.Explicit, text, caret, start, isDirective, false).FireAndForget("Autocomplétion indisponible.");
     }
 
     /// <summary>TextChanged et SelectionChanged arrivent ensemble a chaque frappe : un seul recalcul.</summary>
@@ -234,25 +253,31 @@ public sealed class CompletionController : IDisposable
 
         var text = _editor.Document.Text;
         var caret = selection.Active;
-        var wordStart = FindWordStart(text, caret);
+        var (wordStart, isDirective) = FindStart(text, caret);
 
         if (_session is null)
         {
             if (_pendingTrigger is not { } trigger)
                 return;
 
+            var expectsDirective = _isPendingDirective;
             _pendingTrigger = null;
+            _isPendingDirective = false;
+
+            // Un « : » hors directive (ternaire, argument nomme) n'ouvre rien.
+            if (expectsDirective && !isDirective)
+                return;
 
             // Pas de liste sur un nombre (TOP 10, = 3).
             if (trigger == CompletionTrigger.Typing && (caret == wordStart || char.IsDigit(text[wordStart])))
                 return;
 
-            StartSessionAsync(trigger, text, caret, wordStart).FireAndForget("Autocomplétion indisponible.");
+            StartSessionAsync(trigger, text, caret, wordStart, isDirective).FireAndForget("Autocomplétion indisponible.");
             return;
         }
 
         // Le curseur a quitte le mot de depart, ou l'a entierement efface.
-        if (wordStart != _session.WordStart || (caret == wordStart && _session.Trigger == CompletionTrigger.Typing))
+        if (wordStart != _session.WordStart || isDirective != _session.IsDirective || (caret == wordStart && _session.Trigger == CompletionTrigger.Typing))
         {
             Close();
             return;
@@ -261,7 +286,7 @@ public sealed class CompletionController : IDisposable
         Show(CompletionFilter.Filter(_session.Candidates, text[wordStart..caret]));
     }
 
-    private async Task StartSessionAsync(CompletionTrigger trigger, string text, int caret, int wordStart, bool isDelay = true)
+    private async Task StartSessionAsync(CompletionTrigger trigger, string text, int caret, int wordStart, bool isDirective, bool isDelay = true)
     {
         CancelPending();
         if (_service() is not { } service)
@@ -288,7 +313,7 @@ public sealed class CompletionController : IDisposable
         if (cancellation.IsCancellationRequested || _isDisposed)
             return;
 
-        _session = new CompletionSession(wordStart, trigger, candidates);
+        _session = new CompletionSession(wordStart, trigger, candidates, isDirective);
 
         // Le texte a pu bouger pendant le chargement : on revalide sur l'etat courant.
         Refresh();
@@ -310,6 +335,7 @@ public sealed class CompletionController : IDisposable
     {
         CancelPending();
         _pendingTrigger = null;
+        _isPendingDirective = false;
         _session = null;
         _popup.Hide();
     }
@@ -381,6 +407,12 @@ public sealed class CompletionController : IDisposable
     /// <summary>@ et # pour les variables et tables temporaires T-SQL.</summary>
     private static bool IsIdentifierChar(char c) => char.IsLetterOrDigit(c) || c is '_' or '@' or '#' or '$';
 
+    /// <summary>Debut de la saisie a completer : toute la directive « //#: » si le service en complete, sinon le mot.</summary>
+    private (int Start, bool IsDirective) FindStart(string text, int caret)
+        => (_service() as IDirectiveCompletion)?.FindDirectiveStart(text, caret) is { } start
+            ? (start, true)
+            : (FindWordStart(text, caret), false);
+
     private static int FindWordStart(string text, int caret)
     {
         var start = Math.Clamp(caret, 0, text.Length);
@@ -390,5 +422,5 @@ public sealed class CompletionController : IDisposable
         return start;
     }
 
-    private sealed record CompletionSession(int WordStart, CompletionTrigger Trigger, IReadOnlyList<CompletionItem> Candidates);
+    private sealed record CompletionSession(int WordStart, CompletionTrigger Trigger, IReadOnlyList<CompletionItem> Candidates, bool IsDirective);
 }
