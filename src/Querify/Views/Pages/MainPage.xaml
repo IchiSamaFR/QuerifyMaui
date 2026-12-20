@@ -18,6 +18,11 @@
                                  Session="{Binding .}"
                                  Padding="{DynamicResource CardContentPadding}" />
             </v:DocumentViewSelector.DashboardView>
+            <v:DocumentViewSelector.PackageManagerView>
+                <v:PackageManagerView x:DataType="m:PackageManagerSession"
+                                      Session="{Binding .}"
+                                      Padding="{DynamicResource CardContentPadding}" />
+            </v:DocumentViewSelector.PackageManagerView>
         </v:DocumentViewSelector>
     </v:AbstractPage.Resources>
 
@@ -115,6 +120,11 @@
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Se déconnecter"
                             Command="{Binding MainMenuBar.Connection.DisconnectCommand}" />
+        </MenuBarItem>
+
+        <MenuBarItem Text="Outils">
+            <MenuFlyoutItem Text="Gestionnaire de packages"
+                            Command="{Binding OpenPackageManagerCommand}" />
         </MenuBarItem>
     </v:AbstractPage.MenuBarItems>
 

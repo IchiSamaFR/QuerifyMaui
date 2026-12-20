@@ -31,5 +31,6 @@
     <appconv:CompletionItemIconColorConverter x:Key="CompletionItemIconColorConverter" />
     <appconv:QueryResultColumnsConverter x:Key="QueryResultColumnsConverter" />
     <appconv:DatabaseProviderLabelConverter x:Key="DatabaseProviderLabelConverter" />
+    <appconv:ByteSizeConverter x:Key="ByteSizeConverter" />
 
 </ResourceDictionary>

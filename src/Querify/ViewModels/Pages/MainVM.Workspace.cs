@@ -2,6 +2,7 @@
 using Querify.Core.Enums.Settings;
 using Querify.Core.Models.Dashboards;
 using Querify.Core.Models.Editors;
+using Querify.Core.Models.Packages;
 using Querify.Core.Models.Settings;
 using Querify.UI.Extensions;
 
@@ -80,7 +81,12 @@ public partial class MainVM
 
         return new WorkspaceTab
         {
-            Kind = session is DashboardSession ? WorkspaceTabKind.Dashboard : WorkspaceTabKind.CodeEditor,
+            Kind = session switch
+            {
+                DashboardSession => WorkspaceTabKind.Dashboard,
+                PackageManagerSession => WorkspaceTabKind.PackageManager,
+                _ => WorkspaceTabKind.CodeEditor,
+            },
             FilePath = document.FilePath,
             FallbackName = document.FallbackName,
             Language = document.Language,
@@ -133,6 +139,10 @@ public partial class MainVM
 
     private async Task<AbstractSession?> RestoreTabAsync(WorkspaceTab tab, CancellationToken token)
     {
+        // Pas de fichier derriere le gestionnaire de packages : l'onglet est simplement rouvert.
+        if (tab.Kind == WorkspaceTabKind.PackageManager)
+            return new PackageManagerSession();
+
         string fileText;
         string? editorText = tab.EditorText;
 

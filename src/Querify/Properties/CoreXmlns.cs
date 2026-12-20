@@ -20,6 +20,7 @@
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/models", "Querify.Core.Models.Databases.Connections", AssemblyName = "Querify.Core")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/models", "Querify.Core.Models.Editors", AssemblyName = "Querify.Core")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/models", "Querify.Core.Models.Editors.Highlighting", AssemblyName = "Querify.Core")]
+[assembly: XmlnsDefinition("http://querify.app/dotnet/maui/models", "Querify.Core.Models.Packages", AssemblyName = "Querify.Core")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/models", "Querify.Core.Models.Queries", AssemblyName = "Querify.Core")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/models", "Querify.Core.Models.Settings", AssemblyName = "Querify.Core")]
 [assembly: Microsoft.Maui.Controls.XmlnsPrefix("http://querify.app/dotnet/maui/enums", "en")]
