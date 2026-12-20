@@ -90,6 +90,14 @@
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Tout sélectionner"
                             Command="{Binding MainMenuBar.EditionCommands.SelectAll}" />
+            <MenuFlyoutSeparator />
+            <MenuFlyoutItem Text="Mettre en forme le document"
+                            Command="{Binding MainMenuBar.FormatCommand}">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Shift,Alt"
+                                         Key="F" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
         </MenuBarItem>
 
         <MenuBarItem Text="Affichage">

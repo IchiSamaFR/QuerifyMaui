@@ -1,17 +1,20 @@
 ﻿using Querify.Core.Services.Editors.Highlighting;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using Querify.Core.Enums.Editors.Highlighting;
 using Querify.Core.Ioc;
 using Querify.Core.Models.Editors;
 using Querify.Core.Models.Editors.Highlighting;
 using Querify.Databases.Connections;
+using Querify.Languages.Editors;
 using Querify.Languages.Queries;
 using Querify.Services.Editors;
 using Querify.Services.Editors.Highlighting;
 using Querify.Services.Settings;
 using Querify.UI.Extensions;
 using Querify.ViewModels.Pages.Shared;
+using Quill.Code.Editing;
 
 namespace Querify.ViewModels.Pages.Documents;
 
@@ -26,6 +29,7 @@ public partial class CodeEditorVM : DocumentVM<CodeEditorSession>
     private readonly ISyntaxConfigurationStore _syntaxConfigurations;
     private readonly IConnectionStore _connectionStore;
     private readonly IQueryExecutorResolver _executors;
+    private readonly IEditorLanguageResolver _languages;
 
     /// <summary>Configurations deja lues : changer d'onglet ne relit aucun .xshd.</summary>
     private readonly Dictionary<SyntaxLanguage, SyntaxConfiguration?> _syntaxByLanguage = [];
@@ -39,9 +43,11 @@ public partial class CodeEditorVM : DocumentVM<CodeEditorSession>
         IUserPreferencesStore preferences,
         ISyntaxConfigurationStore syntaxConfigurations,
         IConnectionStore connectionStore,
-        IQueryExecutorResolver executors)
+        IQueryExecutorResolver executors,
+        IEditorLanguageResolver languages)
         : base(connection, status, preferences)
     {
+        _languages = languages;
         _syntaxConfigurations = syntaxConfigurations;
         _connectionStore = connectionStore;
         _executors = executors;
@@ -50,6 +56,7 @@ public partial class CodeEditorVM : DocumentVM<CodeEditorSession>
     protected override void OnSessionSwitched(CodeEditorSession? oldValue, CodeEditorSession? newValue)
     {
         ExecuteQueryCommand.NotifyCanExecuteChanged();
+        FormatDocumentCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(SelectedLanguageKey));
         RefreshSyntaxConfigurationAsync().FireAndForget("Coloration syntaxique indisponible pour cet onglet.");
     }
@@ -95,8 +102,57 @@ public partial class CodeEditorVM : DocumentVM<CodeEditorSession>
             return;
 
         session.Document.Language = language;
+        FormatDocumentCommand.NotifyCanExecuteChanged();
         await RefreshSyntaxConfigurationAsync();
         Status.Set($"Langage de l'onglet : {SyntaxConfiguration?.Definition.Name ?? language.ToString()}.");
+    }
+
+    // ---------- Mise en forme ----------
+
+    private bool CanFormatDocument() => Session is { } session && _languages.Find(session.Document.Language) is not null;
+
+    /// <summary>Remet en forme tout le document ; le texte change par une edition, annulable (Ctrl+Z).</summary>
+    [RelayCommand(CanExecute = nameof(CanFormatDocument))]
+    private async Task FormatDocumentAsync()
+    {
+        // Session capturee : l'utilisateur peut changer d'onglet pendant la mise en forme.
+        if (Session is not { } session || _languages.Find(session.Document.Language) is not { } language)
+            return;
+
+        var document = session.Document;
+        var text = document.EditorText;
+        if (string.IsNullOrWhiteSpace(text))
+            return;
+
+        var editor = Preferences.Editor;
+        var options = new CodeEditingOptions { UseTabs = editor.IsTabIndentation, IndentSize = editor.IndentationSize };
+        try
+        {
+            // Service sur la connexion de l'onglet : le SQL est mis en forme dans le dialecte de son moteur.
+            var service = language.CreateService(Connection.ActiveConnection, null, []);
+            var formatted = await service.FormatAsync(text, options, session.LifetimeToken);
+
+            // Texte modifie pendant la mise en forme : le resultat ecraserait la frappe.
+            if (document.EditorText != text)
+                return;
+
+            if (formatted == text)
+            {
+                Status.Set("Le document est déjà mis en forme.");
+                return;
+            }
+
+            document.EditorText = formatted;
+            Status.Set("Document mis en forme.");
+        }
+        catch (OperationCanceledException)
+        {
+            // Onglet ferme pendant la mise en forme.
+        }
+        catch (Exception ex)
+        {
+            WeakReferenceMessenger.Default.LogError(ex, "Mise en forme du document impossible.");
+        }
     }
 
     // ---------- Execution ----------

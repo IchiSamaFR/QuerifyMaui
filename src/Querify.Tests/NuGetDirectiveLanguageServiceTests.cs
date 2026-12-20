@@ -4,6 +4,7 @@ using Querify.Languages.Linq.Editors;
 using Quill.Code;
 using Quill.Code.Analysis;
 using Quill.Code.Completion;
+using Quill.Code.Editing;
 using Xunit;
 
 namespace Querify.Tests;
@@ -146,5 +147,8 @@ public sealed class NuGetDirectiveLanguageServiceTests
 
         public Task<HoverInfo?> GetHoverAsync(string code, int position, CancellationToken cancellationToken = default)
             => Task.FromResult<HoverInfo?>(null);
+
+        public Task<string> FormatAsync(string code, CodeEditingOptions? options = null, CancellationToken cancellationToken = default)
+            => Task.FromResult(code);
     }
 }

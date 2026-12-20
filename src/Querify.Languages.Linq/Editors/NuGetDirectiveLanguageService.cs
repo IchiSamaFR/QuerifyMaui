@@ -4,6 +4,7 @@ using Querify.Languages.Editors;
 using Quill.Code;
 using Quill.Code.Analysis;
 using Quill.Code.Completion;
+using Quill.Code.Editing;
 
 namespace Querify.Languages.Linq.Editors;
 
@@ -104,6 +105,9 @@ public sealed class NuGetDirectiveLanguageService : ICodeLanguageService, IDirec
 
     public Task<HoverInfo?> GetHoverAsync(string code, int position, CancellationToken cancellationToken = default)
         => FindDirectiveStart(code, position) is null ? _inner.GetHoverAsync(code, position, cancellationToken) : Task.FromResult<HoverInfo?>(null);
+
+    public Task<string> FormatAsync(string code, CodeEditingOptions? options = null, CancellationToken cancellationToken = default)
+        => _inner.FormatAsync(code, options, cancellationToken);
 
     private static bool StartsWith(string code, int start, int position, string prefix)
         => position - start >= prefix.Length && string.CompareOrdinal(code, start, prefix, 0, prefix.Length) == 0;

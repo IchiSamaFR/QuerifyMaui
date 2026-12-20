@@ -36,6 +36,10 @@ public partial class MainMenuBarVM : ObservableObject
     [ObservableProperty]
     public partial ICommand? CancelCommand { get; private set; }
 
+    /// <summary>Mise en forme du script affiche ; null hors onglet de script.</summary>
+    [ObservableProperty]
+    public partial ICommand? FormatCommand { get; private set; }
+
     /// <summary>Commandes d'edition du CodeEditor de la vue affichee.</summary>
     [ObservableProperty]
     public partial CodeEditorCommands? EditionCommands { get; private set; }
@@ -65,14 +69,17 @@ public partial class MainMenuBarVM : ObservableObject
             case CodeEditorSession:
                 ExecuteCommand = _codeEditor.ExecuteQueryCommand;
                 CancelCommand = _codeEditor.ExecuteQueryCancelCommand;
+                FormatCommand = _codeEditor.FormatDocumentCommand;
                 break;
             case DashboardSession:
                 ExecuteCommand = _dashboard.ApplyParametersCommand;
                 CancelCommand = _dashboard.CancelLoadingCommand;
+                FormatCommand = null;
                 break;
             default:
                 ExecuteCommand = null;
                 CancelCommand = null;
+                FormatCommand = null;
                 break;
         }
 
