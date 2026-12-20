@@ -11,6 +11,7 @@
 	  <PackageReference Include="QuillCode.CSharp.Linq.PostgreSql" />
 	  <PackageReference Include="QuillCode.CSharp.Linq.Sqlite" />
 	  <PackageReference Include="QuillCode.CSharp.Linq.SqlServer" />
+	  <PackageReference Include="QuillCode.Sql" />
 	</ItemGroup>
 
 	<ItemGroup>

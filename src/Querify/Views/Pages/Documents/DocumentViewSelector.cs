@@ -1,4 +1,5 @@
 ﻿using Querify.Core.Models.Dashboards;
+using Querify.Core.Models.Packages;
 using Fluentia.Controls;
 
 namespace Querify.Views.Pages.Documents;
@@ -10,7 +11,14 @@ public class DocumentViewSelector : TabViewContentSelector
 
     public View? DashboardView { get; set; }
 
+    public View? PackageManagerView { get; set; }
+
     public override View SelectView(object item)
-        => (item is DashboardSession ? DashboardView : CodeEditorView)
+        => (item switch
+        {
+            DashboardSession => DashboardView,
+            PackageManagerSession => PackageManagerView,
+            _ => CodeEditorView,
+        })
            ?? throw new InvalidOperationException($"Vue non renseignee pour {item.GetType().Name}.");
 }

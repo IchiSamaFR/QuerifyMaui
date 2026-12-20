@@ -3,6 +3,7 @@ using Querify.Core.Ioc;
 using Querify.Core.Models.Queries;
 using Querify.Databases.Models.Connections;
 using Querify.Databases.Schemas;
+using Querify.Languages.Linq.Packages;
 using Querify.Languages.Queries;
 using Quill.Code.Execution;
 using Quill.Code.Scripting;
@@ -18,10 +19,12 @@ namespace Querify.Languages.Linq.Queries;
 public sealed class LinqQueryExecutor : IQueryExecutor
 {
     private readonly IDatabaseSchemaCache _schemas;
+    private readonly ScriptPackageResolver _scriptPackages;
 
-    public LinqQueryExecutor(IDatabaseSchemaCache schemas)
+    public LinqQueryExecutor(IDatabaseSchemaCache schemas, ScriptPackageResolver scriptPackages)
     {
         _schemas = schemas;
+        _scriptPackages = scriptPackages;
     }
 
     public SyntaxLanguage Language => SyntaxLanguage.Linq;
@@ -46,6 +49,15 @@ public sealed class LinqQueryExecutor : IQueryExecutor
 
     private async Task RunAsync(Quill.Code.CSharp.Linq.LinqQueryExecutor executor, DatabaseConnectionInfo connection, string connectionString, string query, DataRunOptions options, CancellationToken cancellationToken)
     {
+        // Sans le package, l'erreur de compilation (« Bogus introuvable ») ne dirait pas quoi faire.
+        var missing = await Task.Run(() => _scriptPackages.FindMissing(query), cancellationToken);
+        if (missing.Count > 0)
+        {
+            var names = string.Join(", ", missing.Select(p => p.Version is null ? p.Id : $"{p.Id} {p.Version}"));
+            options.Log?.Invoke(new LogEntry(LogLevel.Error, $"Package absent du cache : {names}. Ajoutez-le depuis Outils > Gestionnaire de packages."));
+            return;
+        }
+
         SqlDatabaseSchema schema;
         try
         {
@@ -61,10 +73,10 @@ public sealed class LinqQueryExecutor : IQueryExecutor
         await executor.RunAsync(connectionString, schema, query, options, cancellationToken);
     }
 
-    /// <summary>Executeur de Quill sur le moteur de la connexion (meme fournisseur que l'editeur).</summary>
-    private static Quill.Code.CSharp.Linq.LinqQueryExecutor GetExecutor(DatabaseConnectionInfo connection)
+    /// <summary>Executeur de Quill sur le moteur de la connexion (meme fournisseur et memes packages que l'editeur).</summary>
+    private Quill.Code.CSharp.Linq.LinqQueryExecutor GetExecutor(DatabaseConnectionInfo connection)
         => new(LinqDatabaseProviders.Find(connection)
-            ?? throw new NotSupportedException($"Aucun moteur LINQ pour {connection.Provider}."));
+            ?? throw new NotSupportedException($"Aucun moteur LINQ pour {connection.Provider}."), _scriptPackages.Resolve);
 
     private static string GetConnectionString(DatabaseConnectionInfo connection)
     {

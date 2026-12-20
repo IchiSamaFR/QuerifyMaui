@@ -4,6 +4,7 @@ using Querify.Core.Enums.Editors;
 using Querify.Core.Enums.Editors.Highlighting;
 using Querify.Core.Models.Dashboards;
 using Querify.Core.Models.Editors;
+using Querify.Core.Models.Packages;
 using Querify.Core.Serialization;
 using Querify.Services.Editors;
 using System.Globalization;
@@ -126,7 +127,8 @@ public partial class MainVM
     /// <summary>Faux si l'enregistrement a echoue (erreur publiee par RunAsBusyAsync) ou si « Enregistrer sous » a ete annule.</summary>
     private async Task<bool> TrySaveSessionAsync(AbstractSession? session, bool forceSaveAs)
     {
-        if (session is null)
+        // Le gestionnaire de packages n'a rien a enregistrer.
+        if (session is null or PackageManagerSession)
             return false;
 
         // Dernieres modifications du concepteur pas encore reecrites dans le texte.
@@ -279,7 +281,7 @@ public partial class MainVM
     [RelayCommand]
     private async Task RenameTabAsync(AbstractSession? session)
     {
-        if (session is null)
+        if (session is null or PackageManagerSession)
             return;
 
         var document = session.Document;
