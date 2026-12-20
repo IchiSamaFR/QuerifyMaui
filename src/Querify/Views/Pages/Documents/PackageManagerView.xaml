@@ -85,6 +85,7 @@
                    Style="{StaticResource LabelFourthHeaderStyle}" />
 
             <CollectionView ItemsSource="{Binding Packages}"
+                            MaximumHeightRequest="240"
                             SelectionMode="None">
                 <CollectionView.EmptyView>
                     <Label Text="Aucun package installé correspondant : collez une URL nuget.org ou une référence ci-dessus."

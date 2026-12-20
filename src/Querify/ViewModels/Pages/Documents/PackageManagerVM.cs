@@ -154,6 +154,7 @@ public partial class PackageManagerVM : AbstractVM
             // Une version déjà en cache est dans la liste des installés.
             var installed = _cached.Select(p => $"{p.Id}@{p.Version}").ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+            token.ThrowIfCancellationRequested();
             SearchResults.Clear();
             foreach (var result in results.Where(r => !installed.Contains($"{r.Id}@{r.Version}")))
                 SearchResults.Add(result);
