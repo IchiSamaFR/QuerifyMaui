@@ -18,4 +18,13 @@
 		<ProjectReference Include="..\Querify.Languages.Sql\Querify.Languages.Sql.csproj" />
 	</ItemGroup>
 
+	<!-- Services NuGet de l'application : le projet MAUI Windows n'est pas referencable, ses sources sont compilees ici. -->
+	<ItemGroup>
+		<Compile Include="..\Querify\Services\Packages\NuGetFrameworkSelector.cs" Link="Linked\Packages\NuGetFrameworkSelector.cs" />
+		<Compile Include="..\Querify\Services\Packages\NuGetPackageNaming.cs" Link="Linked\Packages\NuGetPackageNaming.cs" />
+		<Compile Include="..\Querify\Services\Packages\NuGetPackageService.cs" Link="Linked\Packages\NuGetPackageService.cs" />
+		<Compile Include="..\Querify\Services\Packages\NuGetReferenceParser.cs" Link="Linked\Packages\NuGetReferenceParser.cs" />
+		<Compile Include="..\Querify\Services\Storage\AppPaths.cs" Link="Linked\Storage\AppPaths.cs" />
+	</ItemGroup>
+
 </Project>
