@@ -84,8 +84,7 @@ public partial class MainVM
             Kind = session switch
             {
                 DashboardSession => WorkspaceTabKind.Dashboard,
-                PackageManagerSession => WorkspaceTabKind.PackageManager,
-                OptionsSession => WorkspaceTabKind.Options,
+                IToolSession tool => tool.Kind,
                 _ => WorkspaceTabKind.CodeEditor,
             },
             FilePath = document.FilePath,

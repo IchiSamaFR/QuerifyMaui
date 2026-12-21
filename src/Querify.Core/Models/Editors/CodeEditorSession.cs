@@ -5,7 +5,7 @@ using Quill.Code.Scripting;
 namespace Querify.Core.Models.Editors;
 
 /// <summary>Onglet de script : le document et le resultat de sa derniere execution.</summary>
-public sealed partial class CodeEditorSession : AbstractSession
+public sealed partial class CodeEditorSession : AbstractSession, IDocumentSession
 {
     public CodeEditorSession(EditorDocument document)
         : base(document)

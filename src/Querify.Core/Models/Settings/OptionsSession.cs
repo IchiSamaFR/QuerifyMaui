@@ -1,10 +1,11 @@
 ﻿using Querify.Core.Enums.Editors.Highlighting;
+using Querify.Core.Enums.Settings;
 using Querify.Core.Models.Editors;
 
 namespace Querify.Core.Models.Settings;
 
 /// <summary>Onglet des options de l'application ; un seul à la fois.</summary>
-public sealed class OptionsSession : AbstractSession
+public sealed class OptionsSession : AbstractSession, IToolSession
 {
     public const string TITLE = "Options";
 
@@ -13,4 +14,6 @@ public sealed class OptionsSession : AbstractSession
         : base(new EditorDocument(TITLE, filePath: null, fileText: string.Empty, SyntaxLanguage.None))
     {
     }
+
+    public WorkspaceTabKind Kind => WorkspaceTabKind.Options;
 }

@@ -77,24 +77,25 @@
                             c:MenuShortcut.Command="CloseTab" />
         </MenuBarItem>
 
+        <!-- Sans commande pour l'onglet affiche (outil, options), une entree se lie a DisabledCommand : grisee -->
         <MenuBarItem Text="Édition">
             <MenuFlyoutItem Text="Annuler"
-                            Command="{Binding MainMenuBar.EditionCommands.Undo}" />
+                            Command="{Binding MainMenuBar.EditionCommands.Undo, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}" />
             <MenuFlyoutItem Text="Rétablir"
-                            Command="{Binding MainMenuBar.EditionCommands.Redo}" />
+                            Command="{Binding MainMenuBar.EditionCommands.Redo, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Couper"
-                            Command="{Binding MainMenuBar.EditionCommands.Cut}" />
+                            Command="{Binding MainMenuBar.EditionCommands.Cut, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}" />
             <MenuFlyoutItem Text="Copier"
-                            Command="{Binding MainMenuBar.EditionCommands.Copy}" />
+                            Command="{Binding MainMenuBar.EditionCommands.Copy, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}" />
             <MenuFlyoutItem Text="Coller"
-                            Command="{Binding MainMenuBar.EditionCommands.Paste}" />
+                            Command="{Binding MainMenuBar.EditionCommands.Paste, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Tout sélectionner"
-                            Command="{Binding MainMenuBar.EditionCommands.SelectAll}" />
+                            Command="{Binding MainMenuBar.EditionCommands.SelectAll, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Mettre en forme le document"
-                            Command="{Binding MainMenuBar.FormatCommand}"
+                            Command="{Binding MainMenuBar.FormatCommand, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}"
                             c:MenuShortcut.Command="FormatDocument" />
         </MenuBarItem>
 
@@ -119,10 +120,10 @@
 
         <MenuBarItem Text="Requête">
             <MenuFlyoutItem Text="Exécuter"
-                            Command="{Binding MainMenuBar.ExecuteCommand}"
+                            Command="{Binding MainMenuBar.ExecuteCommand, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}"
                             c:MenuShortcut.Command="ExecuteQuery" />
             <MenuFlyoutItem Text="Annuler l'exécution"
-                            Command="{Binding MainMenuBar.CancelCommand}"
+                            Command="{Binding MainMenuBar.CancelCommand, FallbackValue={x:Static vm:MainMenuBarVM.DisabledCommand}, TargetNullValue={x:Static vm:MainMenuBarVM.DisabledCommand}}"
                             c:MenuShortcut.Command="CancelExecution" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Se déconnecter"

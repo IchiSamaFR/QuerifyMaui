@@ -56,7 +56,17 @@ public static class MenuShortcut
 
         Items.RemoveAll(r => !r.TryGetTarget(out var target) || target == item);
         Items.Add(new WeakReference<MenuFlyoutItem>(item));
+
+        // Le natif (texte du raccourci) n'existe qu'une fois le handler cree.
+        item.HandlerChanged -= OnItemHandlerChanged;
+        item.HandlerChanged += OnItemHandlerChanged;
         Apply(item, Shortcuts);
+    }
+
+    private static void OnItemHandlerChanged(object? sender, EventArgs e)
+    {
+        if (sender is MenuFlyoutItem item)
+            Apply(item, Shortcuts);
     }
 
     private static void ApplyAll()
@@ -157,8 +167,17 @@ public static class MenuShortcut
     {
         item.KeyboardAccelerators.Clear();
 
+        var current = shortcuts.Get(GetCommand(item));
+
+#if WINDOWS
+        // WinUI garde le texte du raccourci calcule a l'ouverture : on le fixe, il suit aussi les accords (Ctrl+K, Ctrl+D).
+        // Une espace masque le texte quand il n'y a aucun raccourci.
+        if (item.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.MenuFlyoutItem native)
+            native.KeyboardAcceleratorTextOverride = current?.DisplayText ?? " ";
+#endif
+
         // Un accord ou un symbole ne s'exprime pas en KeyboardAccelerator : la page Options les refuse pour les menus.
-        if (shortcuts.Get(GetCommand(item)) is { IsChord: false } gesture && ShortcutKeys.ToAcceleratorKey(gesture.First.Key) is { } key)
+        if (current is { IsChord: false } gesture && ShortcutKeys.ToAcceleratorKey(gesture.First.Key) is { } key)
         {
             item.KeyboardAccelerators.Add(new KeyboardAccelerator
             {

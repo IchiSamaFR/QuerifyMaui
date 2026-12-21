@@ -11,7 +11,7 @@ namespace Querify.Core.Models.Dashboards;
 /// Etat d'un onglet .schx : vue affichee, definition lue, valeurs des parametres, pile des pages ouvertes
 /// (fil d'Ariane), lecture des cartes et, dans le concepteur, la carte selectionnee et les cases libres de la grille.
 /// </summary>
-public sealed partial class DashboardSession : AbstractSession
+public sealed partial class DashboardSession : AbstractSession, IDocumentSession
 {
     /// <summary>
     /// Etapes du fil d'Ariane qui gardent leurs resultats (la page affichee comprise) ; les plus anciennes

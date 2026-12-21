@@ -19,6 +19,7 @@ public sealed record ShortcutGesture(ShortcutKeyStroke First, ShortcutKeyStroke?
     }
 
     public static bool TryParse(string? text, out ShortcutGesture? gesture)
+
     {
         gesture = null;
         if (string.IsNullOrWhiteSpace(text))

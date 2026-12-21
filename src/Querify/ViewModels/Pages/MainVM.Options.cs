@@ -8,14 +8,5 @@ public partial class MainVM
 {
     /// <summary>Un seul onglet : le rouvrir reactive celui deja ouvert.</summary>
     [RelayCommand]
-    private void OpenOptions()
-    {
-        if (Sessions.OfType<OptionsSession>().FirstOrDefault() is { } existing)
-        {
-            SelectedSession = existing;
-            return;
-        }
-
-        Add(new OptionsSession());
-    }
+    private void OpenOptions() => OpenTool<OptionsSession>();
 }

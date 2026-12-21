@@ -99,6 +99,21 @@ public partial class MainVM : AbstractVM
     {
         _connection.AttachSession(value);
         MainMenuBar.AttachSession(value);
+        SaveCommand.NotifyCanExecuteChanged();
+        SaveAsCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>Onglet d'outil : un seul exemplaire, reactive s'il est deja ouvert.</summary>
+    private void OpenTool<TSession>()
+        where TSession : AbstractSession, IToolSession, new()
+    {
+        if (Sessions.OfType<TSession>().FirstOrDefault() is { } existing)
+        {
+            SelectedSession = existing;
+            return;
+        }
+
+        Add(new TSession());
     }
 
     /// <summary>Ajoute l'onglet et le selectionne ; sans connexion propre, il prend celle de l'onglet courant.</summary>

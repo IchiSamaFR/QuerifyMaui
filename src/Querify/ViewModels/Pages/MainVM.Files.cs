@@ -4,7 +4,6 @@ using Querify.Core.Enums.Editors;
 using Querify.Core.Enums.Editors.Highlighting;
 using Querify.Core.Models.Dashboards;
 using Querify.Core.Models.Editors;
-using Querify.Core.Models.Packages;
 using Querify.Core.Serialization;
 using Querify.Services.Editors;
 using System.Globalization;
@@ -118,17 +117,23 @@ public partial class MainVM
         _status.Set($"{fileName} ouvert.");
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsDocumentSelected))]
     private async Task SaveAsync() => await TrySaveSessionAsync(SelectedSession, forceSaveAs: false);
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsDocumentSelected))]
     private async Task SaveAsAsync() => await TrySaveSessionAsync(SelectedSession, forceSaveAs: true);
+
+    /// <summary>Menus Enregistrer : seulement sur un onglet de document (pas un outil comme les options).</summary>
+    private bool IsDocumentSelected() => SelectedSession is IDocumentSession;
+
+    /// <summary>Menu contextuel d'un onglet : enregistrer, renommer.</summary>
+    private static bool IsDocumentTab(AbstractSession? session) => session is IDocumentSession;
 
     /// <summary>Faux si l'enregistrement a echoue (erreur publiee par RunAsBusyAsync) ou si « Enregistrer sous » a ete annule.</summary>
     private async Task<bool> TrySaveSessionAsync(AbstractSession? session, bool forceSaveAs)
     {
-        // Le gestionnaire de packages n'a rien a enregistrer.
-        if (session is null or PackageManagerSession)
+        // Un onglet d'outil (packages, options) n'a rien a enregistrer.
+        if (session is not IDocumentSession)
             return false;
 
         // Dernieres modifications du concepteur pas encore reecrites dans le texte.
@@ -222,7 +227,7 @@ public partial class MainVM
     {
         // Dernieres modifications du concepteur : elles comptent dans IsDirty.
         _dashboard.FlushPendingWrites();
-        if (!session.Document.IsDirty)
+        if (session is not IDocumentSession || !session.Document.IsDirty)
             return true;
 
         // L'utilisateur voit le document dont il est question.
@@ -271,17 +276,17 @@ public partial class MainVM
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsDocumentTab))]
     private async Task SaveTabAsync(AbstractSession? session) => await TrySaveSessionAsync(session, forceSaveAs: false);
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsDocumentTab))]
     private async Task SaveTabAsAsync(AbstractSession? session) => await TrySaveSessionAsync(session, forceSaveAs: true);
 
     /// <summary>Fichier enregistre : renomme sur le disque ; document sans titre : change son nom d'onglet.</summary>
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsDocumentTab))]
     private async Task RenameTabAsync(AbstractSession? session)
     {
-        if (session is null or PackageManagerSession)
+        if (session is not IDocumentSession)
             return;
 
         var document = session.Document;
@@ -342,7 +347,7 @@ public partial class MainVM
             _status.Set($"{Path.GetFileName(path)} est introuvable sur le disque.", isError: true);
     }
 
-    private static bool CanRevealTab(AbstractSession? session) => session?.Document.HasPath == true;
+    private static bool CanRevealTab(AbstractSession? session) => session is IDocumentSession { Document.HasPath: true };
 
     [RelayCommand(CanExecute = nameof(CanRevealTab))]
     private async Task CopyTabPathAsync(AbstractSession? session)

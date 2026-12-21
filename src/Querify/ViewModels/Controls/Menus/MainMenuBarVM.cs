@@ -25,6 +25,12 @@ public partial class MainMenuBarVM : ObservableObject
     private readonly DashboardVM _dashboard;
     private AbstractSession? _session;
 
+    /// <summary>
+    /// Commande jamais executable : les menus sans commande pour l'onglet affiche (outil, options) s'y lient pour etre
+    /// grises, une commande null laissant l'entree active.
+    /// </summary>
+    public static ICommand DisabledCommand { get; } = new Command(() => { }, () => false);
+
     public UserPreferences Preferences { get; }
 
     public DatabaseConnectionVM Connection { get; }

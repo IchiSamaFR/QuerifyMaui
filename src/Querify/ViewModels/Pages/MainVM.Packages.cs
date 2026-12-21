@@ -8,14 +8,5 @@ public partial class MainVM
 {
     /// <summary>Un seul onglet : le rouvrir reactive celui deja ouvert.</summary>
     [RelayCommand]
-    private void OpenPackageManager()
-    {
-        if (Sessions.OfType<PackageManagerSession>().FirstOrDefault() is { } existing)
-        {
-            SelectedSession = existing;
-            return;
-        }
-
-        Add(new PackageManagerSession());
-    }
+    private void OpenPackageManager() => OpenTool<PackageManagerSession>();
 }
