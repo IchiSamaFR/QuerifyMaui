@@ -37,12 +37,13 @@
             </Grid.Triggers>
             
             <!-- Bascule Rechercher / Remplacer -->
-            <fluentia:CommandBarButton VerticalOptions="Start"
-                                 Icon="{x:Static icons:MaterialRounded.Chevron_right}"
-                                 Command="{Binding ToggleReplaceCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
-                                 ToolTipProperties.Text="Afficher le remplacement (Ctrl+H)">
-                <fluentia:CommandBarButton.Triggers>
-                    <DataTrigger TargetType="fluentia:CommandBarButton"
+            <inp:ButtonView VerticalOptions="Start"
+                            Icon="{x:Static icons:MaterialRounded.Chevron_right}"
+                            Command="{Binding ToggleReplaceCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
+                            ToolTipProperties.Text="Afficher le remplacement (Ctrl+H)"
+                            StyleClass="Icon">
+                <inp:ButtonView.Triggers>
+                    <DataTrigger TargetType="inp:ButtonView"
                                  Binding="{Binding IsReplaceMode, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                  Value="True">
                         <Setter Property="Icon"
@@ -50,8 +51,8 @@
                         <Setter Property="ToolTipProperties.Text"
                                 Value="Masquer le remplacement" />
                     </DataTrigger>
-                </fluentia:CommandBarButton.Triggers>
-            </fluentia:CommandBarButton>
+                </inp:ButtonView.Triggers>
+            </inp:ButtonView>
 
             <!-- ============ Rechercher ============ -->
             <Grid Grid.Column="1">
@@ -92,19 +93,22 @@
                     </Button.Triggers>
                 </Button>
 
-                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Arrow_upward}"
-                                     Command="{Binding FindPreviousCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
-                                     ToolTipProperties.Text="Précédent (Maj+F3)" />
+                <inp:ButtonView Icon="{x:Static icons:MaterialRounded.Arrow_upward}"
+                                Command="{Binding FindPreviousCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
+                                ToolTipProperties.Text="Précédent (Maj+F3)"
+                                StyleClass="Icon" />
 
-                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Arrow_downward}"
-                                     Command="{Binding FindNextCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
-                                     ToolTipProperties.Text="Suivant (F3)" />
+                <inp:ButtonView Icon="{x:Static icons:MaterialRounded.Arrow_downward}"
+                                Command="{Binding FindNextCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
+                                ToolTipProperties.Text="Suivant (F3)"
+                                StyleClass="Icon" />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Grid.Column="3">
-                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Close}"
-                                     Command="{Binding CloseCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
-                                     ToolTipProperties.Text="Fermer (Échap)" />
+                <inp:ButtonView Icon="{x:Static icons:MaterialRounded.Close}"
+                                Command="{Binding CloseCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
+                                ToolTipProperties.Text="Fermer (Échap)"
+                                StyleClass="Icon" />
             </HorizontalStackLayout>
 
             <!-- ============ Remplacer ============ -->
@@ -127,13 +131,15 @@
             <HorizontalStackLayout Grid.Column="2"
                                    Grid.Row="1">
 
-                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Find_replace}"
-                                     Command="{Binding ReplaceCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
-                                     ToolTipProperties.Text="Remplacer l'occurrence courante et passer à la suivante" />
+                <inp:ButtonView Icon="{x:Static icons:MaterialRounded.Find_replace}"
+                                Command="{Binding ReplaceCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
+                                ToolTipProperties.Text="Remplacer l'occurrence courante et passer à la suivante"
+                                StyleClass="Icon" />
 
-                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Done_all}"
-                                     Command="{Binding ReplaceAllCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
-                                     ToolTipProperties.Text="Tout remplacer (une seule étape d'annulation)" />
+                <inp:ButtonView Icon="{x:Static icons:MaterialRounded.Done_all}"
+                                Command="{Binding ReplaceAllCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
+                                ToolTipProperties.Text="Tout remplacer (une seule étape d'annulation)"
+                                StyleClass="Icon" />
             </HorizontalStackLayout>
         </Grid>
     </Border>

@@ -24,11 +24,12 @@
                     </Label.FormattedText>
                 </Label>
             </VerticalStackLayout>
-            <fluentia:CommandBarButton Grid.Column="1"
-                                 Command="{Binding RefreshCommand}"
-                                 Icon="{x:Static icons:MaterialRounded.Sync}"
-                                 VerticalOptions="Center"
-                                 ToolTipProperties.Text="Actualiser la liste" />
+            <inp:ButtonView Grid.Column="1"
+                            Command="{Binding RefreshCommand}"
+                            Icon="{x:Static icons:MaterialRounded.Sync}"
+                            VerticalOptions="Center"
+                            ToolTipProperties.Text="Actualiser la liste"
+                            StyleClass="Icon" />
         </Grid>
 
         <!-- ============ Recherche / ajout : nom, URL nuget.org, PackageReference, dotnet add package ou « Id Version » ============ -->
@@ -39,11 +40,12 @@
                    Placeholder="Nom du package, URL nuget.org, ligne PackageReference, dotnet add package ou « Id Version »"
                    ReturnCommand="{Binding InstallCommand}"
                    IsEnabled="{Binding IsInstalling, Converter={StaticResource BooleanInvertConverter}}" />
-            <fluentia:CommandBarButton Grid.Column="1"
-                                 Command="{Binding PasteReferenceCommand}"
-                                 Icon="{x:Static icons:MaterialRounded.Content_paste}"
-                                 VerticalOptions="Center"
-                                 ToolTipProperties.Text="Coller depuis le presse-papiers" />
+            <inp:ButtonView Grid.Column="1"
+                            Command="{Binding PasteReferenceCommand}"
+                            Icon="{x:Static icons:MaterialRounded.Content_paste}"
+                            VerticalOptions="Center"
+                            ToolTipProperties.Text="Coller depuis le presse-papiers"
+                            StyleClass="Icon" />
             <fluentia:CommandBarButton Grid.Column="2"
                                  StyleClass="Accent"
                                  Command="{Binding InstallCommand}"
@@ -116,13 +118,14 @@
                                         </Label.FormattedText>
                                     </Label>
                                 </VerticalStackLayout>
-                                <fluentia:CommandBarButton Grid.Column="1"
-                                                     Command="{Binding ViewModel.DeleteCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
-                                                     CommandParameter="{Binding .}"
-                                                     Icon="{x:Static icons:MaterialRounded.Delete}"
-                                                     TextColor="{StaticResource Danger}"
-                                                     VerticalOptions="Center"
-                                                     ToolTipProperties.Text="Supprimer du cache" />
+                                <inp:ButtonView Grid.Column="1"
+                                                Command="{Binding ViewModel.DeleteCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
+                                                CommandParameter="{Binding .}"
+                                                Icon="{x:Static icons:MaterialRounded.Delete}"
+                                                IconColor="{StaticResource Danger}"
+                                                VerticalOptions="Center"
+                                                ToolTipProperties.Text="Supprimer du cache"
+                                                StyleClass="Icon" />
                             </Grid>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
@@ -179,12 +182,13 @@
                                            LineBreakMode="TailTruncation"
                                            MaxLines="1" />
                                 </VerticalStackLayout>
-                                <fluentia:CommandBarButton Grid.Column="1"
-                                                     Command="{Binding ViewModel.InstallResultCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
-                                                     CommandParameter="{Binding .}"
-                                                     Icon="{x:Static icons:MaterialRounded.Download}"
-                                                     VerticalOptions="Center"
-                                                     ToolTipProperties.Text="Ajouter au cache" />
+                                <inp:ButtonView Grid.Column="1"
+                                                Command="{Binding ViewModel.InstallResultCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
+                                                CommandParameter="{Binding .}"
+                                                Icon="{x:Static icons:MaterialRounded.Download}"
+                                                VerticalOptions="Center"
+                                                ToolTipProperties.Text="Ajouter au cache"
+                                                StyleClass="Icon" />
                             </Grid>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>

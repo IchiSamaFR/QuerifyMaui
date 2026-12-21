@@ -63,5 +63,4 @@
         <Setter Property="VerticalSpacing"
                 Value="{DynamicResource DefaultCollectionSpacing}" />
     </Style>
-
 </ResourceDictionary>

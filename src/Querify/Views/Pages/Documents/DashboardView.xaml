@@ -31,22 +31,25 @@
                 </fluentia:FluentPicker.IsEnabled>
             </fluentia:FluentPicker>
 
-            <fluentia:CommandBarButton Command="{Binding ApplyParametersCommand}"
-                                 Icon="{x:Static icons:MaterialRounded.Play_arrow}"
-                                 TextColor="{StaticResource Success}"
-                                 ToolTipProperties.Text="Appliquer les paramètres et recharger les cartes" />
+            <inp:ButtonView Command="{Binding ApplyParametersCommand}"
+                            Icon="{x:Static icons:MaterialRounded.Play_arrow}"
+                            IconColor="{StaticResource Success}"
+                            ToolTipProperties.Text="Appliquer les paramètres et recharger les cartes"
+                            StyleClass="Icon" />
 
-            <fluentia:CommandBarButton Command="{Binding CancelLoadingCommand}"
-                                 Icon="{x:Static icons:MaterialRounded.Stop}"
-                                 TextColor="{StaticResource Danger}"
-                                 ToolTipProperties.Text="Arrêter le chargement des cartes" />
+            <inp:ButtonView Command="{Binding CancelLoadingCommand}"
+                            Icon="{x:Static icons:MaterialRounded.Stop}"
+                            IconColor="{StaticResource Danger}"
+                            ToolTipProperties.Text="Arrêter le chargement des cartes"
+                            StyleClass="Icon" />
 
             <fluentia:CommandBarSeparator />
 
-            <fluentia:CommandBarButton Command="{Binding Connection.DisconnectCommand}"
-                                 Icon="{x:Static icons:MaterialRounded.Power_off}"
-                                 TextColor="{StaticResource Danger}"
-                                 ToolTipProperties.Text="Déconnecter la connexion" />
+            <inp:ButtonView Command="{Binding Connection.DisconnectCommand}"
+                            Icon="{x:Static icons:MaterialRounded.Power_off}"
+                            IconColor="{StaticResource Danger}"
+                            ToolTipProperties.Text="Déconnecter la connexion"
+                            StyleClass="Icon" />
 
             <fluentia:FluentPicker ItemsSource="{Binding Connection.Connections}"
                              DisplayMemberPath="Name"

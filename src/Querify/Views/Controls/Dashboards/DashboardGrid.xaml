@@ -333,10 +333,11 @@
                             </BindableLayout.ItemTemplate>
                         </HorizontalStackLayout>
 
-                        <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Add}"
-                                             Command="{Binding AddPageCommand}"
-                                             VerticalOptions="Center"
-                                             ToolTipProperties.Text="Nouvelle page" />
+                        <inp:ButtonView Icon="{x:Static icons:MaterialRounded.Add}"
+                                        Command="{Binding AddPageCommand}"
+                                        VerticalOptions="Center"
+                                        ToolTipProperties.Text="Nouvelle page"
+                                        StyleClass="Icon" />
                     </HorizontalStackLayout>
                 </ScrollView>
             </VerticalStackLayout>

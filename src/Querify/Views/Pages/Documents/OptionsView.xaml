@@ -64,19 +64,21 @@
                         <c:ShortcutCaptureField Grid.Column="1"
                                                 Gesture="{Binding Gesture, Mode=TwoWay}"
                                                 VerticalOptions="Center" />
-                        <fluentia:CommandBarButton Grid.Column="2"
-                                             Command="{Binding ViewModel.ClearCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
-                                             CommandParameter="{Binding .}"
-                                             Icon="{x:Static icons:MaterialRounded.Cancel}"
-                                             VerticalOptions="Center"
-                                             ToolTipProperties.Text="Aucun raccourci" />
-                        <fluentia:CommandBarButton Grid.Column="3"
-                                             Command="{Binding ViewModel.ResetCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
-                                             CommandParameter="{Binding .}"
-                                             Icon="{x:Static icons:MaterialRounded.Undo}"
-                                             IsEnabled="{Binding IsCustomized}"
-                                             VerticalOptions="Center"
-                                             ToolTipProperties.Text="Rétablir le raccourci d'origine" />
+                        <inp:ButtonView Grid.Column="2"
+                                        Command="{Binding ViewModel.ClearCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
+                                        CommandParameter="{Binding .}"
+                                        Icon="{x:Static icons:MaterialRounded.Cancel}"
+                                        VerticalOptions="Center"
+                                        ToolTipProperties.Text="Aucun raccourci"
+                                        StyleClass="Icon" />
+                        <inp:ButtonView Grid.Column="3"
+                                        Command="{Binding ViewModel.ResetCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
+                                        CommandParameter="{Binding .}"
+                                        Icon="{x:Static icons:MaterialRounded.Undo}"
+                                        IsEnabled="{Binding IsCustomized}"
+                                        VerticalOptions="Center"
+                                        ToolTipProperties.Text="Rétablir le raccourci d'origine"
+                                        StyleClass="Icon" />
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

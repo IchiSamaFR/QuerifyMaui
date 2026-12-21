@@ -13,27 +13,31 @@
                 <Label Text="Explorateur d'objets"
                        Style="{StaticResource LabelThirdHeaderStyle}"
                        VerticalOptions="Center" />
-                <fluentia:CommandBarButton Grid.Column="1"
-                                           Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=v:ConnectionExplorerView}"
-                                           Icon="{x:Static icons:MaterialRounded.Close}"
-                                           TextColor="{StaticResource LabelTertiary}"
-                                           ToolTipProperties.Text="Fermer l'explorateur" />
+                <inp:ButtonView Grid.Column="1"
+                                Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=v:ConnectionExplorerView}"
+                                Icon="{x:Static icons:MaterialRounded.Close}"
+                                IconColor="{StaticResource LabelTertiary}"
+                                ToolTipProperties.Text="Fermer l'explorateur"
+                                StyleClass="Icon" />
             </Grid>
 
             <Grid ColumnDefinitions="*,Auto"
                   Grid.Row="1">
                 <HorizontalStackLayout Spacing="0">
-                    <fluentia:CommandBarButton Command="{Binding CollapseAllCommand}"
-                                               Icon="{x:Static icons:MaterialRounded.Stack}"
-                                               ToolTipProperties.Text="Reduire tout" />
+                    <inp:ButtonView Command="{Binding CollapseAllCommand}"
+                                    Icon="{x:Static icons:MaterialRounded.Stack}"
+                                    ToolTipProperties.Text="Reduire tout"
+                                    StyleClass="Icon" />
                     <fluentia:CommandBarSeparator />
-                    <fluentia:CommandBarButton Command="{Binding RefreshCommand}"
-                                               Icon="{x:Static icons:MaterialRounded.Sync}"
-                                               ToolTipProperties.Text="Actualiser" />
-                    <fluentia:CommandBarButton Command="{Binding AddConnectionCommand}"
-                                               Icon="{x:Static icons:MaterialRounded.Add_link}"
-                                               TextColor="{StaticResource Secondary}"
-                                               ToolTipProperties.Text="Se connecter..." />
+                    <inp:ButtonView Command="{Binding RefreshCommand}"
+                                    Icon="{x:Static icons:MaterialRounded.Sync}"
+                                    ToolTipProperties.Text="Actualiser"
+                                    StyleClass="Icon" />
+                    <inp:ButtonView Command="{Binding AddConnectionCommand}"
+                                    Icon="{x:Static icons:MaterialRounded.Add_link}"
+                                    IconColor="{StaticResource Secondary}"
+                                    ToolTipProperties.Text="Se connecter..."
+                                    StyleClass="Icon" />
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Grid.Column="1"
                                        Spacing="4">

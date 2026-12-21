@@ -66,20 +66,22 @@
                     <Label Text="{Binding DisplayedItemsCount, Source={x:Reference ResultGrid}, StringFormat='{0} après filtre', x:DataType=fluentia:DataGrid}"
                            Style="{StaticResource LabelTertiaryStyle}"
                            VerticalOptions="Center" />
-                    <fluentia:CommandBarButton Command="{Binding ClearFiltersCommand, Source={x:Reference ResultGrid}, x:DataType=fluentia:DataGrid}"
-                                         Icon="{x:Static icons:MaterialRounded.Close}"
-                                         TextColor="{StaticResource LabelTertiary}"
-                                         ToolTipProperties.Text="Effacer tous les filtres" />
+                    <inp:ButtonView Command="{Binding ClearFiltersCommand, Source={x:Reference ResultGrid}, x:DataType=fluentia:DataGrid}"
+                                    Icon="{x:Static icons:MaterialRounded.Close}"
+                                    IconColor="{StaticResource LabelTertiary}"
+                                    ToolTipProperties.Text="Effacer tous les filtres"
+                                    StyleClass="Icon" />
                 </HorizontalStackLayout>
 
                 <Label Text="{Binding Result.ElapsedLabel, Source={x:Reference root}, FallbackValue='', x:DataType=c:QueryResultsPanel}"
                        Style="{StaticResource LabelTertiaryStyle}"
                        VerticalOptions="Center" />
 
-                <fluentia:CommandBarButton Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=c:QueryResultsPanel}"
-                                     Icon="{x:Static icons:MaterialRounded.Close}"
-                                     TextColor="{StaticResource LabelTertiary}"
-                                     ToolTipProperties.Text="Fermer les résultats" />
+                <inp:ButtonView Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=c:QueryResultsPanel}"
+                                Icon="{x:Static icons:MaterialRounded.Close}"
+                                IconColor="{StaticResource LabelTertiary}"
+                                ToolTipProperties.Text="Fermer les résultats"
+                                StyleClass="Icon" />
             </HorizontalStackLayout>
         </fluentia:TabView.TabStripFooter>
     </fluentia:TabView>
