@@ -9,31 +9,31 @@
 
         <!-- ============ En-tete : execution et connexion ============ -->
         <HorizontalStackLayout>
-            <fl:FluentPicker ItemsSource="{x:Static vm:QueryLanguages.All}"
+            <fluentia:FluentPicker ItemsSource="{x:Static vm:QueryLanguages.All}"
                              DisplayMemberPath="Value"
                              SelectedValuePath="Key"
                              SelectedValue="{Binding SelectedLanguageKey, Mode=TwoWay}"
                              WidthRequest="120"
                              ToolTipProperties.Text="Langage de l'onglet" />
 
-            <fl:CommandBarButton Command="{Binding ExecuteQueryCommand}"
-                                 Icon="{x:Static mi:FluentIcons.Play16}"
+            <fluentia:CommandBarButton Command="{Binding ExecuteQueryCommand}"
+                                 Icon="{x:Static icons:MaterialRounded.Play_arrow}"
                                  TextColor="{StaticResource Success}"
                                  ToolTipProperties.Text="Exécuter la requête" />
 
-            <fl:CommandBarButton Command="{Binding ExecuteQueryCancelCommand}"
-                                 Icon="{x:Static mi:FluentIcons.Stop16}"
+            <fluentia:CommandBarButton Command="{Binding ExecuteQueryCancelCommand}"
+                                 Icon="{x:Static icons:MaterialRounded.Stop}"
                                  TextColor="{StaticResource Danger}"
                                  ToolTipProperties.Text="Arrêter l'exécution de la requête" />
 
-            <fl:CommandBarSeparator />
+            <fluentia:CommandBarSeparator />
 
-            <fl:CommandBarButton Command="{Binding Connection.DisconnectCommand}"
-                                 Icon="{x:Static mi:FluentIcons.PlugDisconnected20}"
+            <fluentia:CommandBarButton Command="{Binding Connection.DisconnectCommand}"
+                                 Icon="{x:Static icons:MaterialRounded.Power_off}"
                                  TextColor="{StaticResource Danger}"
                                  ToolTipProperties.Text="Déconnecter la connexion" />
 
-            <fl:FluentPicker ItemsSource="{Binding Connection.Connections}"
+            <fluentia:FluentPicker ItemsSource="{Binding Connection.Connections}"
                              DisplayMemberPath="Name"
                              SelectedValuePath="."
                              SelectedValue="{Binding Connection.SelectedConnection, Mode=TwoWay}"

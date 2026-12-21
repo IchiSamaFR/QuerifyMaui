@@ -100,7 +100,7 @@
                                     <Button VerticalOptions="Center"
                                             Grid.Column="1"
                                             StyleClass="Accent,Icon"
-                                            ImageSource="{mk:FluentFilledImage Icon=Flowchart20Filled, IconColor={StaticResource TextOnInfo}}"
+                                            ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Account_tree}, IconColor={StaticResource TextOnInfo}}"
                                             IsVisible="{Binding IsSelected}"
                                             Clicked="OnFlowchartButtonClicked">
                                         <FlyoutBase.ContextFlyout>
@@ -140,7 +140,7 @@
                                            Placeholder="Texte du bouton..." />
 
                                     <Grid>
-                                        <Image Source="{mk:FluentFilledImage Icon=Link16Filled}"
+                                        <Image Source="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Link}}"
                                                VerticalOptions="Fill"
                                                HorizontalOptions="Start"
                                                WidthRequest="16"
@@ -148,7 +148,7 @@
                                                Margin="6" />
 
                                         <!-- Navigation : bouton, ou clic sur une ligne du tableau -->
-                                        <fl:FluentPicker Padding="26,0,0,0"
+                                        <fluentia:FluentPicker Padding="26,0,0,0"
                                                          ItemsSource="{Binding DisplayedSession.PageChoices, Source={RelativeSource AncestorType={x:Type c:DashboardGrid}}, x:DataType=c:DashboardGrid}"
                                                          DisplayMemberPath="Title"
                                                          SelectedValuePath="Id"
@@ -230,7 +230,7 @@
                                                    ReturnCommand="{Binding ApplyParametersCommand, Source={x:Reference Root}, x:DataType=c:DashboardGrid}"
                                                    WidthRequest="120" />
                                             <v:MenuButton Grid.Column="1"
-                                                          ImageSource="{mk:FluentFilledImage Icon=MoreHorizontal16Filled}"
+                                                          ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.More_horiz}}"
                                                           IsVisible="{Binding DisplayedSession.IsDesigning, Source={x:Reference Root}, x:DataType=c:DashboardGrid}"
                                                           VerticalOptions="Center"
                                                           HorizontalOptions="End"
@@ -260,7 +260,7 @@
                         <Button VerticalOptions="Center"
                                 StyleClass="Accent"
                                 Text="Ajouter"
-                                ImageSource="{mk:FluentFilledImage Icon=Add20Filled, IconSize=14, IconColor={StaticResource TextOnInfo}}"
+                                ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Add}, IconSize=14, IconColor={StaticResource TextOnInfo}}"
                                 Command="{Binding AddParameterCommand}"
                                 IsVisible="{Binding DisplayedSession.IsDesigning}" />
                     </v:WrapLayout>
@@ -333,7 +333,7 @@
                             </BindableLayout.ItemTemplate>
                         </HorizontalStackLayout>
 
-                        <fl:CommandBarButton Icon="{x:Static mi:FluentFilledIcons.Add20Filled}"
+                        <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Add}"
                                              Command="{Binding AddPageCommand}"
                                              VerticalOptions="Center"
                                              ToolTipProperties.Text="Nouvelle page" />
@@ -429,7 +429,7 @@
                         <HorizontalStackLayout IsEnabled="{Binding DisplayedSession.SelectedCard.UsesQuery, FallbackValue=False}">
                             <Button VerticalOptions="Center"
                                     StyleClass="Icon"
-                                    ImageSource="{mk:FluentFilledImage Icon=Play16Filled}"
+                                    ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Play_arrow}}"
                                     Command="{Binding RunCardCommand}"
                                     CommandParameter="{Binding DisplayedSession.SelectedCard}"
                                     HorizontalOptions="Start"
@@ -438,13 +438,13 @@
                             <!-- Colonne des libelles : la selection suit la cle, meme quand la liste change avec la carte -->
                             <Grid WidthRequest="220"
                                   ToolTipProperties.Text="Colonne des libellés (axe ou parts du graphique)">
-                                <Image Source="{mk:FluentFilledImage Icon=Subtitles20Filled, IconSize=16}"
+                                <Image Source="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Subtitles}, IconSize=16}"
                                        HorizontalOptions="Start"
                                        VerticalOptions="Center"
                                        WidthRequest="16"
                                        HeightRequest="16"
                                        Margin="6,0,0,0" />
-                                <fl:FluentPicker Padding="26,0,0,0"
+                                <fluentia:FluentPicker Padding="26,0,0,0"
                                                  ItemsSource="{Binding DisplayedSession.SelectedCard.LabelColumnChoices, FallbackValue={x:Null}}"
                                                  DisplayMemberPath="Value"
                                                  SelectedValuePath="Key"
@@ -455,7 +455,7 @@
 
                             <!-- Colonnes de valeurs : une puce par colonne du resultat, cochees dans l'ordre des series -->
                             <HorizontalStackLayout Spacing="6">
-                                <Image Source="{mk:FluentFilledImage Icon=Column20Filled, IconSize=16}"
+                                <Image Source="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.View_column}, IconSize=16}"
                                        WidthRequest="16"
                                        HeightRequest="16"
                                        VerticalOptions="Center"

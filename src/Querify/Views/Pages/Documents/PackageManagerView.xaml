@@ -24,9 +24,9 @@
                     </Label.FormattedText>
                 </Label>
             </VerticalStackLayout>
-            <fl:CommandBarButton Grid.Column="1"
+            <fluentia:CommandBarButton Grid.Column="1"
                                  Command="{Binding RefreshCommand}"
-                                 Icon="{x:Static mi:FluentFilledIcons.ArrowSync20Filled}"
+                                 Icon="{x:Static icons:MaterialRounded.Sync}"
                                  VerticalOptions="Center"
                                  ToolTipProperties.Text="Actualiser la liste" />
         </Grid>
@@ -39,16 +39,16 @@
                    Placeholder="Nom du package, URL nuget.org, ligne PackageReference, dotnet add package ou « Id Version »"
                    ReturnCommand="{Binding InstallCommand}"
                    IsEnabled="{Binding IsInstalling, Converter={StaticResource BooleanInvertConverter}}" />
-            <fl:CommandBarButton Grid.Column="1"
+            <fluentia:CommandBarButton Grid.Column="1"
                                  Command="{Binding PasteReferenceCommand}"
-                                 Icon="{x:Static mi:FluentFilledIcons.ClipboardPaste20Filled}"
+                                 Icon="{x:Static icons:MaterialRounded.Content_paste}"
                                  VerticalOptions="Center"
                                  ToolTipProperties.Text="Coller depuis le presse-papiers" />
-            <fl:CommandBarButton Grid.Column="2"
+            <fluentia:CommandBarButton Grid.Column="2"
                                  StyleClass="Accent"
                                  Command="{Binding InstallCommand}"
                                  Text="Ajouter"
-                                 Icon="{x:Static mi:FluentFilledIcons.ArrowDownload20Filled}"
+                                 Icon="{x:Static icons:MaterialRounded.Download}"
                                  VerticalOptions="Center" />
         </Grid>
 
@@ -116,10 +116,10 @@
                                         </Label.FormattedText>
                                     </Label>
                                 </VerticalStackLayout>
-                                <fl:CommandBarButton Grid.Column="1"
+                                <fluentia:CommandBarButton Grid.Column="1"
                                                      Command="{Binding ViewModel.DeleteCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
                                                      CommandParameter="{Binding .}"
-                                                     Icon="{x:Static mi:FluentFilledIcons.Delete20Filled}"
+                                                     Icon="{x:Static icons:MaterialRounded.Delete}"
                                                      TextColor="{StaticResource Danger}"
                                                      VerticalOptions="Center"
                                                      ToolTipProperties.Text="Supprimer du cache" />
@@ -179,10 +179,10 @@
                                            LineBreakMode="TailTruncation"
                                            MaxLines="1" />
                                 </VerticalStackLayout>
-                                <fl:CommandBarButton Grid.Column="1"
+                                <fluentia:CommandBarButton Grid.Column="1"
                                                      Command="{Binding ViewModel.InstallResultCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
                                                      CommandParameter="{Binding .}"
-                                                     Icon="{x:Static mi:FluentFilledIcons.ArrowDownload20Filled}"
+                                                     Icon="{x:Static icons:MaterialRounded.Download}"
                                                      VerticalOptions="Center"
                                                      ToolTipProperties.Text="Ajouter au cache" />
                             </Grid>

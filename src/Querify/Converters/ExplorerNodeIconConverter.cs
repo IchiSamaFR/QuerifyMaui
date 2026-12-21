@@ -1,10 +1,10 @@
-﻿using MauiIcons.Fluent.Filled;
+﻿using UraniumUI.Icons.MaterialSymbols;
 using Querify.Core.Enums.Databases;
 using System.Globalization;
 
 namespace Querify.Converters;
 
-/// <summary>Icone d'un noeud de l'explorateur : Kind, IsExpanded, IsPrimaryKey, IsForeignKey.</summary>
+/// <summary>Glyphe MaterialRounded d'un noeud de l'explorateur : Kind, IsExpanded, IsPrimaryKey, IsForeignKey.</summary>
 public sealed class ExplorerNodeIconConverter : IMultiValueConverter
 {
     public object? Convert(object?[] values, Type targetType, object? parameter, CultureInfo culture)
@@ -14,16 +14,16 @@ public sealed class ExplorerNodeIconConverter : IMultiValueConverter
 
         return kind switch
         {
-            ExplorerNodeKind.Connection => FluentFilledIcons.Server16Filled,
-            ExplorerNodeKind.Database => FluentFilledIcons.Database20Filled,
-            ExplorerNodeKind.Table => FluentFilledIcons.Table20Filled,
-            ExplorerNodeKind.View => FluentFilledIcons.Eye20Filled,
-            ExplorerNodeKind.StoredProcedure => FluentFilledIcons.Code20Filled,
-            ExplorerNodeKind.Column when isPrimaryKey => FluentFilledIcons.Key20Filled,
-            ExplorerNodeKind.Column when isForeignKey => FluentFilledIcons.Link20Filled,
-            ExplorerNodeKind.Column => FluentFilledIcons.Column20Filled,
-            ExplorerNodeKind.Message => FluentFilledIcons.Info16Filled,
-            _ => isExpanded ? FluentFilledIcons.FolderOpen20Filled : FluentFilledIcons.Folder20Filled,
+            ExplorerNodeKind.Connection => MaterialRounded.Dns,
+            ExplorerNodeKind.Database => MaterialRounded.Database,
+            ExplorerNodeKind.Table => MaterialRounded.Table_chart,
+            ExplorerNodeKind.View => MaterialRounded.Visibility,
+            ExplorerNodeKind.StoredProcedure => MaterialRounded.Code,
+            ExplorerNodeKind.Column when isPrimaryKey => MaterialRounded.Key,
+            ExplorerNodeKind.Column when isForeignKey => MaterialRounded.Link,
+            ExplorerNodeKind.Column => MaterialRounded.View_column,
+            ExplorerNodeKind.Message => MaterialRounded.Info,
+            _ => isExpanded ? MaterialRounded.Folder_open : MaterialRounded.Folder,
         };
     }
 

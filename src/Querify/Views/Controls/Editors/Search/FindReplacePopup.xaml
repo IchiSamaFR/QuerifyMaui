@@ -37,21 +37,21 @@
             </Grid.Triggers>
             
             <!-- Bascule Rechercher / Remplacer -->
-            <fl:CommandBarButton VerticalOptions="Start"
-                                 Icon="{x:Static mi:FluentFilledIcons.ChevronRight24Filled}"
+            <fluentia:CommandBarButton VerticalOptions="Start"
+                                 Icon="{x:Static icons:MaterialRounded.Chevron_right}"
                                  Command="{Binding ToggleReplaceCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                  ToolTipProperties.Text="Afficher le remplacement (Ctrl+H)">
-                <fl:CommandBarButton.Triggers>
-                    <DataTrigger TargetType="fl:CommandBarButton"
+                <fluentia:CommandBarButton.Triggers>
+                    <DataTrigger TargetType="fluentia:CommandBarButton"
                                  Binding="{Binding IsReplaceMode, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                  Value="True">
                         <Setter Property="Icon"
-                                Value="{x:Static mi:FluentFilledIcons.ChevronDown24Filled}" />
+                                Value="{x:Static icons:MaterialRounded.Keyboard_arrow_down}" />
                         <Setter Property="ToolTipProperties.Text"
                                 Value="Masquer le remplacement" />
                     </DataTrigger>
-                </fl:CommandBarButton.Triggers>
-            </fl:CommandBarButton>
+                </fluentia:CommandBarButton.Triggers>
+            </fluentia:CommandBarButton>
 
             <!-- ============ Rechercher ============ -->
             <Grid Grid.Column="1">
@@ -92,17 +92,17 @@
                     </Button.Triggers>
                 </Button>
 
-                <fl:CommandBarButton Icon="{x:Static mi:FluentFilledIcons.ArrowUp20Filled}"
+                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Arrow_upward}"
                                      Command="{Binding FindPreviousCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                      ToolTipProperties.Text="Précédent (Maj+F3)" />
 
-                <fl:CommandBarButton Icon="{x:Static mi:FluentFilledIcons.ArrowDown20Filled}"
+                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Arrow_downward}"
                                      Command="{Binding FindNextCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                      ToolTipProperties.Text="Suivant (F3)" />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Grid.Column="3">
-                <fl:CommandBarButton Icon="{x:Static mi:FluentFilledIcons.Dismiss16Filled}"
+                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Close}"
                                      Command="{Binding CloseCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                      ToolTipProperties.Text="Fermer (Échap)" />
             </HorizontalStackLayout>
@@ -127,11 +127,11 @@
             <HorizontalStackLayout Grid.Column="2"
                                    Grid.Row="1">
 
-                <fl:CommandBarButton Icon="{x:Static mi:FluentFilledIcons.SlideText20Filled}"
+                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Find_replace}"
                                      Command="{Binding ReplaceCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                      ToolTipProperties.Text="Remplacer l'occurrence courante et passer à la suivante" />
 
-                <fl:CommandBarButton Icon="{x:Static mi:FluentFilledIcons.SlideTextMultiple20Filled}"
+                <fluentia:CommandBarButton Icon="{x:Static icons:MaterialRounded.Done_all}"
                                      Command="{Binding ReplaceAllCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                                      ToolTipProperties.Text="Tout remplacer (une seule étape d'annulation)" />
             </HorizontalStackLayout>

@@ -14,21 +14,15 @@
                 Value="{DynamicResource ButtonHeight}" />
         <Setter Property="MinimumWidthRequest"
                 Value="{DynamicResource ButtonHeight}" />
-        <Setter Property="CornerRadius"
-                Value="{DynamicResource ControlCornerRadius}" />
-        <Setter Property="DisabledOpacity"
-                Value="{DynamicResource DisabledOpacity}" />
-        <Setter Property="PressedOpacity"
-                Value="0.8" />
+        <Setter Property="StrokeShape"
+                Value="RoundRectangle 4" />
+        <Setter Property="Stroke"
+                Value="{DynamicResource ButtonBorder}" />
+        <Setter Property="StrokeThickness"
+                Value="0" />
 
         <Setter Property="BackgroundColor"
                 Value="{DynamicResource ButtonBackground}" />
-        <Setter Property="BorderColor"
-                Value="{DynamicResource ButtonBorder}" />
-        <Setter Property="BorderThickness"
-                Value="0" />
-        <Setter Property="HoverOverlayColor"
-                Value="{DynamicResource HoverOverlay}" />
 
         <Setter Property="VerticalOptions"
                 Value="Center" />
@@ -80,8 +74,6 @@
            BasedOn="{StaticResource BaseButtonViewStyle}">
         <Setter Property="BackgroundColor"
                 Value="Transparent" />
-        <Setter Property="HoverOverlayColor"
-                Value="{DynamicResource SubtleHoverOverlay}" />
     </Style>
 
     <!-- Apparence Transparent de WPF UI -->
@@ -89,9 +81,9 @@
            TargetType="inp:ButtonView"
            ApplyToDerivedTypes="True"
            BasedOn="{StaticResource OutlinedButtonViewStyle}">
-        <Setter Property="BorderColor"
+        <Setter Property="Stroke"
                 Value="Transparent" />
-        <Setter Property="BorderThickness"
+        <Setter Property="StrokeThickness"
                 Value="0" />
     </Style>
 
@@ -119,6 +111,14 @@
                 Value="{DynamicResource FluentiaControlMinHeight}" />
     </Style>
 
+    <Style TargetType="fluentia:CommandBarButton"
+           ApplyToDerivedTypes="True">
+        <Setter Property="IconSize"
+                Value="{DynamicResource FluentiaIconSizeMd}" />
+        <Setter Property="IconOnlyPadding"
+                Value="2" />
+    </Style>
+    
     <!-- ============ Styles par defaut ============ -->
     <Style TargetType="inp:ButtonView"
            BasedOn="{StaticResource SecondaryButtonViewStyle}" />

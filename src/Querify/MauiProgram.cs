@@ -4,9 +4,6 @@ using CommunityToolkit.Maui.Markup;
 using CommunityToolkit.Mvvm.Messaging;
 using Fluentia.Extensions;
 using LiveChartsCore.SkiaSharpView.Maui;
-using MauiIcons.Core;
-using MauiIcons.Fluent;
-using MauiIcons.Fluent.Filled;
 using SkiaSharp.Views.Maui.Controls.Hosting;
 using Querify.Services.Diagnostics;
 using Querify.UI.Extensions;
@@ -25,9 +22,6 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             })
-            .UseMauiIconsCore()
-            .UseFluentMauiIcons()
-            .UseFluentFilledMauiIcons()
             .UseCodeEditor()
             .UseSkiaSharp()
             .UseLiveCharts()

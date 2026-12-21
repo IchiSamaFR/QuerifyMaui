@@ -172,7 +172,7 @@ public partial SyntaxLanguage Language { get; set; } = SyntaxLanguage.Sql;
 
 ### Conventions XAML
 
-* **Namespaces implicites** (`MauiAllowImplicitXmlnsDeclaration`) : préfixes `c:`, `v:`, `vm:`, `m:`, `en:`, `inp:`, `conv:`, `beh:`, `mk:`, `mi:` sans déclaration, via `Properties/AppXmlns.cs` et `CoreXmlns.cs` (générés par T4).
+* **Namespaces implicites** (`MauiAllowImplicitXmlnsDeclaration`) : préfixes `c:`, `v:`, `vm:`, `m:`, `en:`, `inp:`, `conv:`, `beh:`, `mk:`, `fl:`, `icons:` sans déclaration, via `Properties/AppXmlns.cs` et `CoreXmlns.cs` (générés par T4). `icons:` correspond aux symboles Material de l'assembly `UraniumUI.Icons.MaterialSymbols`.
 * **Le T4 ne tourne pas au build** : après l'ajout ou la suppression d'un dossier de namespace, mettre `AppXmlns.cs` à jour.
 * **Bindings compilés** (`MauiStrictXamlCompilation`) : toujours un `x:DataType`.
 * **Contrôles en XAML + code-behind** : tout contrôle visuel est un couple `X.xaml` / `X.xaml.cs`. Structure, bindings internes, triggers et gestes dans le XAML ; le code-behind ne garde que les `[BindableProperty]`, `InitializeComponent()` et ce que le XAML ne sait pas faire (colonnes connues à l'exécution, natif WinUI), construit dans un conteneur nommé. Exceptions : non-vues et `UI.Inputs`.

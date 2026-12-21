@@ -19,7 +19,7 @@
         <Setter Property="Aspect"
                 Value="AspectFit" />
     </Style>
-
+    
     <!-- Default Styles -->
     <Style TargetType="Image"
            BasedOn="{StaticResource ImageStyle}" />

@@ -13,8 +13,7 @@
 
 	var basePrefixMap = new Dictionary<string, string>(StringComparer.Ordinal)
 	{
-		{ "mi", "http://www.aathifmahir.com/dotnet/2022/maui/icons" },
-		{ "fl", "http://schemas.fluentia.dev/maui" },
+		{ "icons", "clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols" },
 	};
 
 	// Récupère tous les namespaces déclarés dans les fichiers .cs du projet
@@ -59,6 +58,7 @@
 	var definitionLines = new SortedSet<string>(StringComparer.Ordinal); // XmlnsDefinition -> pour apparaitre en premier
 	var prefixMap = new Dictionary<string, string>(StringComparer.Ordinal); // prefix -> uri (collecte unique)
 	var prefixLines = new List<string>(); // XmlnsPrefix -> ajoutée après les définitions
+
 
 	foreach (var ns in namespaces)
 	{

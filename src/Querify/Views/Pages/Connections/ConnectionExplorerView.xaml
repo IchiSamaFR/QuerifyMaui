@@ -13,27 +13,27 @@
                 <Label Text="Explorateur d'objets"
                        Style="{StaticResource LabelThirdHeaderStyle}"
                        VerticalOptions="Center" />
-                <fl:CommandBarButton Grid.Column="1"
-                                     Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=v:ConnectionExplorerView}"
-                                     Icon="{x:Static mi:FluentFilledIcons.Dismiss16Filled}"
-                                     TextColor="{StaticResource LabelTertiary}"
-                                     ToolTipProperties.Text="Fermer l'explorateur" />
+                <fluentia:CommandBarButton Grid.Column="1"
+                                           Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=v:ConnectionExplorerView}"
+                                           Icon="{x:Static icons:MaterialRounded.Close}"
+                                           TextColor="{StaticResource LabelTertiary}"
+                                           ToolTipProperties.Text="Fermer l'explorateur" />
             </Grid>
 
             <Grid ColumnDefinitions="*,Auto"
                   Grid.Row="1">
-                <HorizontalStackLayout Spacing="4">
-                    <fl:CommandBarButton Command="{Binding CollapseAllCommand}"
-                                         Icon="{x:Static mi:FluentFilledIcons.ArrowCollapseAll20Filled}"
-                                         ToolTipProperties.Text="Reduire tout" />
-                    <fl:CommandBarSeparator />
-                    <fl:CommandBarButton Command="{Binding RefreshCommand}"
-                                         Icon="{x:Static mi:FluentFilledIcons.ArrowSync20Filled}"
-                                         ToolTipProperties.Text="Actualiser" />
-                    <fl:CommandBarButton Command="{Binding AddConnectionCommand}"
-                                         Icon="{x:Static mi:FluentFilledIcons.PlugConnectedAdd20Filled}"
-                                         TextColor="{StaticResource Secondary}"
-                                         ToolTipProperties.Text="Se connecter..." />
+                <HorizontalStackLayout Spacing="0">
+                    <fluentia:CommandBarButton Command="{Binding CollapseAllCommand}"
+                                               Icon="{x:Static icons:MaterialRounded.Stack}"
+                                               ToolTipProperties.Text="Reduire tout" />
+                    <fluentia:CommandBarSeparator />
+                    <fluentia:CommandBarButton Command="{Binding RefreshCommand}"
+                                               Icon="{x:Static icons:MaterialRounded.Sync}"
+                                               ToolTipProperties.Text="Actualiser" />
+                    <fluentia:CommandBarButton Command="{Binding AddConnectionCommand}"
+                                               Icon="{x:Static icons:MaterialRounded.Add_link}"
+                                               TextColor="{StaticResource Secondary}"
+                                               ToolTipProperties.Text="Se connecter..." />
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Grid.Column="1"
                                        Spacing="4">
@@ -51,19 +51,19 @@
 
             <!-- ============ Arbre ============ -->
             <!-- L'ouverture est portee par les noeuds (IsExpanded), le chevron par CanExpand : les enfants sont charges a l'ouverture -->
-            <fl:TreeView Grid.Row="2"
-                         ItemsSource="{Binding Roots}"
-                         SelectedItem="{Binding SelectedNode}"
-                         IsExpandedPropertyName="IsExpanded"
-                         HasChildrenPropertyName="CanExpand"
-                         ExpandingCommand="{Binding ExpandNodeCommand}"
-                         DeleteCommand="{Binding DeleteConnectionCommand}"
-                         IsVisible="{Binding Roots.Count, Converter={StaticResource IsNotEqualConverter}, ConverterParameter=0}">
-                <fl:TreeView.Resources>
+            <fluentia:TreeView Grid.Row="2"
+                               ItemsSource="{Binding Roots}"
+                               SelectedItem="{Binding SelectedNode}"
+                               IsExpandedPropertyName="IsExpanded"
+                               HasChildrenPropertyName="CanExpand"
+                               ExpandingCommand="{Binding ExpandNodeCommand}"
+                               DeleteCommand="{Binding DeleteConnectionCommand}"
+                               IsVisible="{Binding Roots.Count, Converter={StaticResource IsNotEqualConverter}, ConverterParameter=0}">
+                <fluentia:TreeView.Resources>
                     <!-- Lignes de 28 px dans l'arbre (24 ailleurs) -->
                     <x:Double x:Key="FluentiaControlMinHeight">28</x:Double>
-                </fl:TreeView.Resources>
-                <fl:TreeView.ItemTemplate>
+                </fluentia:TreeView.Resources>
+                <fluentia:TreeView.ItemTemplate>
                     <DataTemplate x:DataType="m:ExplorerNode">
                         <Grid ColumnDefinitions="20,*,Auto"
                               ColumnSpacing="6"
@@ -129,28 +129,28 @@
                                 </DataTrigger>
                             </Grid.Triggers>
 
-                            <mi:MauiIcon Grid.Column="0"
-                                         IconSize="16"
-                                         WidthRequest="16"
-                                         HeightRequest="16"
-                                         HorizontalOptions="Center"
-                                         VerticalOptions="Center">
-                                <mi:MauiIcon.Icon>
+                            <fluentia:FluentIcon Grid.Column="0"
+                                                 Size="16"
+                                                 WidthRequest="16"
+                                                 HeightRequest="16"
+                                                 HorizontalOptions="Center"
+                                                 VerticalOptions="Center">
+                                <fluentia:FluentIcon.Glyph>
                                     <MultiBinding Converter="{StaticResource ExplorerNodeIconConverter}">
                                         <Binding Path="Kind" />
                                         <Binding Path="IsExpanded" />
                                         <Binding Path="IsPrimaryKey" />
                                         <Binding Path="IsForeignKey" />
                                     </MultiBinding>
-                                </mi:MauiIcon.Icon>
-                                <mi:MauiIcon.IconColor>
+                                </fluentia:FluentIcon.Glyph>
+                                <fluentia:FluentIcon.Color>
                                     <MultiBinding Converter="{StaticResource ExplorerNodeIconColorConverter}">
                                         <Binding Path="Kind" />
                                         <Binding Path="IsPrimaryKey" />
                                         <Binding Path="IsForeignKey" />
                                     </MultiBinding>
-                                </mi:MauiIcon.IconColor>
-                            </mi:MauiIcon>
+                                </fluentia:FluentIcon.Color>
+                            </fluentia:FluentIcon>
 
                             <Ellipse Grid.Column="0"
                                      HorizontalOptions="End"
@@ -189,8 +189,8 @@
                                                Margin="0,0,4,0" />
                         </Grid>
                     </DataTemplate>
-                </fl:TreeView.ItemTemplate>
-            </fl:TreeView>
+                </fluentia:TreeView.ItemTemplate>
+            </fluentia:TreeView>
         </Grid>
     </Border>
 </v:AbstractContentView>

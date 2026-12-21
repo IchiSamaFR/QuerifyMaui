@@ -13,13 +13,16 @@
 		<NoWarn>$(NoWarn);MVVMTK0045;MCTEXP001</NoWarn>
 	</PropertyGroup>
 
-	<!-- ===================== XAML ===================== -->
-	<PropertyGroup>
-		<!-- Bindings compiles partout ; un x:DataType manquant casse le build -->
-		<MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
-		<MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
-		<DefineConstants>$(DefineConstants);MauiAllowImplicitXmlnsDeclaration</DefineConstants>
-	</PropertyGroup>
+    <!-- ===================== XAML / MAUI compilation ===================== -->
+    <PropertyGroup>
+        <!-- Force XAML compilation for all configurations -->
+        <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
+        <DefineConstants>$(DefineConstants);MauiAllowImplicitXmlnsDeclaration</DefineConstants>
+        <EnablePreviewFeatures>true</EnablePreviewFeatures>
+
+        <LangVersion>preview</LangVersion>
+        <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
+    </PropertyGroup>
 
 	<!-- Tout le XAML est du MAUI : on le retire des pages WinUI (sinon erreurs WMC0001) -->
 	<ItemGroup>
@@ -28,11 +31,11 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AathifMahir.Maui.MauiIcons.Fluent" />
-		<PackageReference Include="AathifMahir.Maui.MauiIcons.Fluent.Filled" />
 		<PackageReference Include="CommunityToolkit.Maui" />
 		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<PackageReference Include="Fluentia" />
 		<PackageReference Include="Microsoft.Maui.Controls" />
+		<PackageReference Include="UraniumUI.Icons.MaterialSymbols" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -12,7 +12,6 @@
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/behaviors", "Querify.UI.Behaviors")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/converters", "Querify.UI.Converters")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/inputs", "Querify.UI.Inputs")]
-[assembly: XmlnsDefinition("http://querify.app/dotnet/maui/inputs", "Querify.UI.Inputs.Converters")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/markup", "Querify.UI.MarkupExtensions")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/viewmodels", "Querify.UI.ViewModels")]
 [assembly: XmlnsDefinition("http://querify.app/dotnet/maui/views", "Querify.UI.Views")]
@@ -24,4 +23,4 @@
 [assembly: Microsoft.Maui.Controls.XmlnsPrefix("http://querify.app/dotnet/maui/markup", "mk")]
 [assembly: Microsoft.Maui.Controls.XmlnsPrefix("http://querify.app/dotnet/maui/views", "v")]
 [assembly: Microsoft.Maui.Controls.XmlnsPrefix("http://querify.app/dotnet/maui/viewmodels", "vm")]
-[assembly: Microsoft.Maui.Controls.XmlnsPrefix("http://www.aathifmahir.com/dotnet/2022/maui/icons", "mi")]
+[assembly: Microsoft.Maui.Controls.XmlnsPrefix("clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols", "icons")]

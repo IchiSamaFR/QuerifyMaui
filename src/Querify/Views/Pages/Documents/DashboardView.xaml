@@ -11,13 +11,13 @@
         <!-- ============ En-tete : chargement des cartes, connexion et vue ============ -->
         <HorizontalStackLayout>
             <!-- Langage de la carte selectionnee, modifiable dans le concepteur seulement ; LINQ : les parametres sont des variables C# (UserId ou @UserId) -->
-            <fl:FluentPicker ItemsSource="{x:Static vm:QueryLanguages.All}"
+            <fluentia:FluentPicker ItemsSource="{x:Static vm:QueryLanguages.All}"
                              DisplayMemberPath="Value"
                              SelectedValuePath="Key"
                              SelectedValue="{Binding Session.SelectedCard.Language, Mode=TwoWay, FallbackValue={x:Null}}"
                              WidthRequest="120"
                              ToolTipProperties.Text="Langage de la requête de la carte sélectionnée">
-                <fl:FluentPicker.IsEnabled>
+                <fluentia:FluentPicker.IsEnabled>
                     <MultiBinding Converter="{StaticResource IsAllTrueConverter}">
                         <Binding Path="Session.IsDesigning"
                                  FallbackValue="False" />
@@ -28,65 +28,65 @@
                         <Binding Path="Session.SelectedCard.UsesQuery"
                                  FallbackValue="False" />
                     </MultiBinding>
-                </fl:FluentPicker.IsEnabled>
-            </fl:FluentPicker>
+                </fluentia:FluentPicker.IsEnabled>
+            </fluentia:FluentPicker>
 
-            <fl:CommandBarButton Command="{Binding ApplyParametersCommand}"
-                                 Icon="{x:Static mi:FluentIcons.Play16}"
+            <fluentia:CommandBarButton Command="{Binding ApplyParametersCommand}"
+                                 Icon="{x:Static icons:MaterialRounded.Play_arrow}"
                                  TextColor="{StaticResource Success}"
                                  ToolTipProperties.Text="Appliquer les paramètres et recharger les cartes" />
 
-            <fl:CommandBarButton Command="{Binding CancelLoadingCommand}"
-                                 Icon="{x:Static mi:FluentIcons.Stop16}"
+            <fluentia:CommandBarButton Command="{Binding CancelLoadingCommand}"
+                                 Icon="{x:Static icons:MaterialRounded.Stop}"
                                  TextColor="{StaticResource Danger}"
                                  ToolTipProperties.Text="Arrêter le chargement des cartes" />
 
-            <fl:CommandBarSeparator />
+            <fluentia:CommandBarSeparator />
 
-            <fl:CommandBarButton Command="{Binding Connection.DisconnectCommand}"
-                                 Icon="{x:Static mi:FluentIcons.PlugDisconnected20}"
+            <fluentia:CommandBarButton Command="{Binding Connection.DisconnectCommand}"
+                                 Icon="{x:Static icons:MaterialRounded.Power_off}"
                                  TextColor="{StaticResource Danger}"
                                  ToolTipProperties.Text="Déconnecter la connexion" />
 
-            <fl:FluentPicker ItemsSource="{Binding Connection.Connections}"
+            <fluentia:FluentPicker ItemsSource="{Binding Connection.Connections}"
                              DisplayMemberPath="Name"
                              SelectedValuePath="."
                              SelectedValue="{Binding Connection.SelectedConnection, Mode=TwoWay}"
                              WidthRequest="220" />
 
-            <fl:CommandBarSeparator />
+            <fluentia:CommandBarSeparator />
 
-            <fl:ToggleButton IsChecked="{Binding IsDesignMode}"
-                             Icon="{x:Static mi:FluentIcons.ContentView20}"
+            <fluentia:ToggleButton IsChecked="{Binding IsDesignMode}"
+                             Icon="{x:Static icons:MaterialRounded.View_agenda}"
                              Text="Dashboard"
                              MinimumWidthRequest="116"
                              ToolTipProperties.Text="Passer au concepteur">
-                <fl:ToggleButton.Triggers>
-                    <Trigger TargetType="fl:ToggleButton"
+                <fluentia:ToggleButton.Triggers>
+                    <Trigger TargetType="fluentia:ToggleButton"
                              Property="IsChecked"
                              Value="True">
                         <Setter Property="Icon"
-                                Value="{x:Static mi:FluentIcons.ResizeSmall20}" />
+                                Value="{x:Static icons:MaterialRounded.Close_fullscreen}" />
                         <Setter Property="Text"
                                 Value="Concepteur" />
                         <Setter Property="ToolTipProperties.Text"
                                 Value="Revenir au dashboard" />
                     </Trigger>
-                </fl:ToggleButton.Triggers>
-            </fl:ToggleButton>
+                </fluentia:ToggleButton.Triggers>
+            </fluentia:ToggleButton>
 
-            <fl:ToggleButton IsChecked="{Binding Preferences.Panels.IsDashboardParamsOpen}"
-                             Icon="{x:Static mi:FluentIcons.EditSettings20}"
+            <fluentia:ToggleButton IsChecked="{Binding Preferences.Panels.IsDashboardParamsOpen}"
+                             Icon="{x:Static icons:MaterialRounded.Edit_note}"
                              ToolTipProperties.Text="Afficher les paramètres">
-                <fl:ToggleButton.Triggers>
-                    <Trigger TargetType="fl:ToggleButton"
+                <fluentia:ToggleButton.Triggers>
+                    <Trigger TargetType="fluentia:ToggleButton"
                              Property="IsChecked"
                              Value="True">
                         <Setter Property="ToolTipProperties.Text"
                                 Value="Cacher les paramètres" />
                     </Trigger>
-                </fl:ToggleButton.Triggers>
-            </fl:ToggleButton>
+                </fluentia:ToggleButton.Triggers>
+            </fluentia:ToggleButton>
         </HorizontalStackLayout>
 
         <!-- ============ Source : JSON du fichier ============ -->

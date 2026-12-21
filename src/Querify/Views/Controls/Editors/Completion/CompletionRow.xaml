@@ -29,7 +29,7 @@
         <Label Grid.Column="0"
                Text="{Binding Item.Kind, Converter={StaticResource CompletionItemIconConverter}, FallbackValue=''}"
                TextColor="{Binding Item.Kind, Converter={StaticResource CompletionItemIconColorConverter}, FallbackValue={x:Null}}"
-               FontFamily="FluentFilledIcons"
+               FontFamily="MaterialRounded"
                FontSize="16"
                HorizontalOptions="Center"
                VerticalOptions="Center" />

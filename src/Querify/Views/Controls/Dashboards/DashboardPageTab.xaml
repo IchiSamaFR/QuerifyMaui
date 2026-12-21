@@ -37,7 +37,7 @@
                    VerticalOptions="Center"
                    IsVisible="{Binding IsCurrent, Source={x:Reference Root}, x:DataType=c:DashboardPageTab}" />
             <v:MenuButton Grid.Column="1"
-                          ImageSource="{mk:FluentFilledImage Icon=MoreHorizontal16Filled}"
+                          ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.More_horiz}}"
                           IsVisible="{Binding IsCurrent, Source={x:Reference Root}, x:DataType=c:DashboardPageTab}"
                           VerticalOptions="Center"
                           HorizontalOptions="End"

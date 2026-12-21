@@ -18,10 +18,10 @@
                        Style="{StaticResource LabelTertiaryStyle}"
                        LineBreakMode="WordWrap" />
             </VerticalStackLayout>
-            <fl:CommandBarButton Grid.Column="1"
+            <fluentia:CommandBarButton Grid.Column="1"
                                  Command="{Binding ResetAllCommand}"
                                  Text="Tout rétablir"
-                                 Icon="{x:Static mi:FluentFilledIcons.ArrowReset20Filled}"
+                                 Icon="{x:Static icons:MaterialRounded.Restart_alt}"
                                  VerticalOptions="Center" />
         </Grid>
 
@@ -64,16 +64,16 @@
                         <c:ShortcutCaptureField Grid.Column="1"
                                                 Gesture="{Binding Gesture, Mode=TwoWay}"
                                                 VerticalOptions="Center" />
-                        <fl:CommandBarButton Grid.Column="2"
+                        <fluentia:CommandBarButton Grid.Column="2"
                                              Command="{Binding ViewModel.ClearCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
                                              CommandParameter="{Binding .}"
-                                             Icon="{x:Static mi:FluentFilledIcons.DismissCircle20Filled}"
+                                             Icon="{x:Static icons:MaterialRounded.Cancel}"
                                              VerticalOptions="Center"
                                              ToolTipProperties.Text="Aucun raccourci" />
-                        <fl:CommandBarButton Grid.Column="3"
+                        <fluentia:CommandBarButton Grid.Column="3"
                                              Command="{Binding ViewModel.ResetCommand, Source={x:Reference Root}, x:DataType=v:OptionsView}"
                                              CommandParameter="{Binding .}"
-                                             Icon="{x:Static mi:FluentFilledIcons.ArrowUndo20Filled}"
+                                             Icon="{x:Static icons:MaterialRounded.Undo}"
                                              IsEnabled="{Binding IsCustomized}"
                                              VerticalOptions="Center"
                                              ToolTipProperties.Text="Rétablir le raccourci d'origine" />

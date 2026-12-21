@@ -1,0 +1,53 @@
+﻿<Border xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+        xmlns:fluentia="Fluentia"
+        x:Class="Querify.UI.Inputs.ButtonView"
+        x:Name="root">
+    <VisualStateManager.VisualStateGroups>
+        <VisualStateGroupList>
+            <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Selected" />
+                <VisualState x:Name="PointerOver">
+                    <VisualState.Setters>
+                        <Setter Property="Opacity"
+                                Value="{DynamicResource FluentiaPointerOverOpacity}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                    <VisualState.Setters>
+                        <Setter Property="Opacity"
+                                Value="{DynamicResource FluentiaPressedOpacity}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                    <VisualState.Setters>
+                        <Setter Property="Opacity"
+                                Value="{DynamicResource FluentiaDisabledOpacity}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateGroupList>
+    </VisualStateManager.VisualStateGroups>
+    <!-- TouchBehavior gère l'appui (Pressed) que Border ne déclenche pas seul ;
+         les états visuels viennent de la classe VisualStateBase. -->
+    <Border.Behaviors>
+        <toolkit:TouchBehavior CurrentTouchStateChanged="TouchBehavior_CurrentTouchStateChanged"
+                               TouchGestureCompleted="TouchBehavior_TouchGestureCompleted" />
+    </Border.Behaviors>
+
+    <!-- Pas de BindingContext forcé : le contenu hérite de celui de l'appelant. -->
+    <Border.Content>
+        <Grid>
+            <ContentView Content="{Binding ContentView, Source={x:Reference root}}" />
+
+            <fluentia:FluentIcon Glyph="{Binding Icon, Source={x:Reference root}}"
+                                 IsVisible="{Binding Icon, Source={x:Reference root}, Converter={StaticResource IsStringNullOrEmptyConverter}, ConverterParameter=invert}"
+                                 Color="{Binding IconColor, Source={x:Reference root}}"
+                                 Size="{Binding IconSize, Source={x:Reference root}}"
+                                 VerticalOptions="{Binding IconVerticalOptions, Source={x:Reference root}}"
+                                 HorizontalOptions="{Binding IconHorizontalOptions, Source={x:Reference root}}" />
+        </Grid>
+    </Border.Content>
+</Border>

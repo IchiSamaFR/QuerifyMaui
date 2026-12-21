@@ -166,13 +166,13 @@
                         IsVisible="{Binding Preferences.Panels.IsObjectExplorerOpen}" />
         
         <!-- ============ Onglets : le contenu suit la session selectionnee ============ -->
-        <fl:TabView Grid.Column="2"
+        <fluentia:TabView Grid.Column="2"
                     ItemsSource="{Binding Sessions}"
                     SelectedSourceItem="{Binding SelectedSession}"
                     ContentSelector="{StaticResource DocumentViewSelector}"
                     TabCloseCommand="{Binding CloseCommand}">
             <!-- En-tete avec menu contextuel : les commandes recoivent la session de l'onglet clique -->
-            <fl:TabView.HeaderTemplate>
+            <fluentia:TabView.HeaderTemplate>
                 <DataTemplate x:DataType="m:AbstractSession">
                     <Label Text="{Binding Document.Title}"
                            ToolTipProperties.Text="{Binding Document.PathLabel}"
@@ -212,7 +212,7 @@
                         </FlyoutBase.ContextFlyout>
                     </Label>
                 </DataTemplate>
-            </fl:TabView.HeaderTemplate>
-        </fl:TabView>
+            </fluentia:TabView.HeaderTemplate>
+        </fluentia:TabView>
     </Grid>
 </v:AbstractPage>

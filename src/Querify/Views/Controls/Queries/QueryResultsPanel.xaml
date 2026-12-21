@@ -12,7 +12,7 @@
                                         OutputStyle="{StaticResource QueryMessageOutputSpanStyle}" />
     </ContentView.Resources>
 
-    <fl:TabView ItemsSource="{Binding Tabs, Source={x:Reference root}, x:DataType=c:QueryResultsPanel}"
+    <fluentia:TabView ItemsSource="{Binding Tabs, Source={x:Reference root}, x:DataType=c:QueryResultsPanel}"
                 SelectedSourceItem="{Binding SelectedTab, Source={x:Reference root}, Mode=TwoWay, x:DataType=c:QueryResultsPanel}"
                 DisplayMemberPath="Title"
                 CanCloseTabs="False"
@@ -20,10 +20,10 @@
 
         <!-- ============ Contenu partagé de l'onglet sélectionné ============ -->
         <!-- Declare avant le resume : celui-ci reference ResultGrid -->
-        <fl:TabView.SharedContent>
+        <fluentia:TabView.SharedContent>
             <Grid RowDefinitions="*,Auto"
                   Padding="{DynamicResource CardContentPadding}">
-                <fl:DataGrid x:Name="ResultGrid"
+                <fluentia:DataGrid x:Name="ResultGrid"
                              ItemsSource="{Binding SelectedTab.ResultSet.Rows, Source={x:Reference root}, FallbackValue={x:Null}, x:DataType=c:QueryResultsPanel}"
                              Columns="{Binding SelectedTab.ResultSet, Source={x:Reference root}, FallbackValue={x:Null}, Converter={StaticResource QueryResultColumnsConverter}, x:DataType=c:QueryResultsPanel}"
                              AutoGenerateColumns="False"
@@ -50,24 +50,24 @@
                            Style="{StaticResource LabelTertiaryStyle}" />
                 </HorizontalStackLayout>
             </Grid>
-        </fl:TabView.SharedContent>
+        </fluentia:TabView.SharedContent>
 
         <!-- ============ Resume + filtre + duree + fermeture ============ -->
-        <fl:TabView.TabStripFooter>
+        <fluentia:TabView.TabStripFooter>
             <HorizontalStackLayout Spacing="12"
                                    VerticalOptions="Center">
                 <Label Text="{Binding SelectedTab.ResultSet.Summary, Source={x:Reference root}, FallbackValue='', x:DataType=c:QueryResultsPanel}"
                        Style="{StaticResource LabelTertiaryStyle}"
                        VerticalOptions="Center" />
 
-                <HorizontalStackLayout IsVisible="{Binding IsFiltered, Source={x:Reference ResultGrid}, x:DataType=fl:DataGrid}"
+                <HorizontalStackLayout IsVisible="{Binding IsFiltered, Source={x:Reference ResultGrid}, x:DataType=fluentia:DataGrid}"
                                        Spacing="4"
                                        VerticalOptions="Center">
-                    <Label Text="{Binding DisplayedItemsCount, Source={x:Reference ResultGrid}, StringFormat='{0} après filtre', x:DataType=fl:DataGrid}"
+                    <Label Text="{Binding DisplayedItemsCount, Source={x:Reference ResultGrid}, StringFormat='{0} après filtre', x:DataType=fluentia:DataGrid}"
                            Style="{StaticResource LabelTertiaryStyle}"
                            VerticalOptions="Center" />
-                    <fl:CommandBarButton Command="{Binding ClearFiltersCommand, Source={x:Reference ResultGrid}, x:DataType=fl:DataGrid}"
-                                         Icon="{x:Static mi:FluentFilledIcons.Dismiss16Filled}"
+                    <fluentia:CommandBarButton Command="{Binding ClearFiltersCommand, Source={x:Reference ResultGrid}, x:DataType=fluentia:DataGrid}"
+                                         Icon="{x:Static icons:MaterialRounded.Close}"
                                          TextColor="{StaticResource LabelTertiary}"
                                          ToolTipProperties.Text="Effacer tous les filtres" />
                 </HorizontalStackLayout>
@@ -76,11 +76,11 @@
                        Style="{StaticResource LabelTertiaryStyle}"
                        VerticalOptions="Center" />
 
-                <fl:CommandBarButton Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=c:QueryResultsPanel}"
-                                     Icon="{x:Static mi:FluentFilledIcons.Dismiss16Filled}"
+                <fluentia:CommandBarButton Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=c:QueryResultsPanel}"
+                                     Icon="{x:Static icons:MaterialRounded.Close}"
                                      TextColor="{StaticResource LabelTertiary}"
                                      ToolTipProperties.Text="Fermer les résultats" />
             </HorizontalStackLayout>
-        </fl:TabView.TabStripFooter>
-    </fl:TabView>
+        </fluentia:TabView.TabStripFooter>
+    </fluentia:TabView>
 </ContentView>
