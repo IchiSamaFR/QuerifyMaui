@@ -29,6 +29,10 @@ public static class MauiProgram
             .UseMauiCommunityToolkitMarkup()
             .UseFluentia();
 
+#if WINDOWS
+        WinUI.PickerPadding.Register();
+#endif
+
         builder.Services.AddApplicationServices();
 
         MauiApp app = builder.Build();

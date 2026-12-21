@@ -8,6 +8,7 @@
         <ResourceDictionary Source="./Controls/LabelStyles.xaml" />
         <ResourceDictionary Source="./Controls/LayoutStyles.xaml" />
         <ResourceDictionary Source="./Controls/NativeStyles.xaml" />
+        <ResourceDictionary Source="./Controls/PickerStyles.xaml" />
         <ResourceDictionary Source="./Controls/QueryResultStyles.xaml" />
     </ResourceDictionary.MergedDictionaries>
     
