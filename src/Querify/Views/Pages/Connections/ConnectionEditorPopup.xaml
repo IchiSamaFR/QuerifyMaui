@@ -5,8 +5,8 @@
                xmlns:db="clr-namespace:Querify.Databases.Enums;assembly=Querify.Databases"
                x:Class="Querify.Views.Pages.Connections.ConnectionEditorPopup"
                x:DataType="vm:ConnectionEditorVM"
-               BackgroundColor="{DynamicResource FlyoutBackground}"
-               Background="{DynamicResource FlyoutBackground}"
+               BackgroundColor="{DynamicResource FluentiaFlyoutBackground}"
+               Background="{DynamicResource FluentiaFlyoutBackground}"
                Padding="24"
                WidthRequest="560">
 
@@ -45,7 +45,7 @@
                              Binding="{Binding IsStatusError}"
                              Value="True">
                     <Setter Property="TextColor"
-                            Value="{StaticResource ErrorDark}" />
+                            Value="{StaticResource FluentiaError}" />
                 </DataTrigger>
             </Label.Triggers>
         </Label>
@@ -76,7 +76,7 @@
                     StyleClass="Accent"
                     Command="{Binding SaveCommand}"
                     Text="Enregistrer"
-                    ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Save}, IconColor={StaticResource TextOnInfo}}" />
+                    ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Save}, IconColor={StaticResource FluentiaTextOnAccent}}" />
         </Grid>
     </VerticalStackLayout>
 </toolkit:Popup>

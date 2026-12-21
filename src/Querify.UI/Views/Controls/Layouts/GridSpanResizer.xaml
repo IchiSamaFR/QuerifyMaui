@@ -12,7 +12,7 @@
                  HorizontalOptions="Start"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="4"
                  HeightRequest="24"
                  CornerRadius="2"
@@ -25,7 +25,7 @@
                  HorizontalOptions="End"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="4"
                  HeightRequest="24"
                  CornerRadius="2"
@@ -38,7 +38,7 @@
                  VerticalOptions="Start"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="24"
                  HeightRequest="4"
                  CornerRadius="2"
@@ -51,7 +51,7 @@
                  VerticalOptions="End"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="24"
                  HeightRequest="4"
                  CornerRadius="2"
@@ -67,7 +67,7 @@
                  VerticalOptions="Start"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="8"
                  HeightRequest="8"
                  CornerRadius="2"
@@ -82,7 +82,7 @@
                  VerticalOptions="Start"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="8"
                  HeightRequest="8"
                  CornerRadius="2"
@@ -97,7 +97,7 @@
                  VerticalOptions="End"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="8"
                  HeightRequest="8"
                  CornerRadius="2"
@@ -112,7 +112,7 @@
                  VerticalOptions="End"
                  HandlerChanging="OnHandleHandlerChanging"
                  HandlerChanged="OnHandleHandlerChanged">
-        <BoxView Color="{DynamicResource Primary}"
+        <BoxView Color="{DynamicResource FluentiaAccent}"
                  WidthRequest="8"
                  HeightRequest="8"
                  CornerRadius="2"

@@ -11,8 +11,8 @@
     <!-- Pas de CollectionView : la liste ne doit jamais prendre le focus a l'editeur.
          Lignes en nombre fixe (VisibleRows), creees une fois : le code-behind change la proposition qu'elles affichent. -->
     <Border x:Name="Surface"
-            BackgroundColor="{DynamicResource FlyoutBackground}"
-            Stroke="{DynamicResource SurfaceStrokeColorDefault}"
+            BackgroundColor="{DynamicResource FluentiaFlyoutBackground}"
+            Stroke="{DynamicResource FluentiaSurfaceStroke}"
             StrokeThickness="1"
             StrokeShape="RoundRectangle 6"
             Padding="4">
@@ -42,7 +42,7 @@
                      CornerRadius="1.5"
                      HorizontalOptions="End"
                      VerticalOptions="Start"
-                     Color="{DynamicResource LabelTertiary}"
+                     Color="{DynamicResource FluentiaTextSecondary}"
                      Opacity="0.6"
                      InputTransparent="True"
                      IsVisible="False" />

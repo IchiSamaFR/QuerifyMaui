@@ -6,38 +6,38 @@
     <Style TargetType="Label"
            x:Key="QueryMessageStyle">
         <Setter Property="FontSize"
-                Value="{DynamicResource FontSize_Small}" />
+                Value="{DynamicResource FluentiaFontSizeSm}" />
         <Setter Property="FontFamily"
                 Value="Consolas" />
         <Setter Property="LineBreakMode"
                 Value="WordWrap" />
         <Setter Property="TextColor"
-                Value="{DynamicResource LabelPrimary}" />
+                Value="{DynamicResource FluentiaTextPrimary}" />
     </Style>
 
     <!-- Origines des messages : le moteur en retrait, la sortie du script en avant -->
     <Style TargetType="Span"
            x:Key="QueryMessageInfoSpanStyle">
         <Setter Property="TextColor"
-                Value="{DynamicResource LabelTertiary}" />
+                Value="{DynamicResource FluentiaTextSecondary}" />
     </Style>
 
     <Style TargetType="Span"
            x:Key="QueryMessageOutputSpanStyle">
         <Setter Property="TextColor"
-                Value="{DynamicResource LabelPrimary}" />
+                Value="{DynamicResource FluentiaTextPrimary}" />
     </Style>
 
     <Style TargetType="Span"
            x:Key="QueryMessageWarningSpanStyle">
         <Setter Property="TextColor"
-                Value="{DynamicResource Warning}" />
+                Value="{DynamicResource FluentiaCaution}" />
     </Style>
 
     <Style TargetType="Span"
            x:Key="QueryMessageErrorSpanStyle">
         <Setter Property="TextColor"
-                Value="{DynamicResource Danger}" />
+                Value="{DynamicResource FluentiaError}" />
     </Style>
 
 </ResourceDictionary>

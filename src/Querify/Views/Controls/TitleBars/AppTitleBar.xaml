@@ -2,8 +2,8 @@
 <TitleBar x:Class="Querify.Views.Controls.TitleBars.AppTitleBar"
           xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-          BackgroundColor="{StaticResource ApplicationBackground}"
-          ForegroundColor="{StaticResource TextFillColorPrimary}">
+          BackgroundColor="{StaticResource FluentiaBackground}"
+          ForegroundColor="{StaticResource FluentiaTextPrimary}">
 
     <!-- Contenu propre plutot que Icon/Title : le gabarit MAUI espace trop l'icone du titre -->
     <TitleBar.LeadingContent>
@@ -15,7 +15,7 @@
                    VerticalOptions="Center" />
             <Label Text="Querify"
                    FontSize="12"
-                   TextColor="{StaticResource TextFillColorPrimary}"
+                   TextColor="{StaticResource FluentiaTextPrimary}"
                    VerticalOptions="Center" />
         </HorizontalStackLayout>
     </TitleBar.LeadingContent>

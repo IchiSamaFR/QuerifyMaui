@@ -11,22 +11,22 @@
             <v:DocumentViewSelector.CodeEditorView>
                 <v:CodeEditorView x:DataType="m:CodeEditorSession"
                                   Session="{Binding .}"
-                                  Padding="{DynamicResource CardContentPadding}" />
+                                  Padding="{DynamicResource FluentiaCardPadding}" />
             </v:DocumentViewSelector.CodeEditorView>
             <v:DocumentViewSelector.DashboardView>
                 <v:DashboardView x:DataType="m:DashboardSession"
                                  Session="{Binding .}"
-                                 Padding="{DynamicResource CardContentPadding}" />
+                                 Padding="{DynamicResource FluentiaCardPadding}" />
             </v:DocumentViewSelector.DashboardView>
             <v:DocumentViewSelector.PackageManagerView>
                 <v:PackageManagerView x:DataType="m:PackageManagerSession"
                                       Session="{Binding .}"
-                                      Padding="{DynamicResource CardContentPadding}" />
+                                      Padding="{DynamicResource FluentiaCardPadding}" />
             </v:DocumentViewSelector.PackageManagerView>
             <v:DocumentViewSelector.OptionsView>
                 <v:OptionsView x:DataType="m:OptionsSession"
                                Session="{Binding .}"
-                               Padding="{DynamicResource CardContentPadding}" />
+                               Padding="{DynamicResource FluentiaCardPadding}" />
             </v:DocumentViewSelector.OptionsView>
         </v:DocumentViewSelector>
     </v:AbstractPage.Resources>
@@ -145,7 +145,7 @@
     <Grid ColumnDefinitions="340,Auto,*"
           c:MenuShortcut.HandlesChords="True"
           Style="{StaticResource GridSpacingStyle}"
-          Padding="{DynamicResource CardContentPadding}">
+          Padding="{DynamicResource FluentiaCardPadding}">
         <Grid.Triggers>
             <!-- Explorateur ferme : colonne et separateur disparaissent -->
             <DataTrigger TargetType="Grid"

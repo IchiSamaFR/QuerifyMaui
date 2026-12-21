@@ -3,9 +3,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="./Tokens/Colors.xaml" />
-        <ResourceDictionary Source="./Tokens/FontSizes.xaml" />
-        <ResourceDictionary Source="./Tokens/Thickness.xaml" />
-        <ResourceDictionary Source="./Tokens/Fluentia.xaml" />
+        <ResourceDictionary Source="./Tokens/FluentiaColors.xaml" />
+        <ResourceDictionary Source="./Tokens/FluentiaTokens.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

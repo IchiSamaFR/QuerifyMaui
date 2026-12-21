@@ -4,14 +4,14 @@
                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
                x:Class="Querify.Views.Pages.Dialogs.TextPromptPopup"
                x:DataType="vm:TextPromptVM"
-               BackgroundColor="{DynamicResource FlyoutBackground}"
-               Background="{DynamicResource FlyoutBackground}"
+               BackgroundColor="{DynamicResource FluentiaFlyoutBackground}"
+               Background="{DynamicResource FluentiaFlyoutBackground}"
                Padding="0"
                WidthRequest="430">
 
     <Grid RowDefinitions="Auto,Auto"
           RowSpacing="32"
-          Padding="{DynamicResource PageContentPadding}">
+          Padding="{DynamicResource FluentiaDialogPadding}">
 
         <VerticalStackLayout Spacing="12">
             <Label Text="{Binding Title}"

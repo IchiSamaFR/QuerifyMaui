@@ -14,7 +14,7 @@
                          Binding="{Binding Card.IsSelected, FallbackValue=False}"
                          Value="True">
                 <Setter Property="Stroke"
-                        Value="{DynamicResource Primary}" />
+                        Value="{DynamicResource FluentiaAccent}" />
                 <Setter Property="StrokeThickness"
                         Value="2" />
             </DataTrigger>
@@ -33,7 +33,7 @@
                 <ActivityIndicator Grid.Column="1"
                                    IsRunning="{Binding Card.IsLoading, FallbackValue=False}"
                                    IsVisible="{Binding Card.IsLoading, FallbackValue=False}"
-                                   Color="{DynamicResource Primary}"
+                                   Color="{DynamicResource FluentiaAccent}"
                                    WidthRequest="16"
                                    HeightRequest="16" />
             </Grid>
@@ -47,8 +47,8 @@
 
                 <Label Text="{Binding Card.ValueText, FallbackValue=''}"
                        IsVisible="{Binding Card.IsValue, FallbackValue=False}"
-                       FontSize="{StaticResource FontSize_Display}"
-                       FontFamily="{StaticResource FontFamily_Semibold}"
+                       FontSize="38"
+                       FontFamily="Segoe UI Semibold"
                        HorizontalOptions="Center"
                        VerticalOptions="Center" />
 

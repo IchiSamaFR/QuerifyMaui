@@ -33,21 +33,21 @@
 
             <inp:ButtonView Command="{Binding ApplyParametersCommand}"
                             Icon="{x:Static icons:MaterialRounded.Play_arrow}"
-                            IconColor="{StaticResource Success}"
+                            IconColor="{StaticResource FluentiaSuccess}"
                             ToolTipProperties.Text="Appliquer les paramètres et recharger les cartes"
                             StyleClass="Icon" />
 
             <inp:ButtonView Command="{Binding CancelLoadingCommand}"
                             Icon="{x:Static icons:MaterialRounded.Stop}"
-                            IconColor="{StaticResource Danger}"
+                            IconColor="{StaticResource FluentiaError}"
                             ToolTipProperties.Text="Arrêter le chargement des cartes"
                             StyleClass="Icon" />
 
             <fluentia:CommandBarSeparator />
 
             <inp:ButtonView Command="{Binding Connection.DisconnectCommand}"
-                            Icon="{x:Static icons:MaterialRounded.Power_off}"
-                            IconColor="{StaticResource Danger}"
+                            Icon="{x:Static icons:MaterialRounded.Mimo_disconnect}"
+                            IconColor="{StaticResource FluentiaError}"
                             ToolTipProperties.Text="Déconnecter la connexion"
                             StyleClass="Icon" />
 

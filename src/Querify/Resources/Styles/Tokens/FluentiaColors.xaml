@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!-- Palette Querify. App dark-only : fusionné après FluentiaTheme, il prime sur ses deux palettes. #AARRGGBB.
+     Copie de Fluentia/Themes/Colors.Dark.xaml (autocomplétion XAML) ; Querify garde les valeurs de Fluentia. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Fonds -->
+    <!-- Base Mica : barre de menus, volet de navigation. -->
+    <Color x:Key="FluentiaBackground">#202020</Color>
+    <!-- Surfaces enfoncées (éditeur). -->
+    <Color x:Key="FluentiaBackgroundSecondary">#1C1C1C</Color>
+    <!-- Zone de contenu des pages. -->
+    <Color x:Key="FluentiaBackgroundTertiary">#282828</Color>
+    <Color x:Key="FluentiaBackgroundQuarternary">#2C2C2C</Color>
+    <Color x:Key="FluentiaCardBackground">#0DFFFFFF</Color>
+    <Color x:Key="FluentiaLayerFill">#4C3A3A3A</Color>
+
+    <!-- Remplissage des contrôles -->
+    <Color x:Key="FluentiaControlFill">#0FFFFFFF</Color>
+    <!-- Survol -->
+    <Color x:Key="FluentiaControlFillSecondary">#15FFFFFF</Color>
+    <Color x:Key="FluentiaStepperBackground">#0FFFFFFF</Color>
+
+    <!-- Contours -->
+    <Color x:Key="FluentiaControlStroke">#12FFFFFF</Color>
+    <Color x:Key="FluentiaControlStrongStroke">#9AFFFFFF</Color>
+    <Color x:Key="FluentiaSurfaceStroke">#66757575</Color>
+    <Color x:Key="FluentiaDivider">#15FFFFFF</Color>
+
+    <!-- Texte -->
+    <Color x:Key="FluentiaTextPrimary">#FFFFFF</Color>
+    <Color x:Key="FluentiaTextSecondary">#C5FFFFFF</Color>
+    <Color x:Key="FluentiaTextOnAccent">#000000</Color>
+
+    <!-- Accent (bleu Windows). Tertiary (80 %) et Selection (30 %) suivent l'accent : les tenir alignés à la main. -->
+    <Color x:Key="FluentiaAccent">#4CC2FF</Color>
+    <Color x:Key="FluentiaAccentTertiary">#CC4CC2FF</Color>
+    <Color x:Key="FluentiaSelectionBackground">#4D4CC2FF</Color>
+    <Color x:Key="FluentiaAccentText">#99EBFF</Color>
+
+    <!-- États système -->
+    <Color x:Key="FluentiaInfo">#60CDFF</Color>
+    <Color x:Key="FluentiaSuccess">#6CCB5F</Color>
+    <Color x:Key="FluentiaCaution">#FCE100</Color>
+    <Color x:Key="FluentiaError">#FF3333</Color>
+    <!-- Fonds des états (InfoBar) -->
+    <Color x:Key="FluentiaInfoBackground">#08FFFFFF</Color>
+    <Color x:Key="FluentiaSuccessBackground">#393D1B</Color>
+    <Color x:Key="FluentiaCautionBackground">#433519</Color>
+    <Color x:Key="FluentiaErrorBackground">#442726</Color>
+
+    <!-- Overlays -->
+    <!-- Assombrissement de la page derrière un dialogue. -->
+    <Color x:Key="FluentiaSmokeFill">#4D000000</Color>
+    <!-- Flyout, TeachingTip et popups de l'éditeur. -->
+    <Color x:Key="FluentiaFlyoutBackground">#2C2C2C</Color>
+</ResourceDictionary>

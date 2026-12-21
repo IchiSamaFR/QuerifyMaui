@@ -31,7 +31,7 @@ public sealed class FindReplaceController : IDisposable
         _editor = editor;
         _popup = popup;
         _layer = editor.Decorations.CreateLayer();
-        _matchStyle = new RichTextDecorationStyle { BackgroundColor = ResourceColor("Warning", Colors.Gold).WithAlpha(0.3f) };
+        _matchStyle = new RichTextDecorationStyle { BackgroundColor = ResourceColor("FluentiaCaution", Colors.Gold).WithAlpha(0.3f) };
 
         _popup.FindNextCommand = new Command(() => Find(forward: true));
         _popup.FindPreviousCommand = new Command(() => Find(forward: false));

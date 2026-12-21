@@ -13,17 +13,16 @@
                 <Label Text="Explorateur d'objets"
                        Style="{StaticResource LabelThirdHeaderStyle}"
                        VerticalOptions="Center" />
-                <inp:ButtonView Grid.Column="1"
-                                Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=v:ConnectionExplorerView}"
-                                Icon="{x:Static icons:MaterialRounded.Close}"
-                                IconColor="{StaticResource LabelTertiary}"
-                                ToolTipProperties.Text="Fermer l'explorateur"
-                                StyleClass="Icon" />
+                <fluentia:CommandBarButton Grid.Column="1"
+                                           Command="{Binding CloseCommand, Source={x:Reference root}, x:DataType=v:ConnectionExplorerView}"
+                                           Icon="{x:Static icons:MaterialRounded.Close}"
+                                           TextColor="{StaticResource FluentiaTextSecondary}"
+                                           ToolTipProperties.Text="Fermer l'explorateur" />
             </Grid>
 
             <Grid ColumnDefinitions="*,Auto"
                   Grid.Row="1">
-                <HorizontalStackLayout Spacing="0">
+                <HorizontalStackLayout>
                     <inp:ButtonView Command="{Binding CollapseAllCommand}"
                                     Icon="{x:Static icons:MaterialRounded.Stack}"
                                     ToolTipProperties.Text="Reduire tout"
@@ -34,8 +33,7 @@
                                     ToolTipProperties.Text="Actualiser"
                                     StyleClass="Icon" />
                     <inp:ButtonView Command="{Binding AddConnectionCommand}"
-                                    Icon="{x:Static icons:MaterialRounded.Add_link}"
-                                    IconColor="{StaticResource Secondary}"
+                                    Icon="{x:Static icons:MaterialRounded.Mimo}"
                                     ToolTipProperties.Text="Se connecter..."
                                     StyleClass="Icon" />
                 </HorizontalStackLayout>
@@ -64,8 +62,8 @@
                                DeleteCommand="{Binding DeleteConnectionCommand}"
                                IsVisible="{Binding Roots.Count, Converter={StaticResource IsNotEqualConverter}, ConverterParameter=0}">
                 <fluentia:TreeView.Resources>
-                    <!-- Lignes de 28 px dans l'arbre (24 ailleurs) -->
-                    <x:Double x:Key="FluentiaControlMinHeight">28</x:Double>
+                    <!-- Lignes de 28 px dans l'arbre -->
+                    <x:Double x:Key="FluentiaTreeViewRowMinHeight">28</x:Double>
                 </fluentia:TreeView.Resources>
                 <fluentia:TreeView.ItemTemplate>
                     <DataTemplate x:DataType="m:ExplorerNode">
@@ -161,7 +159,7 @@
                                      VerticalOptions="End"
                                      WidthRequest="8"
                                      HeightRequest="8"
-                                     BackgroundColor="{DynamicResource Success}">
+                                     BackgroundColor="{DynamicResource FluentiaSuccess}">
                                 <Ellipse.IsVisible>
                                     <MultiBinding Converter="{StaticResource IsAllTrueConverter}">
                                         <Binding Path="Connection.IsConnected" />

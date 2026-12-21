@@ -137,9 +137,9 @@ public partial class DashboardGrid : ContentView
 
     private readonly DashboardCellsDrawable _cells = new()
     {
-        StrokeColor = ResourceColor("DividerStrokeColorDefault", Colors.Gray),
-        HoverColor = ResourceColor("SubtleHoverOverlay", Colors.Transparent),
-        GlyphColor = ResourceColor("TextFillColorTertiary", Colors.Gray),
+        StrokeColor = ResourceColor("FluentiaDivider", Colors.Gray),
+        HoverColor = ResourceColor("FluentiaControlFill", Colors.Transparent),
+        GlyphColor = ResourceColor("FluentiaTextSecondary", Colors.Gray),
     };
 
     private DashboardSession? _observedSession;

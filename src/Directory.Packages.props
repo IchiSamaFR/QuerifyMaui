@@ -7,7 +7,7 @@
   <ItemGroup>
     <!-- MVVM, DI, serialisation -->
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageVersion Include="Fluentia" Version="1.1.3" />
+    <PackageVersion Include="Fluentia" Version="1.2.3" />
     <PackageVersion Include="UraniumUI.Icons.MaterialSymbols" Version="3.0.0" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />

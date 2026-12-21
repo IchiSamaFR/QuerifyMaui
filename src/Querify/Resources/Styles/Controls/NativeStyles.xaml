@@ -8,30 +8,30 @@
     <Style TargetType="Shell"
            ApplyToDerivedTypes="True">
         <Setter Property="Shell.BackgroundColor"
-                Value="{DynamicResource ApplicationBackground}" />
+                Value="{DynamicResource FluentiaBackground}" />
         <Setter Property="Shell.ForegroundColor"
-                Value="{DynamicResource TextFillColorPrimary}" />
+                Value="{DynamicResource FluentiaTextPrimary}" />
         <Setter Property="Shell.TitleColor"
-                Value="{DynamicResource TextFillColorPrimary}" />
+                Value="{DynamicResource FluentiaTextPrimary}" />
         <Setter Property="Shell.DisabledColor"
-                Value="{DynamicResource TextFillColorDisabled}" />
+                Value="{DynamicResource FluentiaTextSecondary}" />
         <Setter Property="Shell.UnselectedColor"
-                Value="{DynamicResource TextFillColorSecondary}" />
+                Value="{DynamicResource FluentiaTextSecondary}" />
         <Setter Property="Shell.FlyoutBackgroundColor"
-                Value="{DynamicResource ApplicationBackground}" />
+                Value="{DynamicResource FluentiaBackground}" />
     </Style>
 
     <!-- Zone de contenu : calque LayerFillColorDefault (ContentPage : meme cle que le style de Fluentia, remplace ici) -->
     <Style TargetType="ContentPage"
            ApplyToDerivedTypes="True">
         <Setter Property="BackgroundColor"
-                Value="{DynamicResource LayerBackground}" />
+                Value="{DynamicResource FluentiaBackgroundTertiary}" />
     </Style>
 
     <Style TargetType="RefreshView"
            ApplyToDerivedTypes="True">
         <Setter Property="RefreshColor"
-                Value="{DynamicResource Info}" />
+                Value="{DynamicResource FluentiaAccent}" />
     </Style>
 
     <!-- ============ Divers ============ -->
@@ -39,24 +39,24 @@
     <Style TargetType="Border"
            x:Key="CardStyle">
         <Setter Property="BackgroundColor"
-                Value="{DynamicResource CardBackgroundSecondary}" />
+                Value="{DynamicResource FluentiaCardBackground}" />
         <Setter Property="Stroke"
-                Value="{DynamicResource CardStroke}" />
+                Value="{DynamicResource FluentiaControlStroke}" />
         <Setter Property="StrokeThickness"
                 Value="1" />
         <Setter Property="StrokeShape"
                 Value="RoundRectangle 4" />
         <Setter Property="Padding"
-                Value="{DynamicResource CardContentPadding}" />
+                Value="{DynamicResource FluentiaCardPadding}" />
     </Style>
     
     <Style TargetType="Border"
            x:Key="MenuItemsStyle"
            BasedOn="{StaticResource CardStyle}">
         <Setter Property="BackgroundColor"
-                Value="{DynamicResource MainBackground}" />
+                Value="{DynamicResource FluentiaBackground}" />
         <Setter Property="Stroke"
-                Value="{DynamicResource SunkenBackground}" />
+                Value="{DynamicResource FluentiaBackgroundSecondary}" />
         <Setter Property="StrokeThickness"
                 Value="2" />
         <Setter Property="Margin"
@@ -73,9 +73,9 @@
     <Style TargetType="Border"
            x:Key="SunkenSurfaceStyle">
         <Setter Property="BackgroundColor"
-                Value="{DynamicResource SunkenBackground}" />
+                Value="{DynamicResource FluentiaBackgroundSecondary}" />
         <Setter Property="Stroke"
-                Value="{DynamicResource ControlStrokeColorDefault}" />
+                Value="{DynamicResource FluentiaControlStroke}" />
         <Setter Property="StrokeThickness"
                 Value="1" />
         <Setter Property="StrokeShape"

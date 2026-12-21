@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!-- Copie de Fluentia/Themes/Tokens.xaml avec les valeurs Querify (autocomplétion XAML). Fusionné après FluentiaTheme, il prime
+     sur ses valeurs : toute surcharge de taille se fait ici. « Querify » marque les choix propres à l'app (gabarit compact). -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== Échelle de tailles (Xs, Sm, Md, Lg, Xl) ; Md est le niveau par défaut des contrôles ===== -->
+
+    <!-- Hauteurs minimales. Querify : 16 / 20 / 24 / 32 / 40 (Fluentia : 16 à 48, Md 32). -->
+    <x:Double x:Key="FluentiaHeightXs">16</x:Double>
+    <x:Double x:Key="FluentiaHeightSm">20</x:Double>
+    <x:Double x:Key="FluentiaHeightMd">24</x:Double>
+    <x:Double x:Key="FluentiaHeightLg">32</x:Double>
+    <x:Double x:Key="FluentiaHeightXl">40</x:Double>
+    <!-- Hauteurs fixes : -1 (auto, la hauteur minimale s'applique) sur Windows. -->
+    <x:Double x:Key="FluentiaFixedHeightSm">-1</x:Double>
+    <x:Double x:Key="FluentiaFixedHeightMd">-1</x:Double>
+
+    <x:String x:Key="FluentiaIconFontFamily">MaterialRounded</x:String>
+
+    <x:Double x:Key="FluentiaIconSizeXs">10</x:Double>
+    <x:Double x:Key="FluentiaIconSizeSm">12</x:Double>
+    <x:Double x:Key="FluentiaIconSizeMd">16</x:Double>
+    <x:Double x:Key="FluentiaIconSizeLg">20</x:Double>
+    <x:Double x:Key="FluentiaIconSizeXl">24</x:Double>
+
+    <!-- Querify : 10 / 11 / 13 / 16 / 18 (Fluentia : 11 à 20). -->
+    <x:Double x:Key="FluentiaFontSizeXs">10</x:Double>
+    <x:Double x:Key="FluentiaFontSizeSm">11</x:Double>
+    <x:Double x:Key="FluentiaFontSizeMd">13</x:Double>
+    <x:Double x:Key="FluentiaFontSizeLg">16</x:Double>
+    <x:Double x:Key="FluentiaFontSizeXl">18</x:Double>
+
+    <Thickness x:Key="FluentiaPaddingXs">4</Thickness>
+    <Thickness x:Key="FluentiaPaddingSm">8</Thickness>
+    <Thickness x:Key="FluentiaPaddingMd">12</Thickness>
+    <Thickness x:Key="FluentiaPaddingLg">16</Thickness>
+    <Thickness x:Key="FluentiaPaddingXl">24</Thickness>
+
+    <!-- Padding horizontal dans un contrôle (Entry et SearchBar : Md). -->
+    <Thickness x:Key="FluentiaHorizontalXs">4,0</Thickness>
+    <Thickness x:Key="FluentiaHorizontalSm">8,0</Thickness>
+    <Thickness x:Key="FluentiaHorizontalMd">12,0</Thickness>
+    <Thickness x:Key="FluentiaHorizontalLg">16,0</Thickness>
+    <Thickness x:Key="FluentiaHorizontalXl">24,0</Thickness>
+
+    <Thickness x:Key="FluentiaVerticalXs">0,4</Thickness>
+    <Thickness x:Key="FluentiaVerticalSm">0,8</Thickness>
+    <Thickness x:Key="FluentiaVerticalMd">0,12</Thickness>
+    <Thickness x:Key="FluentiaVerticalLg">0,16</Thickness>
+    <Thickness x:Key="FluentiaVerticalXl">0,24</Thickness>
+
+    <x:Double x:Key="FluentiaSpacingXs">4</x:Double>
+    <x:Double x:Key="FluentiaSpacingSm">8</x:Double>
+    <x:Double x:Key="FluentiaSpacingMd">12</x:Double>
+    <x:Double x:Key="FluentiaSpacingLg">16</x:Double>
+    <x:Double x:Key="FluentiaSpacingXl">24</x:Double>
+
+    <!-- Md pour les contrôles, Lg pour les overlays et les cartes. -->
+    <CornerRadius x:Key="FluentiaRadiusXs">1</CornerRadius>
+    <CornerRadius x:Key="FluentiaRadiusSm">2</CornerRadius>
+    <CornerRadius x:Key="FluentiaRadiusMd">4</CornerRadius>
+    <CornerRadius x:Key="FluentiaRadiusLg">8</CornerRadius>
+    <CornerRadius x:Key="FluentiaRadiusXl">12</CornerRadius>
+
+    <!-- ===== Fondations ===== -->
+
+    <x:Double x:Key="FluentiaControlBorderThickness">1</x:Double>
+    <x:Double x:Key="FluentiaControlFocusBorderThickness">2</x:Double>
+    <Thickness x:Key="FluentiaControlPadding">12,8</Thickness>
+
+    <x:Double x:Key="FluentiaPointerOverOpacity">0.95</x:Double>
+    <x:Double x:Key="FluentiaPressedOpacity">0.7</x:Double>
+    <x:Double x:Key="FluentiaDisabledOpacity">0.4</x:Double>
+
+    <!-- ===== Contrôles ===== -->
+
+    <!-- Boutons. Les valeurs dérivées par Fluentia (rayon, hauteur…) ne le sont plus ici : les tenir alignées à la main. -->
+    <CornerRadius x:Key="FluentiaButtonRadius">4</CornerRadius>
+    <x:Int32 x:Key="FluentiaButtonCornerRadius">4</x:Int32>
+    <x:Double x:Key="FluentiaButtonBorderThickness">1</x:Double>
+    <!-- Querify : boutons de 24, comme FluentiaHeightMd. -->
+    <x:Double x:Key="FluentiaButtonMinHeight">24</x:Double>
+    <x:Double x:Key="FluentiaButtonHeight">-1</x:Double>
+    <x:Double x:Key="FluentiaButtonFontSize">13</x:Double>
+    <x:Double x:Key="FluentiaButtonIconSize">16</x:Double>
+    <x:Double x:Key="FluentiaButtonSpacing">8</x:Double>
+    <!-- Querify : 11,0 (Fluentia : 12,0). -->
+    <Thickness x:Key="FluentiaButtonPadding">11,0</Thickness>
+
+    <Thickness x:Key="FluentiaEditorPadding">12,5,12,6</Thickness>
+    <!-- Pas de padding à droite sur Windows : le glyphe déroulant a sa propre colonne. -->
+    <Thickness x:Key="FluentiaPickerPadding">12,0,0,0</Thickness>
+    <Thickness x:Key="FluentiaSegmentedControlPadding">2</Thickness>
+
+    <x:Double x:Key="FluentiaProgressRingSize">32</x:Double>
+
+    <!-- Boutons carrés dans un champ (spin de NumberBox). Querify : 20, pour tenir dans un champ de 24. -->
+    <x:Double x:Key="FluentiaInlineButtonSize">20</x:Double>
+    <Thickness x:Key="FluentiaInlineButtonMargin">0,0,4,0</Thickness>
+
+    <CornerRadius x:Key="FluentiaInfoBadgeRadius">8</CornerRadius>
+    <x:Double x:Key="FluentiaInfoBadgeDotSize">6</x:Double>
+    <CornerRadius x:Key="FluentiaInfoBadgeDotRadius">3</CornerRadius>
+    <Thickness x:Key="FluentiaInfoBadgePadding">4,0</Thickness>
+
+    <x:Double x:Key="FluentiaColorSpectrumHeight">200</x:Double>
+    <x:Double x:Key="FluentiaColorPreviewSize">48</x:Double>
+
+    <!-- ===== Données ===== -->
+
+    <!-- Querify : lignes de 26 et cellules à 8,0 (Fluentia : 32 et 12,0) ; texte en FluentiaFontSizeSm. -->
+    <x:Double x:Key="FluentiaDataGridRowHeight">26</x:Double>
+    <Thickness x:Key="FluentiaDataGridCellPadding">8,0</Thickness>
+
+    <!-- Textes de fluentia:DataGrid (anglais dans Fluentia). -->
+    <x:String x:Key="FluentiaDataGridNoMatchText">Aucune ligne ne correspond aux filtres.</x:String>
+    <x:String x:Key="FluentiaDataGridFilterTitle">Filtrer</x:String>
+    <x:String x:Key="FluentiaDataGridFilterPlaceholder">Valeur</x:String>
+    <x:String x:Key="FluentiaDataGridFilterToolTip">Filtrer</x:String>
+    <x:String x:Key="FluentiaDataGridClearFilterToolTip">Effacer le filtre</x:String>
+    <x:String x:Key="FluentiaDataGridFilterHelp">texte : contient    !texte : ne contient pas&#10;=  !=  &gt;  &gt;=  &lt;  &lt;=  : nombres, dates&#10;NULL : vide    !NULL : renseigné</x:String>
+
+    <!-- ===== Conteneurs ===== -->
+
+    <Thickness x:Key="FluentiaCardPadding">12</Thickness>
+    <Thickness x:Key="FluentiaContentPadding">16</Thickness>
+
+    <x:Double x:Key="FluentiaSettingsCardMinHeight">64</x:Double>
+    <Thickness x:Key="FluentiaSettingsCardPadding">16,8</Thickness>
+
+    <x:Double x:Key="FluentiaExpanderHeaderHeight">48</x:Double>
+
+    <CornerRadius x:Key="FluentiaTabRadius">8,8,0,0</CornerRadius>
+    <CornerRadius x:Key="FluentiaTabContentRadius">0,8,8,8</CornerRadius>
+    <Thickness x:Key="FluentiaTabHeaderPadding">12,0,4,0</Thickness>
+    <x:Double x:Key="FluentiaTabHeaderMinWidth">100</x:Double>
+    <x:Double x:Key="FluentiaTabHeaderMaxWidth">240</x:Double>
+
+    <x:Double x:Key="FluentiaTreeViewIndent">16</x:Double>
+    <x:Double x:Key="FluentiaTreeViewRowMinHeight">32</x:Double>
+    <Thickness x:Key="FluentiaTreeViewItemPadding">4,0,12,0</Thickness>
+
+    <!-- ===== Overlays ===== -->
+
+    <CornerRadius x:Key="FluentiaBottomSheetRadius">8,8,0,0</CornerRadius>
+    <Thickness x:Key="FluentiaBottomSheetPadding">16</Thickness>
+    <x:Double x:Key="FluentiaBottomSheetMaxWidth">640</x:Double>
+    <x:Double x:Key="FluentiaBottomSheetHandleWidth">32</x:Double>
+    <x:Double x:Key="FluentiaBottomSheetHandleHeight">4</x:Double>
+
+    <Thickness x:Key="FluentiaDialogPadding">24</Thickness>
+    <x:Double x:Key="FluentiaDialogMinWidth">320</x:Double>
+    <x:Double x:Key="FluentiaDialogMaxWidth">548</x:Double>
+
+    <Thickness x:Key="FluentiaFlyoutPadding">4</Thickness>
+    <x:Double x:Key="FluentiaFlyoutMaxHeight">320</x:Double>
+
+    <Thickness x:Key="FluentiaFlyoutContentPadding">12,16</Thickness>
+    <x:Double x:Key="FluentiaTeachingTipMaxWidth">336</x:Double>
+</ResourceDictionary>

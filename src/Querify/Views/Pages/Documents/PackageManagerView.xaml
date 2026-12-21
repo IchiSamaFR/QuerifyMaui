@@ -58,7 +58,7 @@
         <HorizontalStackLayout Grid.Row="2"
                                IsVisible="{Binding IsInstalling}">
             <ActivityIndicator IsRunning="{Binding IsInstalling}"
-                               Color="{DynamicResource Primary}"
+                               Color="{DynamicResource FluentiaAccent}"
                                WidthRequest="16"
                                HeightRequest="16" />
             <Label Text="{Binding ProgressMessage}"
@@ -122,7 +122,7 @@
                                                 Command="{Binding ViewModel.DeleteCommand, Source={x:Reference Root}, x:DataType=v:PackageManagerView}"
                                                 CommandParameter="{Binding .}"
                                                 Icon="{x:Static icons:MaterialRounded.Delete}"
-                                                IconColor="{StaticResource Danger}"
+                                                IconColor="{StaticResource FluentiaError}"
                                                 VerticalOptions="Center"
                                                 ToolTipProperties.Text="Supprimer du cache"
                                                 StyleClass="Icon" />
@@ -147,7 +147,7 @@
                            VerticalOptions="Center" />
                     <ActivityIndicator IsRunning="{Binding IsSearching}"
                                        IsVisible="{Binding IsSearching}"
-                                       Color="{DynamicResource Primary}"
+                                       Color="{DynamicResource FluentiaAccent}"
                                        WidthRequest="16"
                                        HeightRequest="16" />
                 </HorizontalStackLayout>

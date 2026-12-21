@@ -21,7 +21,7 @@
                          Binding="{Binding IsSelected}"
                          Value="True">
                 <Setter Property="BackgroundColor"
-                        Value="{DynamicResource SubtleFillColorSecondary}" />
+                        Value="{DynamicResource FluentiaControlFill}" />
             </DataTrigger>
         </Grid.Triggers>
 
@@ -36,15 +36,15 @@
 
         <Label Grid.Column="1"
                Text="{Binding Item.Label, FallbackValue=''}"
-               TextColor="{DynamicResource LabelPrimary}"
-               FontSize="{StaticResource FontSize_Normal}"
+               TextColor="{DynamicResource FluentiaTextPrimary}"
+               FontSize="{StaticResource FluentiaFontSizeMd}"
                LineBreakMode="TailTruncation"
                VerticalOptions="Center" />
 
         <Label Grid.Column="2"
                Text="{Binding Item.Detail, FallbackValue=''}"
-               TextColor="{DynamicResource LabelTertiary}"
-               FontSize="{StaticResource FontSize_Small}"
+               TextColor="{DynamicResource FluentiaTextSecondary}"
+               FontSize="{StaticResource FluentiaFontSizeSm}"
                VerticalOptions="Center" />
     </Grid>
 

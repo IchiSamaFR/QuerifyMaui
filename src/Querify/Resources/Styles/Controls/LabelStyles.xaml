@@ -8,25 +8,25 @@
            x:Key="LabelStyle"
            ApplyToDerivedTypes="True">
 		<Setter Property="FontSize"
-				Value="{DynamicResource FontSize_Body}" />
+				Value="{DynamicResource FluentiaFontSizeMd}" />
 		<Setter Property="VerticalTextAlignment"
 				Value="Center" />
 		<Setter Property="TextColor"
-				Value="{DynamicResource TextFillColorPrimary}" />
+				Value="{DynamicResource FluentiaTextPrimary}" />
 	</Style>
 
 	<Style TargetType="Label"
 		   x:Key="LabelSecondaryStyle"
 		   BasedOn="{StaticResource LabelStyle}">
 		<Setter Property="TextColor"
-				Value="{DynamicResource TextFillColorSecondary}" />
+				Value="{DynamicResource FluentiaTextSecondary}" />
     </Style>
 
     <Style TargetType="Label"
            x:Key="LabelNormalStyle"
            BasedOn="{StaticResource LabelStyle}">
         <Setter Property="FontSize"
-                Value="{DynamicResource FontSize_Body}" />
+                Value="{DynamicResource FluentiaFontSizeMd}" />
     </Style>
 
     <!-- Caption -->
@@ -34,9 +34,9 @@
 		   x:Key="LabelTertiaryStyle"
 		   BasedOn="{StaticResource LabelSecondaryStyle}">
 		<Setter Property="FontSize"
-				Value="{DynamicResource FontSize_Caption}" />
+				Value="{DynamicResource FluentiaFontSizeSm}" />
 		<Setter Property="TextColor"
-				Value="{DynamicResource TextFillColorTertiary}" />
+				Value="{DynamicResource FluentiaTextSecondary}" />
 	</Style>
 
     <!-- Special Styles -->
@@ -44,30 +44,30 @@
 		   x:Key="LabelActionStyle"
 		   BasedOn="{StaticResource LabelStyle}">
 		<Setter Property="TextColor"
-                Value="{DynamicResource InfoText}" />
+                Value="{DynamicResource FluentiaAccentText}" />
         <Setter Property="FontFamily"
-                Value="{DynamicResource FontFamily_Semibold}" />
+                Value="Segoe UI Semibold" />
     </Style>
 
 	<Style TargetType="Label"
 		   x:Key="LabelHighlightStyle"
 		   BasedOn="{StaticResource LabelStyle}">
 		<Setter Property="TextColor"
-				Value="{DynamicResource InfoText}" />
+				Value="{DynamicResource FluentiaAccentText}" />
 	</Style>
 
     <Style TargetType="Label"
            x:Key="LabelErrorStyle"
            BasedOn="{StaticResource LabelStyle}">
         <Setter Property="TextColor"
-                Value="{DynamicResource Danger}" />
+                Value="{DynamicResource FluentiaError}" />
     </Style>
 
     <Style TargetType="Label"
            x:Key="LabelSuccessStyle"
            BasedOn="{StaticResource LabelStyle}">
         <Setter Property="TextColor"
-                Value="{DynamicResource Success}" />
+                Value="{DynamicResource FluentiaSuccess}" />
     </Style>
 
     <!-- Header Styles -->
@@ -76,9 +76,9 @@
            x:Key="LabelHeaderHeroStyle"
            BasedOn="{StaticResource LabelStyle}">
         <Setter Property="FontSize"
-                Value="{DynamicResource FontSize_TitleLarge}" />
+                Value="38" />
         <Setter Property="FontFamily"
-                Value="{DynamicResource FontFamily_Semibold}" />
+                Value="Segoe UI Semibold" />
     </Style>
 
     <!-- Title -->
@@ -86,7 +86,7 @@
            x:Key="LabelHeaderTitleStyle"
            BasedOn="{StaticResource LabelHeaderHeroStyle}">
         <Setter Property="FontSize"
-                Value="{DynamicResource FontSize_FluentTitle}" />
+                Value="26" />
     </Style>
 
     <!-- Subtitle -->
@@ -94,7 +94,7 @@
 		   x:Key="LabelHeaderStyle"
            BasedOn="{StaticResource LabelHeaderHeroStyle}">
 		<Setter Property="FontSize"
-				Value="{DynamicResource FontSize_Subtitle}" />
+				Value="{DynamicResource FluentiaFontSizeXl}" />
 	</Style>
 
     <!-- BodyLarge Strong -->
@@ -102,7 +102,7 @@
 		   x:Key="LabelSubHeaderStyle"
 		   BasedOn="{StaticResource LabelHeaderStyle}">
 		<Setter Property="FontSize"
-				Value="{DynamicResource FontSize_BodyLarge}" />
+				Value="{DynamicResource FluentiaFontSizeLg}" />
 	</Style>
 
     <!-- BodyStrong -->
@@ -110,7 +110,7 @@
 		   x:Key="LabelThirdHeaderStyle"
 		   BasedOn="{StaticResource LabelSubHeaderStyle}">
 		<Setter Property="FontSize"
-				Value="{DynamicResource FontSize_Body}" />
+				Value="{DynamicResource FluentiaFontSizeMd}" />
     </Style>
     
     <!-- Caption Strong -->
@@ -118,21 +118,21 @@
            x:Key="LabelFourthHeaderStyle"
            BasedOn="{StaticResource LabelThirdHeaderStyle}">
         <Setter Property="FontSize"
-                Value="{DynamicResource FontSize_Caption}" />
+                Value="{DynamicResource FluentiaFontSizeSm}" />
     </Style>
     
     <Style TargetType="Label"
            x:Key="LabelFifthHeaderStyle"
            BasedOn="{StaticResource LabelFourthHeaderStyle}">
         <Setter Property="FontSize"
-                Value="{DynamicResource FontSize_Tiny}" />
+                Value="{DynamicResource FluentiaFontSizeXs}" />
     </Style>
 
     <Style TargetType="Label"
 		   x:Key="LabelThirdHeaderStyleHighlight"
 		   BasedOn="{StaticResource LabelThirdHeaderStyle}">
 		<Setter Property="TextColor"
-				Value="{DynamicResource InfoText}" />
+				Value="{DynamicResource FluentiaAccentText}" />
 	</Style>
 
     <!-- Default Styles -->

@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Querify.UI.Views.Controls.Layouts.GridSplitter"
              x:Name="Root"
-             Background="{DynamicResource InputBackground}"
+             Background="{DynamicResource FluentiaControlFill}"
              MinimumWidthRequest="2"
              MinimumHeightRequest="2"
              SizeChanged="OnSizeChanged">

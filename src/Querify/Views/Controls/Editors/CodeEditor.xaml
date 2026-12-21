@@ -20,7 +20,7 @@
             <code:CodeEditor.Style>
                 <Style TargetType="code:CodeEditor">
                     <Setter Property="FontSize"
-                            Value="{StaticResource FontSize_Small}" />
+                            Value="{StaticResource FluentiaFontSizeSm}" />
 
                 </Style>
             </code:CodeEditor.Style>

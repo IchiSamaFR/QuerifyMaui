@@ -9,8 +9,8 @@
              IsVisible="False"
              MaximumWidthRequest="{x:Static c:SignatureHelpPopup.MaxPopupWidth}">
 
-    <Border BackgroundColor="{DynamicResource FlyoutBackground}"
-            Stroke="{DynamicResource SurfaceStrokeColorDefault}"
+    <Border BackgroundColor="{DynamicResource FluentiaFlyoutBackground}"
+            Stroke="{DynamicResource FluentiaSurfaceStroke}"
             StrokeThickness="1"
             StrokeShape="RoundRectangle 6"
             Padding="10,6">
@@ -28,21 +28,21 @@
                 <Label Text="{Binding Counter, Source={x:Reference Root}, x:DataType=c:SignatureHelpPopup}"
                        IsVisible="{Binding Counter, Source={x:Reference Root}, x:DataType=c:SignatureHelpPopup, Converter={StaticResource IsStringNullOrEmptyConverter}, ConverterParameter=invert}"
                        Style="{StaticResource LabelTertiaryStyle}"
-                       FontSize="{StaticResource FontSize_Small}"
+                       FontSize="{StaticResource FluentiaFontSizeSm}"
                        VerticalOptions="Start" />
 
                 <!-- Parametre en cours de saisie en gras -->
                 <Label Grid.Column="1"
                        FontFamily="Consolas"
-                       FontSize="{StaticResource FontSize_Small}"
-                       TextColor="{DynamicResource LabelPrimary}"
+                       FontSize="{StaticResource FluentiaFontSizeSm}"
+                       TextColor="{DynamicResource FluentiaTextPrimary}"
                        LineBreakMode="WordWrap">
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="{Binding Before, Source={x:Reference Root}, x:DataType=c:SignatureHelpPopup}" />
                             <Span Text="{Binding Active, Source={x:Reference Root}, x:DataType=c:SignatureHelpPopup}"
                                   FontAttributes="Bold"
-                                  TextColor="{DynamicResource Info}" />
+                                  TextColor="{DynamicResource FluentiaAccent}" />
                             <Span Text="{Binding After, Source={x:Reference Root}, x:DataType=c:SignatureHelpPopup}" />
                         </FormattedString>
                     </Label.FormattedText>
@@ -52,7 +52,7 @@
             <Label Text="{Binding Description, Source={x:Reference Root}, x:DataType=c:SignatureHelpPopup}"
                    IsVisible="{Binding Description, Source={x:Reference Root}, x:DataType=c:SignatureHelpPopup, Converter={StaticResource IsStringNullOrEmptyConverter}, ConverterParameter=invert}"
                    Style="{StaticResource LabelTertiaryStyle}"
-                   FontSize="{StaticResource FontSize_Small}" />
+                   FontSize="{StaticResource FluentiaFontSizeSm}" />
         </VerticalStackLayout>
     </Border>
 </ContentView>

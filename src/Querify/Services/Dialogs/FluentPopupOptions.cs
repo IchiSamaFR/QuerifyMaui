@@ -9,11 +9,11 @@ public static class FluentPopupOptions
     public static PopupOptions Create() => new()
     {
         CanBeDismissedByTappingOutsideOfPopup = false,
-        PageOverlayColor = Resource("SmokeFill", Color.FromArgb("#4D000000")),
+        PageOverlayColor = Resource("FluentiaSmokeFill", Color.FromArgb("#4D000000")),
         Shape = new RoundRectangle
         {
             CornerRadius = 8,
-            Stroke = Resource("SurfaceStrokeColorDefault", Color.FromArgb("#66757575")),
+            Stroke = Resource("FluentiaSurfaceStroke", Color.FromArgb("#66757575")),
             StrokeThickness = 1,
         },
     };

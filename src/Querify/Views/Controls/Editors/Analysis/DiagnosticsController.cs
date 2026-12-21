@@ -35,8 +35,8 @@ public sealed class DiagnosticsController : IDisposable
         _editor = editor;
         _service = service;
         _layer = editor.Decorations.CreateLayer();
-        _errorColor = ResourceColor("Danger", Colors.Red);
-        _warningColor = ResourceColor("Warning", Colors.Gold);
+        _errorColor = ResourceColor("FluentiaError", Colors.Red);
+        _warningColor = ResourceColor("FluentiaCaution", Colors.Gold);
 
         _editor.ContentChanged += OnEditorChanged;
         _editor.DocumentChanged += OnEditorChanged;

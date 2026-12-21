@@ -18,21 +18,21 @@
 
             <inp:ButtonView Command="{Binding ExecuteQueryCommand}"
                             Icon="{x:Static icons:MaterialRounded.Play_arrow}"
-                            IconColor="{StaticResource Success}"
+                            IconColor="{StaticResource FluentiaSuccess}"
                             ToolTipProperties.Text="Exécuter la requête"
                             StyleClass="Icon" />
 
             <inp:ButtonView Command="{Binding ExecuteQueryCancelCommand}"
                             Icon="{x:Static icons:MaterialRounded.Stop}"
-                            IconColor="{StaticResource Danger}"
+                            IconColor="{StaticResource FluentiaError}"
                             ToolTipProperties.Text="Arrêter l'exécution de la requête"
                             StyleClass="Icon" />
 
             <fluentia:CommandBarSeparator />
 
             <inp:ButtonView Command="{Binding Connection.DisconnectCommand}"
-                            Icon="{x:Static icons:MaterialRounded.Power_off}"
-                            IconColor="{StaticResource Danger}"
+                            Icon="{x:Static icons:MaterialRounded.Mimo_disconnect}"
+                            IconColor="{StaticResource FluentiaError}"
                             ToolTipProperties.Text="Déconnecter la connexion"
                             StyleClass="Icon" />
 

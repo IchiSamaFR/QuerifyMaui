@@ -6,34 +6,20 @@
            TargetType="StackBase"
            ApplyToDerivedTypes="True">
         <Setter Property="Spacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
+                Value="{DynamicResource FluentiaSpacingXs}" />
     </Style>
 
-    <Style TargetType="VerticalStackLayout"
-           ApplyToDerivedTypes="True">
-        <Setter Property="Spacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
-    </Style>
-
-    <Style TargetType="HorizontalStackLayout"
-           ApplyToDerivedTypes="True">
-        <Setter Property="Spacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
-    </Style>
-
-    <Style TargetType="StackLayout"
-           ApplyToDerivedTypes="True">
-        <Setter Property="Spacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
-    </Style>
+    <Style TargetType="StackBase"
+           BasedOn="{StaticResource StackSpacingStyle}"
+           ApplyToDerivedTypes="True" />
 
     <Style x:Key="GridSpacingStyle"
            TargetType="Grid"
            ApplyToDerivedTypes="True">
         <Setter Property="RowSpacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
+                Value="{DynamicResource FluentiaSpacingXs}" />
         <Setter Property="ColumnSpacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
+                Value="{DynamicResource FluentiaSpacingXs}" />
     </Style>
 
     <Style x:Key="ContentStyle"
@@ -53,14 +39,24 @@
     <Style TargetType="v:GridSplitter"
            ApplyToDerivedTypes="True">
         <Setter Property="Background"
-                Value="{DynamicResource CardBackground}" />
+                Value="{DynamicResource FluentiaCardBackground}" />
+    </Style>
+
+    <Style TargetType="fluentia:CommandBarSeparator"
+           ApplyToDerivedTypes="True">
+        <Setter Property="Background"
+                Value="{DynamicResource FluentiaControlFill}" />
+        <Setter Property="WidthRequest"
+                Value="1" />
+        <Setter Property="Margin"
+                Value="{DynamicResource FluentiaVerticalXs}" />
     </Style>
 
     <Style TargetType="v:WrapLayout"
            ApplyToDerivedTypes="True">
         <Setter Property="HorizontalSpacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
+                Value="{DynamicResource FluentiaSpacingSm}" />
         <Setter Property="VerticalSpacing"
-                Value="{DynamicResource DefaultCollectionSpacing}" />
+                Value="{DynamicResource FluentiaSpacingSm}" />
     </Style>
 </ResourceDictionary>

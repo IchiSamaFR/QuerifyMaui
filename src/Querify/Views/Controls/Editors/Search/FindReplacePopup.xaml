@@ -11,8 +11,8 @@
              IsVisible="False">
 
     <!-- Barre de recherche facon Visual Studio, en haut a droite de l'editeur ; pilotee par FindReplaceController -->
-    <Border BackgroundColor="{DynamicResource FlyoutBackground}"
-            Stroke="{DynamicResource SurfaceStrokeColorDefault}"
+    <Border BackgroundColor="{DynamicResource FluentiaFlyoutBackground}"
+            Stroke="{DynamicResource FluentiaSurfaceStroke}"
             StrokeThickness="1"
             StrokeShape="RoundRectangle 6"
             Padding="4">
@@ -60,7 +60,7 @@
                        Text="{Binding SearchText, Source={x:Reference Root}, Mode=TwoWay, x:DataType=c:FindReplacePopup}"
                        Placeholder="Rechercher"
                        ClearButtonVisibility="Never"
-                       FontSize="{DynamicResource FontSize_Small}">
+                       FontSize="{DynamicResource FluentiaFontSizeSm}">
                     <Entry.Behaviors>
                         <toolkit:SelectAllTextBehavior />
                     </Entry.Behaviors>
@@ -77,8 +77,8 @@
                 <Button VerticalOptions="Center"
                         StyleClass="Subtle"
                         Text="Aa"
-                        FontSize="{DynamicResource FontSize_Caption}"
-                        Opacity="{DynamicResource DisabledOpacity}"
+                        FontSize="{DynamicResource FluentiaFontSizeSm}"
+                        Opacity="{DynamicResource FluentiaDisabledOpacity}"
                         Command="{Binding ToggleMatchCaseCommand, Source={x:Reference Root}, x:DataType=c:FindReplacePopup}"
                         ToolTipProperties.Text="Respecter la casse">
                     <Button.Triggers>
@@ -88,7 +88,7 @@
                             <Setter Property="Opacity"
                                     Value="1" />
                             <Setter Property="BackgroundColor"
-                                    Value="{DynamicResource ButtonBackground}" />
+                                    Value="{DynamicResource FluentiaControlFill}" />
                         </DataTrigger>
                     </Button.Triggers>
                 </Button>
@@ -121,7 +121,7 @@
                        Text="{Binding ReplaceText, Source={x:Reference Root}, Mode=TwoWay, x:DataType=c:FindReplacePopup}"
                        Placeholder="Remplacer"
                        ClearButtonVisibility="Never"
-                       FontSize="{DynamicResource FontSize_Small}">
+                       FontSize="{DynamicResource FluentiaFontSizeSm}">
                     <Entry.Behaviors>
                         <toolkit:SelectAllTextBehavior />
                     </Entry.Behaviors>

@@ -6,7 +6,7 @@
 
     <Border StrokeThickness="0"
             StrokeShape="RoundRectangle 4 4 0 0"
-            HeightRequest="{DynamicResource InputHeight}"
+            HeightRequest="{DynamicResource FluentiaHeightMd}"
             BackgroundColor="Transparent"
             ToolTipProperties.Text="Ouvrir cette page">
         <Border.Triggers>
@@ -14,7 +14,7 @@
                          Binding="{Binding IsCurrent, Source={x:Reference Root}, x:DataType=c:DashboardPageTab}"
                          Value="True">
                 <Setter Property="BackgroundColor"
-                        Value="{DynamicResource CardBackground}" />
+                        Value="{DynamicResource FluentiaCardBackground}" />
                 <Setter Property="ToolTipProperties.Text"
                         Value="{x:Null}" />
             </DataTrigger>

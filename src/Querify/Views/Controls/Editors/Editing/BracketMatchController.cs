@@ -29,7 +29,7 @@ public sealed class BracketMatchController : IDisposable
         _editor = editor;
         _language = language;
         _layer = editor.Decorations.CreateLayer();
-        _style = new RichTextDecorationStyle { BackgroundColor = ResourceColor("Info", Colors.SteelBlue).WithAlpha(0.35f) };
+        _style = new RichTextDecorationStyle { BackgroundColor = ResourceColor("FluentiaAccent", Colors.SteelBlue).WithAlpha(0.35f) };
 
         _editor.SelectionChanged += OnEditorChanged;
         _editor.ContentChanged += OnEditorChanged;
