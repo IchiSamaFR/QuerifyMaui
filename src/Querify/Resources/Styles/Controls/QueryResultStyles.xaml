@@ -40,4 +40,37 @@
                 Value="{DynamicResource FluentiaError}" />
     </Style>
 
+
+    <!-- Tableaux imbriques de Dump : le fond de la grille dessine les separateurs -->
+    <Style TargetType="Grid"
+           x:Key="DumpTableStyle">
+        <Setter Property="BackgroundColor"
+                Value="{DynamicResource FluentiaSurfaceStroke}" />
+        <Setter Property="Padding"
+                Value="1" />
+        <Setter Property="RowSpacing"
+                Value="1" />
+        <Setter Property="ColumnSpacing"
+                Value="1" />
+        <Setter Property="HorizontalOptions"
+                Value="Start" />
+    </Style>
+
+    <Style TargetType="Border"
+           x:Key="DumpCellStyle">
+        <Setter Property="BackgroundColor"
+                Value="{DynamicResource FluentiaBackground}" />
+        <Setter Property="StrokeThickness"
+                Value="0" />
+        <Setter Property="Padding"
+                Value="8,3" />
+    </Style>
+
+    <Style TargetType="Border"
+           x:Key="DumpHeaderCellStyle"
+           BasedOn="{StaticResource DumpCellStyle}">
+        <Setter Property="BackgroundColor"
+                Value="{DynamicResource FluentiaBackgroundSecondary}" />
+    </Style>
+
 </ResourceDictionary>

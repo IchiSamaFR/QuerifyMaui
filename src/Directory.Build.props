@@ -34,6 +34,8 @@
 	<PropertyGroup>
 		<IsSubmodule Condition="'$(IsSubmodule)' == '' and '$(SolutionName)' == 'Querify.Submodules'">true</IsSubmodule>
 		<IsSubmodule Condition="'$(IsSubmodule)' == ''">false</IsSubmodule>
+		<!-- Tableaux imbriques de Dump(expand: true) : pas encore dans le paquet QuillCode publie. -->
+		<DefineConstants Condition="'$(IsSubmodule)' == 'true'">$(DefineConstants);QUILL_SUBMODULE</DefineConstants>
 		<QuillCodeSrc>$(MSBuildThisFileDirectory)..\submodules\Quill.Code\src\</QuillCodeSrc>
 	</PropertyGroup>
 

@@ -8,7 +8,14 @@ namespace Querify.Core.Models.Queries;
 /// </summary>
 public sealed record QueryResultsTab(string Title, QueryResultSet? ResultSet)
 {
-    public bool IsResultSet => ResultSet is not null;
+    /// <summary>Resultat a sous-tableaux (Dump(expand: true)), que la grille ne sait pas afficher.</summary>
+    public QueryResultSet? NestedResult { get; } = ResultSet?.HasNested() == true ? ResultSet : null;
+
+    public QueryResultSet? GridResult => NestedResult is null ? ResultSet : null;
+
+    public bool IsGridResult => GridResult is not null;
+
+    public bool IsNestedResult => NestedResult is not null;
 
     public bool IsMessages => ResultSet is null;
 }
