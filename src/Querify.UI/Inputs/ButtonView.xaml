@@ -42,12 +42,19 @@
         <Grid>
             <ContentView Content="{Binding ContentView, Source={x:Reference root}}" />
 
-            <fluentia:FluentIcon Glyph="{Binding Icon, Source={x:Reference root}}"
-                                 IsVisible="{Binding Icon, Source={x:Reference root}, Converter={StaticResource IsStringNullOrEmptyConverter}, ConverterParameter=invert}"
-                                 Color="{Binding IconColor, Source={x:Reference root}}"
-                                 Size="{Binding IconSize, Source={x:Reference root}}"
-                                 VerticalOptions="{Binding IconVerticalOptions, Source={x:Reference root}}"
-                                 HorizontalOptions="{Binding IconHorizontalOptions, Source={x:Reference root}}" />
+            <HorizontalStackLayout Spacing="6"
+                                   VerticalOptions="{Binding IconVerticalOptions, Source={x:Reference root}}"
+                                   HorizontalOptions="{Binding IconHorizontalOptions, Source={x:Reference root}}">
+                <fluentia:FluentIcon Glyph="{Binding Icon, Source={x:Reference root}}"
+                                     IsVisible="{Binding Icon, Source={x:Reference root}, Converter={StaticResource IsStringNullOrEmptyConverter}, ConverterParameter=invert}"
+                                     Color="{Binding IconColor, Source={x:Reference root}}"
+                                     Size="{Binding IconSize, Source={x:Reference root}}" />
+                <Label Text="{Binding Text, Source={x:Reference root}}"
+                       IsVisible="{Binding Text, Source={x:Reference root}, Converter={StaticResource IsStringNullOrEmptyConverter}, ConverterParameter=invert}"
+                       TextColor="{Binding TextColor, Source={x:Reference root}}"
+                       BackgroundColor="Transparent"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
         </Grid>
     </Border.Content>
 </Border>

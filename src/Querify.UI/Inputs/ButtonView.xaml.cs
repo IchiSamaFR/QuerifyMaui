@@ -22,6 +22,12 @@ public partial class ButtonView : Border
     public partial string? Icon { get; set; }
 
     [BindableProperty]
+    public partial string? Text { get; set; }
+
+    [BindableProperty]
+    public partial Color TextColor { get; set; } = Colors.Black;
+
+    [BindableProperty]
     public partial Color IconColor { get; set; } = Colors.Black;
 
     [BindableProperty]

@@ -46,12 +46,12 @@
                     Command="{Binding CancelCommand}"
                     Text="Annuler" />
 
-            <Button VerticalOptions="Center"
-                    Grid.Column="2"
-                    StyleClass="Accent"
-                    Command="{Binding SaveCommand}"
-                    Text="Enregistrer"
-                    ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Save}, IconColor={StaticResource FluentiaTextOnAccent}}" />
+            <inp:ButtonView VerticalOptions="Center"
+                            Grid.Column="2"
+                            StyleClass="Primary"
+                            Command="{Binding SaveCommand}"
+                            Text="Enregistrer"
+                            Icon="{x:Static icons:MaterialRounded.Save}" />
         </Grid>
     </VerticalStackLayout>
 </toolkit:Popup>

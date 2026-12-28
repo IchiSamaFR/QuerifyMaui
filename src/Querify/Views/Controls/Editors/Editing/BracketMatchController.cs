@@ -16,7 +16,7 @@ public sealed class BracketMatchController : IDisposable
     private readonly RichTextDecorationLayer _layer;
     private readonly RichTextDecorationStyle _style;
 
-    private static readonly RichTextDecorationStyle NoBackground = new() { BackgroundColor = Colors.Transparent, UnderlineColor = Colors.Transparent };
+    private static readonly RichTextDecorationStyle NoBackground = new() { BackgroundColor = Colors.Transparent, UnderlineColor = Colors.Transparent, Underline = RichTextUnderlineStyle.None };
 
     /// <summary>Decoupe du dernier texte analyse : un simple deplacement du curseur ne relit pas le document.</summary>
     private (RichTextRevision Revision, SyntaxLanguage Language, SourceRegion[] Regions)? _scan;

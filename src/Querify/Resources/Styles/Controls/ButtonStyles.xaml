@@ -28,6 +28,14 @@
                 Value="Center" />
         <Setter Property="Padding"
                 Value="{DynamicResource FluentiaButtonPadding}" />
+        <Setter Property="IconColor"
+                Value="{DynamicResource FluentiaTextPrimary}" />
+        <Setter Property="TextColor"
+                Value="{DynamicResource FluentiaTextPrimary}" />
+        <Setter Property="IconVerticalOptions"
+                Value="Center" />
+        <Setter Property="IconHorizontalOptions"
+                Value="Center" />
 
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
@@ -138,6 +146,18 @@
            ApplyToDerivedTypes="True">
         <Setter Property="IconColor"
                 Value="{DynamicResource FluentiaCaution}" />
+    </Style>
+
+    <!-- Action principale : fond accent -->
+    <Style TargetType="inp:ButtonView"
+           Class="Primary"
+           ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor"
+                Value="{DynamicResource FluentiaAccent}" />
+        <Setter Property="IconColor"
+                Value="{DynamicResource FluentiaTextOnAccent}" />
+        <Setter Property="TextColor"
+                Value="{DynamicResource FluentiaTextOnAccent}" />
     </Style>
 
     <!-- ============ Button ============ -->

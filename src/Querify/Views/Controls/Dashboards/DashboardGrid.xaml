@@ -97,12 +97,13 @@
                                            Placeholder="Titre de la carte..."
                                            IsVisible="{Binding IsSelected}" />
 
-                                    <Button VerticalOptions="Center"
-                                            Grid.Column="1"
-                                            StyleClass="Accent,Icon"
-                                            ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Account_tree}, IconColor={StaticResource FluentiaTextOnAccent}}"
-                                            IsVisible="{Binding IsSelected}"
-                                            Clicked="OnFlowchartButtonClicked">
+                                    <inp:ButtonView VerticalOptions="Center"
+                                                    Grid.Column="1"
+                                                    StyleClass="Primary,Icon"
+                                                    Icon="{x:Static icons:MaterialRounded.Account_tree}"
+                                                    IconColor="{StaticResource FluentiaTextOnAccent}"
+                                                    IsVisible="{Binding IsSelected}"
+                                                    Clicked="OnFlowchartButtonClicked">
                                         <FlyoutBase.ContextFlyout>
                                             <MenuFlyout>
                                                 <MenuFlyoutItem Text="Grid"
@@ -128,7 +129,7 @@
                                                                 CommandParameter="{x:Static en:DashboardCardKind.Button}" />
                                             </MenuFlyout>
                                         </FlyoutBase.ContextFlyout>
-                                    </Button>
+                                    </inp:ButtonView>
                                 </Grid>
 
                                 <VerticalStackLayout Grid.Row="1"
@@ -230,7 +231,7 @@
                                                    ReturnCommand="{Binding ApplyParametersCommand, Source={x:Reference Root}, x:DataType=c:DashboardGrid}"
                                                    WidthRequest="120" />
                                             <v:MenuButton Grid.Column="1"
-                                                          ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.More_horiz}}"
+                                                          Icon="{x:Static icons:MaterialRounded.More_horiz}"
                                                           IsVisible="{Binding DisplayedSession.IsDesigning, Source={x:Reference Root}, x:DataType=c:DashboardGrid}"
                                                           VerticalOptions="Center"
                                                           HorizontalOptions="End"
@@ -257,12 +258,13 @@
                             </BindableLayout.ItemTemplate>
                         </v:WrapLayout>
 
-                        <Button VerticalOptions="Center"
-                                StyleClass="Accent"
-                                Text="Ajouter"
-                                ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Add}, IconSize=14, IconColor={StaticResource FluentiaTextOnAccent}}"
-                                Command="{Binding AddParameterCommand}"
-                                IsVisible="{Binding DisplayedSession.IsDesigning}" />
+                        <inp:ButtonView VerticalOptions="Center"
+                                        StyleClass="Primary"
+                                        Text="Ajouter"
+                                        Icon="{x:Static icons:MaterialRounded.Add}"
+                                        IconSize="14"
+                                        Command="{Binding AddParameterCommand}"
+                                        IsVisible="{Binding DisplayedSession.IsDesigning}" />
                     </v:WrapLayout>
                 </Border>
 
@@ -428,13 +430,13 @@
                     <Grid ColumnDefinitions="*,Auto"
                           Style="{StaticResource GridSpacingStyle}">
                         <HorizontalStackLayout IsEnabled="{Binding DisplayedSession.SelectedCard.UsesQuery, FallbackValue=False}">
-                            <Button VerticalOptions="Center"
-                                    StyleClass="Icon"
-                                    ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Play_arrow}}"
-                                    Command="{Binding RunCardCommand}"
-                                    CommandParameter="{Binding DisplayedSession.SelectedCard}"
-                                    HorizontalOptions="Start"
-                                    ToolTipProperties.Text="Exécuter : la liste des colonnes vient du résultat" />
+                            <inp:ButtonView VerticalOptions="Center"
+                                            StyleClass="Icon"
+                                            Icon="{x:Static icons:MaterialRounded.Play_arrow}"
+                                            Command="{Binding RunCardCommand}"
+                                            CommandParameter="{Binding DisplayedSession.SelectedCard}"
+                                            HorizontalOptions="Start"
+                                            ToolTipProperties.Text="Exécuter : la liste des colonnes vient du résultat" />
 
                             <!-- Colonne des libelles : la selection suit la cle, meme quand la liste change avec la carte -->
                             <Grid WidthRequest="220"

@@ -7,7 +7,7 @@ namespace Querify.UI.Views.Controls.Menus;
 public partial class MenuButton : ContentView
 {
     [BindableProperty]
-    public partial ImageSource? ImageSource { get; set; }
+    public partial string? Icon { get; set; }
 
     public MenuButton()
     {

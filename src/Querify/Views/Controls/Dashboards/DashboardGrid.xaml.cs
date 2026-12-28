@@ -561,7 +561,7 @@ public partial class DashboardGrid : ContentView
 
     private void OnFlowchartButtonClicked(object? sender, EventArgs e)
     {
-        if (sender is not Button button)
+        if (sender is not VisualElement button)
             return;
 
         if (button.Handler?.PlatformView is not Microsoft.UI.Xaml.FrameworkElement platformView)

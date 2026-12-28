@@ -53,11 +53,11 @@
         <!-- Actions : test a gauche, validation a droite (dialogue Fluent) -->
         <Grid ColumnDefinitions="Auto,*,Auto,Auto"
               Style="{StaticResource GridSpacingStyle}">
-            <Button VerticalOptions="Center"
-                    Grid.Column="0"
-                    Command="{Binding TestCommand}"
-                    Text="Tester"
-                    ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Power}}" />
+            <inp:ButtonView VerticalOptions="Center"
+                            Grid.Column="0"
+                            Command="{Binding TestCommand}"
+                            Text="Tester"
+                            Icon="{x:Static icons:MaterialRounded.Power}" />
 
             <ActivityIndicator Grid.Column="1"
                                IsRunning="{Binding IsBusy}"
@@ -71,12 +71,12 @@
                     Command="{Binding CancelCommand}"
                     Text="Annuler" />
 
-            <Button VerticalOptions="Center"
-                    Grid.Column="3"
-                    StyleClass="Accent"
-                    Command="{Binding SaveCommand}"
-                    Text="Enregistrer"
-                    ImageSource="{mk:GlyphImage Glyph={x:Static icons:MaterialRounded.Save}, IconColor={StaticResource FluentiaTextOnAccent}}" />
+            <inp:ButtonView VerticalOptions="Center"
+                            Grid.Column="3"
+                            StyleClass="Primary"
+                            Command="{Binding SaveCommand}"
+                            Text="Enregistrer"
+                            Icon="{x:Static icons:MaterialRounded.Save}" />
         </Grid>
     </VerticalStackLayout>
 </toolkit:Popup>
