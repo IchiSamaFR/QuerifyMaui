@@ -2,7 +2,7 @@
   <!-- Versions des paquets, une seule fois pour toute la solution (les csproj n'indiquent pas de Version). -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <QuillCodeVersion>0.2.3</QuillCodeVersion>
+    <QuillCodeVersion>0.3.0</QuillCodeVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- MVVM, DI, serialisation -->
