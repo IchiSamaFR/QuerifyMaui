@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System.Text;
 
 namespace Querify.Helpers.Tools;
 
@@ -35,19 +36,21 @@ public static class JsonFile
         }
     }
 
-    /// <summary>Ecriture atomique : un arret en cours d'ecriture ne laisse pas un JSON tronque.</summary>
-    public static void WriteAllText(string path, string json)
-    {
-        var tempPath = PrepareTempPath(path);
-        File.WriteAllText(tempPath, json);
-        File.Move(tempPath, path, overwrite: true);
-    }
+    /// <summary>Ecriture atomique, hors du thread appelant : un arret en cours d'ecriture ne laisse pas un JSON tronque.</summary>
+    public static Task WriteAllTextAsync(string path, string json, CancellationToken cancellationToken = default)
+        => Task.Run(() => WriteAllText(path, json), cancellationToken);
 
-    /// <inheritdoc cref="WriteAllText"/>
-    public static async Task WriteAllTextAsync(string path, string json, CancellationToken cancellationToken = default)
+    private static void WriteAllText(string path, string json)
     {
         var tempPath = PrepareTempPath(path);
-        await File.WriteAllTextAsync(tempPath, json, cancellationToken);
+        using (var stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
+        {
+            stream.Write(Encoding.UTF8.GetBytes(json));
+
+            // Sans vidage du cache disque, une coupure de courant peut laisser un fichier renomme mais vide.
+            stream.Flush(flushToDisk: true);
+        }
+
         File.Move(tempPath, path, overwrite: true);
     }
 

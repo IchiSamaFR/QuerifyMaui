@@ -8,8 +8,8 @@ public interface IWorkspaceStore
     /// <summary>Onglets memorises, ou null s'il n'y en a pas (ou si le fichier est illisible).</summary>
     Task<WorkspaceState?> LoadAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Synchrone : appele pendant la fermeture de la fenetre, qui n'attend pas une tache.</summary>
-    void Save(WorkspaceState state);
+    /// <summary>Serialise et ecrit en arriere-plan ; <paramref name="state"/> ne doit plus etre modifie ensuite.</summary>
+    Task SaveAsync(WorkspaceState state);
 
-    void Clear();
+    Task ClearAsync();
 }

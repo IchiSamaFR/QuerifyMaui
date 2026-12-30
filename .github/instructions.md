@@ -236,7 +236,7 @@ public partial SyntaxLanguage Language { get; set; } = SyntaxLanguage.Sql;
 
 * `AppShell` n'a qu'un `ShellContent` (`MainPage`) et `FlyoutBehavior="Disabled"` : pas de volet de navigation.
 * La barre de menus est rendue par MAUI dans le `MauiToolbar` du Shell : la page doit porter `Shell.NavBarIsVisible="True"` (cf. dotnet/maui#6303).
-* Fermeture de la fenêtre : `WindowCloseGuard` (WinUI `AppWindow.Closing`) appelle `MainVM.CanCloseAsync` (confirmation des onglets modifiés si la restauration des onglets est désactivée), puis `Destroying` mémorise les onglets et écrit les préférences en attente.
+* Fermeture de la fenêtre : `WindowCloseGuard` (WinUI `AppWindow.Closing`) appelle `MainVM.TryCloseAsync`, attendu avant la fermeture réelle : confirmation des fichiers modifiés, puis dernière écriture (asynchrone) des préférences et des onglets. Rien n'est écrit dans `Destroying`.
 
 ### Onglets (sessions)
 
@@ -294,8 +294,10 @@ public partial SyntaxLanguage Language { get; set; } = SyntaxLanguage.Sql;
 ### Préférences utilisateur
 
 * `UserPreferences` (`Core/Models/Settings/`) : fichiers récents (10 max), restauration des onglets, options de l'éditeur (`Editor`), volets (`Panels`).
-* Persistées par `IUserPreferencesStore` dans `preferences.json` : écriture regroupée (300 ms), jamais une version plus ancienne par-dessus une plus récente, `Flush()` à la fermeture. `PreferencesChanged` est un `event`.
-* Onglets mémorisés : `IWorkspaceStore` (`workspace.json`), écrits à la fermeture, relus par `MainVM.LoadDatasBusyAsync`.
+* Persistées par `IUserPreferencesStore` dans `preferences.json` : écriture regroupée (300 ms), jamais une version plus ancienne par-dessus une plus récente, `FlushAsync()` à la fermeture. `PreferencesChanged` est un `event`.
+* Onglets mémorisés : `IWorkspaceStore` (`workspace.json`), écrits en arrière-plan au plus 1 s après chaque modification (`MainVM.AutoSave`) et une dernière fois à la fermeture, relus par `MainVM.LoadDatasBusyAsync`.
+* Après un arrêt brutal, les modifications non enregistrées des fichiers sont aussi restaurées (onglet modifié) ; une fermeture normale les confirme et n'en garde rien.
+* `JsonFile` vide le cache disque avant de renommer : une coupure de courant ne laisse pas de fichier vide.
 * Dossier nommé `Settings` (et non `Preferences`) pour ne pas masquer `Microsoft.Maui.Storage.Preferences`.
 
 ### Identité de l'application

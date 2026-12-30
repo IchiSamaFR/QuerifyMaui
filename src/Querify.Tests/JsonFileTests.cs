@@ -30,6 +30,18 @@ public sealed class JsonFileTests : IDisposable
     }
 
     [Fact]
+    public async Task WriteAllTextAsync_ExistingFile_IsReplaced()
+    {
+        var path = Path.Combine(_directory, "valeurs.json");
+
+        await JsonFile.WriteAllTextAsync(path, JsonFile.Serialize(new List<string> { "un texte plus long", "b" }));
+        await JsonFile.WriteAllTextAsync(path, JsonFile.Serialize(new List<string> { "é" }));
+        var result = await JsonFile.ReadAsync<List<string>>(path);
+
+        Assert.Equal(new[] { "é" }, result.Value!);
+    }
+
+    [Fact]
     public async Task ReadAsync_CorruptedFile_IsBackedUp()
     {
         var path = Path.Combine(_directory, "connections.json");

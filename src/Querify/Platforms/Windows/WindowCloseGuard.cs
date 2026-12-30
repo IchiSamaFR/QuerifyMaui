@@ -16,6 +16,7 @@ public static class WindowCloseGuard
 
         Microsoft.UI.Xaml.Window? attached = null;
         var isConfirmed = false;
+        var isPending = false;
 
         window.HandlerChanged += (_, _) =>
         {
@@ -31,6 +32,12 @@ public static class WindowCloseGuard
                 // Annule avant tout await : la reponse de l'utilisateur arrive plus tard.
                 args.Cancel = true;
 
+                // Second clic sur la croix pendant la question ou l'enregistrement.
+                if (isPending)
+                    return;
+
+                isPending = true;
+
                 try
                 {
                     if (!await canCloseAsync())
@@ -40,6 +47,10 @@ public static class WindowCloseGuard
                 {
                     // Une question qui echoue ne doit pas empecher de quitter l'application.
                     WeakReferenceMessenger.Default.LogError(ex, "Confirmation de fermeture en échec.");
+                }
+                finally
+                {
+                    isPending = false;
                 }
 
                 isConfirmed = true;

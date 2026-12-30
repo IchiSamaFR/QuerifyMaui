@@ -11,6 +11,6 @@ public interface IUserPreferencesStore
     /// <summary>Remplit <see cref="Preferences"/> depuis le fichier ; sans effet apres le premier appel.</summary>
     Task LoadAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Ecrit tout de suite une modification en attente ; synchrone car appele pendant la fermeture de la fenetre.</summary>
-    void Flush();
+    /// <summary>Ecrit tout de suite une modification en attente (fermeture de l'application) ; un echec est journalise.</summary>
+    Task FlushAsync();
 }

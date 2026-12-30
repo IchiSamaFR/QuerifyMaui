@@ -13,6 +13,8 @@ public sealed class WorkspaceStore : IWorkspaceStore
 {
     private const string FileName = "workspace.json";
 
+    /// <summary>L'ecriture de fermeture attend une sauvegarde automatique encore en cours.</summary>
+    private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly string _filePath = Path.Combine(AppPaths.DataDirectory, FileName);
 
     /// <inheritdoc/>
@@ -23,7 +25,7 @@ public sealed class WorkspaceStore : IWorkspaceStore
             return result.Value;
 
         // Demarrer sans onglets restaures plutot que bloquer ; la copie garde les textes non enregistres
-        // que la sauvegarde de fin de session ecrasera.
+        // que la prochaine sauvegarde ecrasera.
         var backupPath = result.BackupPath ?? CorruptFileHelper.Backup(_filePath);
         WeakReferenceMessenger.Default.LogError(result.Error!, backupPath is null
             ? $"Onglets précédents non restaurés : {FileName} illisible."
@@ -32,16 +34,34 @@ public sealed class WorkspaceStore : IWorkspaceStore
     }
 
     /// <inheritdoc/>
-    public void Save(WorkspaceState state)
+    public async Task SaveAsync(WorkspaceState state)
     {
         ArgumentNullException.ThrowIfNull(state);
-        JsonFile.WriteAllText(_filePath, JsonFile.Serialize(state));
+
+        await _gate.WaitAsync();
+        try
+        {
+            var json = await Task.Run(() => JsonFile.Serialize(state));
+            await JsonFile.WriteAllTextAsync(_filePath, json);
+        }
+        finally
+        {
+            _gate.Release();
+        }
     }
 
     /// <inheritdoc/>
-    public void Clear()
+    public async Task ClearAsync()
     {
-        if (File.Exists(_filePath))
-            File.Delete(_filePath);
+        await _gate.WaitAsync();
+        try
+        {
+            if (File.Exists(_filePath))
+                File.Delete(_filePath);
+        }
+        finally
+        {
+            _gate.Release();
+        }
     }
 }

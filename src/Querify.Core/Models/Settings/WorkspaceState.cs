@@ -1,6 +1,6 @@
 ﻿namespace Querify.Core.Models.Settings;
 
-/// <summary>Onglets ouverts a la fermeture de l'application, rouverts tels quels au demarrage suivant.</summary>
+/// <summary>Onglets ouverts, memorises au fil de l'eau et rouverts tels quels au demarrage suivant.</summary>
 public sealed class WorkspaceState
 {
     /// <summary>Onglets, dans l'ordre de la barre.</summary>

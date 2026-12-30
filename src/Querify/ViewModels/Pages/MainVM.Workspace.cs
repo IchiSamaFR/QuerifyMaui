@@ -8,7 +8,7 @@ using Querify.UI.Extensions;
 
 namespace Querify.ViewModels.Pages;
 
-/// <summary>Partie "espace de travail" : onglets memorises a la fermeture et rouverts au demarrage.</summary>
+/// <summary>Partie "espace de travail" : onglets memorises au fil de l'eau et rouverts au demarrage.</summary>
 public partial class MainVM
 {
     /// <summary>Faux tant que la restauration n'a pas eu lieu : fermer avant ecraserait les onglets memorises.</summary>
@@ -18,7 +18,7 @@ public partial class MainVM
     /// Vrai si la fenetre peut se fermer : chaque fichier modifie est confirme, « Annuler » garde la fenetre ouverte.
     /// Seuls les onglets sans titre gardent leurs modifications pour la session suivante.
     /// </summary>
-    public async Task<bool> CanCloseAsync()
+    private async Task<bool> CanCloseAsync()
     {
         var keepsUntitled = Preferences.RestoreOpenTabs && _isWorkspaceRestored;
 
@@ -34,50 +34,62 @@ public partial class MainVM
         return true;
     }
 
-    /// <summary>Memorise les onglets ouverts ; synchrone car appele pendant la fermeture de la fenetre.</summary>
-    public void SaveWorkspace()
+    /// <summary>Confirme puis memorise les onglets avant la fermeture ; faux si l'utilisateur annule.</summary>
+    public async Task<bool> TryCloseAsync()
     {
+        if (!await CanCloseAsync())
+            return false;
+
+        // Une sauvegarde automatique ne doit plus remettre des modifications abandonnees.
+        _isWorkspaceClosed = true;
+
         // Connexion de chaque fichier ouvert, retenue avant l'ecriture des preferences.
         foreach (var session in Sessions)
             RememberConnection(session);
 
-        // Une modification de preference encore en attente d'ecriture serait perdue.
-        _preferencesStore.Flush();
-
-        if (!_isWorkspaceRestored)
-            return;
+        await _preferencesStore.FlushAsync();
 
         try
         {
-            if (!Preferences.RestoreOpenTabs)
-            {
-                _workspace.Clear();
-                return;
-            }
-
             // Dernieres modifications du concepteur pas encore reecrites dans le texte.
             _dashboard.FlushPendingWrites();
-
-            _workspace.Save(new WorkspaceState
-            {
-                Tabs = Sessions.Select(ToTab).ToList(),
-                UntitledCount = _untitledCount,
-                UntitledDashboardCount = _untitledDashboardCount,
-            });
+            await WriteWorkspaceAsync(keepFileChanges: false);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // Application en cours de fermeture : seul le journal peut encore le signaler.
             WeakReferenceMessenger.Default.LogError(ex, $"Onglets ouverts non mémorisés : {ex.Message}");
         }
+
+        return true;
     }
 
-    private static WorkspaceTab ToTab(AbstractSession session)
+    /// <param name="keepFileChanges">Garde aussi les modifications non enregistrees des fichiers (reprise apres un arret brutal).</param>
+    private async Task WriteWorkspaceAsync(bool keepFileChanges)
+    {
+        if (!_isWorkspaceRestored)
+            return;
+
+        if (!Preferences.RestoreOpenTabs)
+        {
+            await _workspace.ClearAsync();
+            return;
+        }
+
+        await _workspace.SaveAsync(new WorkspaceState
+        {
+            Tabs = Sessions.Select(s => ToTab(s, keepFileChanges)).ToList(),
+            UntitledCount = _untitledCount,
+            UntitledDashboardCount = _untitledDashboardCount,
+        });
+    }
+
+    private static WorkspaceTab ToTab(AbstractSession session, bool keepFileChanges)
     {
         var document = session.Document;
 
-        // Un fichier est relu depuis le disque : ses modifications ont ete enregistrees ou abandonnees a la fermeture.
-        var keepText = !document.HasPath;
+        // Un fichier est relu depuis le disque ; a la fermeture, ses modifications ont ete enregistrees ou abandonnees.
+        var keepText = !document.HasPath || (keepFileChanges && document.IsDirty);
 
         return new WorkspaceTab
         {
@@ -148,27 +160,12 @@ public partial class MainVM
         string fileText;
         string? editorText = tab.EditorText;
 
-        if (editorText is not null)
-        {
+        if (await ReadTabFileAsync(tab.FilePath, token) is { } diskText)
+            fileText = diskText;
+        else if (editorText is not null)
             fileText = tab.FileText ?? string.Empty;
-        }
         else
-        {
-            if (string.IsNullOrEmpty(tab.FilePath))
-                return null;
-
-            try
-            {
-                var content = await _files.ReadAsync(tab.FilePath, token);
-                if (content is null)
-                    return null;
-                fileText = content.Text;
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                return null;
-            }
-        }
+            return null;
 
         var document = new EditorDocument(tab.FallbackName, tab.FilePath, fileText, tab.Language);
         if (editorText is not null)
@@ -185,5 +182,21 @@ public partial class MainVM
         // Connexion de l'onglet a la fermeture, a defaut celle retenue pour le fichier.
         ApplyRememberedConnection(session, tab.ConnectionId);
         return session;
+    }
+
+    /// <summary>Texte du fichier sur le disque ; null sans fichier, ou s'il est introuvable ou illisible.</summary>
+    private async Task<string?> ReadTabFileAsync(string? path, CancellationToken token)
+    {
+        if (string.IsNullOrEmpty(path))
+            return null;
+
+        try
+        {
+            return (await _files.ReadAsync(path, token))?.Text;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 }

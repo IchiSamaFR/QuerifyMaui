@@ -53,7 +53,7 @@ public sealed class UserPreferencesStore : IUserPreferencesStore
     }
 
     /// <inheritdoc/>
-    public void Flush()
+    public async Task FlushAsync()
     {
         var version = Volatile.Read(ref _requestedVersion);
         if (_isReadOnly || version <= Volatile.Read(ref _writtenVersion))
@@ -61,24 +61,10 @@ public sealed class UserPreferencesStore : IUserPreferencesStore
 
         try
         {
-            var json = Serialize();
-            _gate.Wait();
-            try
-            {
-                if (version <= _writtenVersion)
-                    return;
-
-                WriteFile(json);
-                _writtenVersion = version;
-            }
-            finally
-            {
-                _gate.Release();
-            }
+            await WriteAsync(version);
         }
         catch (Exception ex)
         {
-            // Fenetre en cours de fermeture : seul le journal peut encore le signaler.
             WeakReferenceMessenger.Default.LogError(ex, $"Préférences non enregistrées à la fermeture : {ex.Message}");
         }
     }
@@ -141,14 +127,13 @@ public sealed class UserPreferencesStore : IUserPreferencesStore
         // Serialise sur le thread appelant (UI), comme les modifications : contenu au moins aussi recent que la version.
         var json = Serialize();
 
-        // ConfigureAwait(false) : Flush peut bloquer le thread UI sur ce verrou pendant la fermeture.
         await _gate.WaitAsync().ConfigureAwait(false);
         try
         {
             if (version <= _writtenVersion)
                 return;
 
-            WriteFile(json);
+            await JsonFile.WriteAllTextAsync(_filePath, json).ConfigureAwait(false);
             _writtenVersion = version;
         }
         finally
@@ -158,6 +143,4 @@ public sealed class UserPreferencesStore : IUserPreferencesStore
     }
 
     private string Serialize() => JsonFile.Serialize(Preferences);
-
-    private void WriteFile(string json) => JsonFile.WriteAllText(_filePath, json);
 }
